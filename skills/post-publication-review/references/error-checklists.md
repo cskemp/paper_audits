@@ -12,12 +12,21 @@ Use alongside Categories 1–5 of [SKILL.md](../SKILL.md). Focus strictly on obj
 
 ## B. Theoretical & First-Principles Soundness (Category 2)
 
-Flag concrete, demonstrable formalization errors—not open-ended opinions on alternative literatures:
+Flag concrete, demonstrable formalization errors, not open-ended opinions on alternative literatures. A finding needs a derivation or counterexample showing that a claim as stated is false or depends on an undisclosed choice.
 
-- **Derive prose theoretical claims from first principles:** Formalize and test unnumbered claims in prose or footnotes (especially Introduction and Discussion), such as *"account A is equivalent to B"*, *"model M predicts effect E for all values"*, *"no threshold/trade-off exists"*, or *"factor Z cannot produce pattern P."*
-- **Sensitivity to arbitrary representational choices:** Test whether a focal or rival prediction is an artifact of an arbitrary coding or idealization choice—e.g., representation, distance/similarity metric, normalization/coding scheme, parameterization, unit of analysis, geometry/frame, or domain cutoff—by re-deriving under a more faithful representation.
-- **Faithful rival-theory formalization:** Derive what competing/baseline accounts predict under their most faithful formulation (not a degenerate or straw-man version). Check whether claimed *qualitative* separations (existence vs. non-existence of a phenomenon, trade-off, or threshold) are actually only *quantitative*.
-- **Model-to-phenomenon fidelity:** Check whether focal predictions follow from the stated core principle (prior, objective, efficiency/communicative principle, mechanism) rather than unstated or arbitrary auxiliary choices (linking functions, domain filters, discretization, or boundary assumptions).
+**Independent-derivation procedure.** Apply to every equivalence, universal, impossibility, uniqueness, or rival-account claim in the ledger, whether or not it has an equation, number, or code:
+
+1. **Define the terms.** State each key term operationally and list every reasonable reading, including the one most natural in the relevant field, not just the one the paper's formalism suggests.
+2. **Derive the result under each reading**, starting from the definitions and without using the paper's code, equations, or framing.
+3. **Try to break it.** Search for a counterexample numerically and at boundary/limiting cases, varying quantities the paper holds fixed.
+4. **Record the outcome per reading** in the ledger. If the claim holds under some readings but not others, check whether the paper states which one it uses and whether that reading is the most defensible.
+
+Common failure modes:
+
+- **Overstated logical relations:** two accounts called equivalent that agree only in a special case; "only if" where only "if" was shown; "for all" checked at a few values.
+- **Dependence on representational choices:** a prediction that changes with the units, metric, normalization, parameterization, unit of analysis, reference frame, or domain cutoff used to express it.
+- **Weak rival formalization:** a competing account rejected in a degenerate or simplest version when a more faithful one predicts something different. Check whether a claimed difference in kind is really a difference in degree.
+- **Hidden auxiliary assumptions:** a focal prediction driven by an unstated linking function, filter, discretization, or boundary assumption rather than by the theory's stated principle.
 
 ## C. Code, Numerical Bugs & Bitrot Triage (Category 3)
 
