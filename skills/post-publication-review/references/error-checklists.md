@@ -18,7 +18,7 @@ Flag concrete, demonstrable formalization errors, not open-ended opinions on alt
 1. **Define the terms.** State each key term operationally and list every reasonable reading, including the one most natural in the relevant field, not just the one the paper's formalism suggests. For an attributed rival account, open the primary source.
 2. **Derive the result under each reading**, starting from the definitions and without relying on the paper's derivation or code. Check each link in a chain separately ("A is equivalent to B", "so A predicts C").
 3. **Try to break it.** Search for a counterexample numerically and at boundary/limiting cases, varying quantities the paper holds fixed. Numerical agreement alone does not establish a universal claim.
-4. **Record the outcome per reading** in the ledger. If the claim holds under some readings but not others, check whether the paper states which one it uses and whether that reading is the most defensible.
+4. **Save the derivation, counterexample search, and outcome per reading**, and link them in the ledger. If the claim holds under some readings but not others, check whether the paper states which one it uses and whether that reading is the most defensible.
 
 Common failure modes:
 
