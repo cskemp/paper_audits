@@ -13,12 +13,12 @@ Use for `post_publication_review_<YYYY-MM-DD>.md`. Write unwrapped single-line p
 3. **Executive summary:**
    - Counts by Severity and Confidence.
    - 3–6 bullets max on the most serious errors, stating whether headline conclusions are affected.
-   - A coverage table with one row for each of the 8 categories: claims/items identified, number checked, how checked, errors found. Write "no errors found" only alongside these counts, and never for a category whose items were mostly `read-only` or `not checked` (write "partly checked" instead).
+   - A coverage table with one row for each of the 8 categories: claims/items identified, number resolved (`supported` or `contradicted`) or inspected, how checked, errors found. Write "no errors found" only alongside these counts, and never for a category whose items were mostly `unresolved` or uninspected (write "partly checked" instead).
 4. **Scope, limits, and verification ledger:**
    - Artifacts audited vs. unavailable; public vs. author-provided code.
    - Executed checks (commands, runtimes, outcomes) vs. read-only checks.
    - Verified vs. `unverified` citation counts.
-   - Every ledger claim left `read-only` or `not checked`.
+   - Every `unresolved` ledger claim, with the reason.
    - Outcome of the refutation and completeness pass; bitrot limits.
 5. **Numbered findings table**, ranked by Severity, then `Confirmed` before `Suspected`, then by Affects in the order listed below:
 

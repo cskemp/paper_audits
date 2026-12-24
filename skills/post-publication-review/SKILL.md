@@ -13,8 +13,8 @@ A rigorous, read-only audit of any already-published paper or research project (
 1. **Do not edit paper or project artifacts.** Never modify PDFs, manuscripts, bibliographies, supplements, code, or data in the workspace or local archives. Run code only in an isolated copy in `/tmp` or scratch.
 2. **Do not draft corrigendum text, author emails, or replacement prose.** Report *what* is wrong, *where*, *evidence*, and *impact on conclusions*. (Technical evidence such as corrected algebra, counterexamples, and verification outputs is allowed.)
 3. **Errors only, no editorial polish.** Do not report style preferences, readability nits, venue formatting, or optional extensions unless an omission causes a factual, mathematical, or methodological error.
-4. **Never verify citations, external facts, or existing errata from memory.** Ground external checks in an opened local file or `search_web`; mark inaccessible items `unverified`, never as errors.
-5. **Separate real errors from non-errors.** Dependency/environment bitrot, expected random-seed variance, and reasonable modeling judgment calls are not errors. A modeling choice **is** a reportable error when the paper makes an unqualified claim that fails under an equally or more defensible choice, and the paper does not disclose that dependence.
+4. **Never verify citations, external facts, or existing errata from memory.** Ground external checks in an opened local file or `search_web`; mark inaccessible items `unverified`. Inaccessibility alone is never an error, but an anomaly supported by accessible evidence can be reported as `Suspected`.
+5. **Separate real errors from non-errors.** Dependency/environment bitrot, expected random-seed variance, and reasonable modeling judgment calls are not errors. A modeling choice **is** a reportable error when the paper makes an unqualified claim that fails under an equally or more defensible choice, and the paper does not disclose that dependence. Show that the choice changes whether the claim as stated is true; a different result under another defensible model is not enough by itself.
 6. **Respect sensitive data boundaries.** Verify against aggregate outputs, tables, and code; never open raw participant data containing identifiers, audio/video, or unredacted free text.
 
 ## Audit Folder
@@ -43,8 +43,8 @@ Read the abstract, main text, footnotes, captions, and SI in order, and write th
    - claims of equivalence, impossibility, necessity, uniqueness, or universality ("equivalent to", "only if", "for all", "cannot", "predicts no");
    - every claim about what a rival or baseline account predicts;
    - headline empirical results and the attributed prior findings they depend on.
-2. **Record for each claim:** ID, short verbatim quote, location, category, what it affects (`Headline`: a main claim or the argument for it; `Secondary`: a supporting claim), status, and a pointer to the evidence.
-3. **Update the status as you work:** `derived` (independently re-derived), `executed` (tested by running code), `source-checked` (cited source opened), `read-only` (read for plausibility only), or `not checked`. If a claim was tested and failed, add the finding number.
+2. **Record for each claim:** ID, short verbatim quote, location, category, what it affects (`Headline`: a main claim or the argument for it; `Secondary`: a supporting claim), method, outcome, and a pointer to the evidence.
+3. **Record method and outcome separately as you work.** Method: `derived` (independently), `executed`, `source-checked`, `read-only` (plausibility only), or `none`. Outcome: `supported`, `contradicted` (add the finding number), or `unresolved`. Judge the claim as stated: running code or opening a source does not by itself support it, and `read-only` or `none` always means `unresolved`.
 
 ## What to Check
 
@@ -54,7 +54,7 @@ Cover all eight categories, but finish the ledger's `Headline` claims and all ri
 2. **Theory:** whether the focal theory and its rivals are formalized faithfully, and whether prose claims about them hold. Apply the independent-derivation procedure in [Section B](./references/error-checklists.md) to every equivalence, universal, impossibility, uniqueness, or rival-account claim. **Reproducing the paper's own code does not count as checking its theory.**
 3. **Code:** compare code against the reported equations, exclusions, preprocessing, priors, and tests. If a run from scratch or stored intermediates takes under an hour, execute it and compare regenerated numbers, tables, and figures against the VoR. [Section C](./references/error-checklists.md)
 4. **Numbers:** scripted statistical arithmetic and consistency across abstract, text, tables, figures, and supplement, even on PDF-only audits. [Section D](./references/error-checklists.md)
-5. **Production:** visually inspect the VoR PDF (`read_file`) for typesetting, figure, table, and cross-reference errors, and diff against any preprint or source. [Section E](./references/error-checklists.md)
+5. **Production:** visually inspect rendered pages of the VoR PDF (`read_file`; extracted text does not count) for typesetting, figure, table, and cross-reference errors, and diff against any preprint or source. [Section E](./references/error-checklists.md)
 6. **Citations:** open sources to verify load-bearing claims about prior work (misattributed results, inverted directions, wrong quotes/numbers, wrong paper cited), and flag misleading bibliography errors (wrong DOI/year/authors/broken mappings).
 7. **Validity:** artifacts that could manufacture or hide the headline results, claims that outrun the evidence, and undisclosed preregistration deviations. [Adversarial validity checklist](./references/adversarial-validity.md)
 8. **Links:** every URL/DOI for data, code, preregistrations, supplements, and demos resolves, is populated, and matches the published version rather than a drifted revision.
@@ -62,7 +62,7 @@ Cover all eight categories, but finish the ledger's `Headline` claims and all ri
 ## Refutation & Completeness Pass (before finalizing)
 
 1. **Refute findings.** Give a fresh subagent each `Critical` and `Substantive` finding with its evidence and the artifacts, and ask it to try to prove the finding wrong (misreading, disclosed elsewhere in the paper/SI, bitrot, faulty check script). Move refuted findings to the report's non-error notes; mark unresolved ones `Suspected`.
-2. **Find missed claims.** Give a second fresh subagent only the paper, SI, and ledger, and ask which load-bearing claims are missing or have a status their evidence does not support. Add and check what it finds.
+2. **Find missed claims.** Have a second fresh subagent list the load-bearing claims from the paper and SI alone, including Introduction and Discussion prose. Then give it the ledger and linked evidence, and ask which claims are missing and which outcomes the evidence does not support. Add and check what it finds.
 
 If subagents are unavailable, do both passes yourself and say so in the report.
 
@@ -71,7 +71,7 @@ If subagents are unavailable, do both passes yourself and say so in the report.
 Read [references/report-template.md](./references/report-template.md) and write the report in that format. Before finishing, verify that:
 
 1. no files in the audited paper/project directory were modified (`git status` if applicable);
-2. every ledger claim has a status, and the report's coverage table agrees with the ledger for every category that has ledger claims (Production and Links usually have none; count the items inspected instead);
+2. every ledger claim has a method and outcome, and the report's coverage table agrees with the ledger for every category that has ledger claims (Production and Links usually have none; count the items inspected instead);
 3. `Audit Conclusions` and all `Follow-up / Decision` cells are blank.
 
-Hand the audit folder, report, and ledger paths to the user and stop. On follow-up audits, add a new dated report in the same folder and re-check prior `Suspected` items and prior `read-only`/`not checked` claims first.
+Hand the audit folder, report, and ledger paths to the user and stop. On follow-up audits, add a new dated report in the same folder and re-check prior `Suspected` items and `unresolved` claims first.

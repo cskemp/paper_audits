@@ -15,9 +15,9 @@ Flag concrete, demonstrable formalization errors, not open-ended opinions on alt
 
 **Independent-derivation procedure.** Apply to every equivalence, universal, impossibility, uniqueness, or rival-account claim in the ledger, whether or not it has an equation, number, or code:
 
-1. **Define the terms.** State each key term operationally and list every reasonable reading, including the one most natural in the relevant field, not just the one the paper's formalism suggests.
-2. **Derive the result under each reading**, starting from the definitions and without using the paper's code, equations, or framing.
-3. **Try to break it.** Search for a counterexample numerically and at boundary/limiting cases, varying quantities the paper holds fixed.
+1. **Define the terms.** State each key term operationally and list every reasonable reading, including the one most natural in the relevant field, not just the one the paper's formalism suggests. For an attributed rival account, open the primary source.
+2. **Derive the result under each reading**, starting from the definitions and without relying on the paper's derivation or code. Check each link in a chain separately ("A is equivalent to B", "so A predicts C").
+3. **Try to break it.** Search for a counterexample numerically and at boundary/limiting cases, varying quantities the paper holds fixed. Numerical agreement alone does not establish a universal claim.
 4. **Record the outcome per reading** in the ledger. If the claim holds under some readings but not others, check whether the paper states which one it uses and whether that reading is the most defensible.
 
 Common failure modes:
@@ -39,7 +39,7 @@ Common failure modes:
 - **Statcheck-style consistency:** recompute $p$-values from reported test statistics and df, and check CIs against estimates, SEs, and $N$. Allow for rounding, one-tailed tests, and robust/bootstrap/Bayesian methods; distinguish decision errors (crossing the significance threshold) from rounding slips.
 - **Sample-size arithmetic:** recruited minus excluded equals analyzed, df match the design, percentages match counts, and repeated numbers agree everywhere they appear.
 - **GRIM / GRIMMER:** for integer scales with known $N$ and item count, check that reported means/SDs are possible (mark `Suspected` if missingness is unclear).
-- **Figure-to-text alignment:** read plotted values, error bars, and axis scales from the VoR PDF (`read_file`) and check them against prose and tables.
+- **Figure-to-text alignment:** read plotted values, error bars, and axis scales from rendered VoR pages (`read_file`), not extracted text, and check them against prose and tables.
 
 ## E. Production, Typesetting & VoR-vs.-Source Failure Modes (Category 5)
 
