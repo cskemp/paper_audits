@@ -1,7 +1,7 @@
 ---
 name: post-publication-review
 description: >-
-  Thorough, read-only post-publication error audit of any already-published paper or research project (the user's own or others'), covering Version of Record PDF, supplements, publicly released (or author-provided) code/data, and/or preprints, with special focus on mathematical, theoretical/formalization, numerical, computational, production, citation, and validity errors. Produces a numbered findings file classifying error severity and impact on conclusions, and never edits paper/project files or drafts corrigendum prose. Use when asked to audit or check a published paper or project for errors.
+  Read-only error audit of an already-published paper or research project (the user's own or others'), covering the published PDF, supplements, code/data, and preprints. Produces a claims ledger and a numbered findings file with severity and impact on conclusions; never edits paper/project files or drafts corrigendum prose. Use when asked to audit or check a published paper or project for errors.
 ---
 
 # Post-Publication Error Audit
@@ -33,7 +33,7 @@ Everything else (PDFs, cloned repos, datasets, checkpoints, bulky outputs) goes 
 2. **Always stop and ask about materials before auditing, even if nothing appears to be missing.** List what you retrieved and what is missing, incomplete, or blocked (paywall, anti-bot check, failed download); never bypass anti-bot checks. Ask for the missing items and whether anything else would be useful (e.g., VoR or SI PDF, preregistration, private code or data if the user is an author). Wait for the reply.
 3. **Check the post-publication record.** Search by title and DOI for errata, corrigenda, retractions, preprint revisions, PubPeer threads, commentaries, and replications.
 4. **Record versions:** DOI, venue/year, filenames/hashes, repo URL/commit or local path, audit tier (e.g., `VoR PDF only`, `VoR + public code`), and unavailable items.
-5. **Use fresh context.** If this conversation recently worked on the paper or code, delegate to a fresh subagent (`invoke_subagent`: `TypeName: "self"` to run checks and write outputs, or `"research"` for read-only inspection) given only the artifacts and this skill. For long or code-heavy papers, split checks across focused subagents and merge the results into one deduplicated table.
+5. **Use fresh context.** If this conversation recently worked on the paper or code, delegate to a fresh subagent (`invoke_subagent`: `TypeName: "self"` to run checks and write outputs, or `"research"` for read-only inspection) given only the artifacts and this skill.
 
 ## Claims Ledger (before running any code)
 
@@ -43,7 +43,7 @@ Read the abstract, main text, footnotes, captions, and SI in order, and write th
    - claims of equivalence, impossibility, necessity, uniqueness, or universality ("equivalent to", "only if", "for all", "cannot", "predicts no");
    - every claim about what a rival or baseline account predicts;
    - headline empirical results and the attributed prior findings they depend on.
-2. **Record for each claim:** ID, short verbatim quote, location, category, what it affects (`Headline`, `Secondary`, `Replication`, `Record`), status, and a pointer to the evidence.
+2. **Record for each claim:** ID, short verbatim quote, location, category, what it affects (`Headline`: a main claim or the argument for it; `Secondary`: a supporting claim), status, and a pointer to the evidence.
 3. **Update the status as you work:** `derived` (independently re-derived), `executed` (tested by running code), `source-checked` (cited source opened), `read-only` (read for plausibility only), or `not checked`. If a claim was tested and failed, add the finding number.
 
 ## What to Check
@@ -71,7 +71,7 @@ If subagents are unavailable, do both passes yourself and say so in the report.
 Read [references/report-template.md](./references/report-template.md) and write the report in that format. Before finishing, verify that:
 
 1. no files in the audited paper/project directory were modified (`git status` if applicable);
-2. every ledger claim has a status, and the report's coverage table matches the ledger;
+2. every ledger claim has a status, and the report's coverage table agrees with the ledger for every category that has ledger claims (Production and Links usually have none; count the items inspected instead);
 3. `Audit Conclusions` and all `Follow-up / Decision` cells are blank.
 
 Hand the audit folder, report, and ledger paths to the user and stop. On follow-up audits, add a new dated report in the same folder and re-check prior `Suspected` items and prior `read-only`/`not checked` claims first.

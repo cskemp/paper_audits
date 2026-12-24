@@ -36,7 +36,3 @@ For each headline readout, ask both directions and verify whether the paper or c
 - Undisclosed preregistration deviations (hypotheses, sample size, exclusions, measures, models) or exploratory/post-hoc analyses framed as confirmatory.
 - Stated contrast differing from the statistical test actually run (e.g., "difference between significant and not significant is not itself significant").
 - Preprocessing or baseline subtraction that mathematically creates or destroys the exact pattern interpreted as a substantive finding.
-
-## 3. Empirical Testing
-
-When publicly released or author-provided code and non-sensitive aggregate data exist, test suspected validity bugs empirically (verification scripts in `scripts/`, temporary outputs in `/tmp` or scratch) rather than speculating from code reading alone, and log outcomes in the Verification Ledger.

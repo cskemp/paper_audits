@@ -4,11 +4,10 @@ Use alongside Categories 1–5 of [SKILL.md](../SKILL.md). Focus strictly on obj
 
 ## A. Mathematics, Derivations & Equations (Category 1)
 
-- **Step-by-step algebra & derivations:** Re-derive non-trivial equations from first principles. Check signs, dropped constants/factors ($1/N$, $1/2$, $\sqrt{2\pi}$), log bases ($\ln$ vs. $\log_2$ vs. $\log_{10}$), dimensions/transposes, index bounds, and swapped conditioning ($P(A \mid B)$ vs. $P(B \mid A)$).
-- **Symbolic & numerical spot checks:** For complex closed-form expressions, identities, derivatives, integrals, or updates, test equality numerically in `scripts/` at random valid inputs and boundary/limiting cases ($0$, $1$, $\infty$, equal parameters, $N=1$).
-- **Mathematical validity constraints:** Verify probability distributions are non-negative and normalize to 1, covariance matrices are PSD, divergences/metrics satisfy stated properties, series/iterations converge on the claimed domain, and units match.
-- **Hidden/broken proof assumptions:** Check every "WLOG", limit/expectation/integral interchange, independence, convexity, or uniqueness claim; provide an explicit counterexample if a proposition fails.
-- **Notation & identifiability:** Flag symbols that silently change meaning across sections/appendices/code, missing definitions leaving a model underdetermined, or non-identifiable parameters interpreted as uniquely estimated.
+- **Re-derive** non-trivial equations step by step, then spot-check closed forms, identities, and updates numerically at random valid inputs and boundary/limiting cases ($0$, $1$, $\infty$, equal parameters, $N=1$).
+- **Validity constraints:** distributions normalize, covariance matrices are PSD, series/iterations converge on the claimed domain, and units match.
+- **Hidden proof assumptions:** check every "WLOG", limit/expectation/integral interchange, independence, convexity, or uniqueness claim; give an explicit counterexample if a proposition fails.
+- **Notation & identifiability:** symbols that silently change meaning across sections, appendices, or code; missing definitions; non-identifiable parameters interpreted as uniquely estimated.
 
 ## B. Theoretical & First-Principles Soundness (Category 2)
 
@@ -30,26 +29,17 @@ Common failure modes:
 
 ## C. Code, Numerical Bugs & Bitrot Triage (Category 3)
 
-When publicly released (checked first) or author-provided code, data, or outputs exist:
-
-- **Implementation-vs.-text mismatches:** Compare executed code against published equations and Methods:
-  - Formula/sign errors, missing normalization, wrong log base, wrong variance divisor ($N$ vs. $N-1$).
-  - Off-by-one indexing, misaligned joins/merges, wrong column/feature, or wrong array axis in reductions/normalizations.
-  - Exclusions, filters, covariates, priors, or hyperparameters in code that diverge from the paper.
-  - Silent failure coercion (`NaN`/`Inf`/timeouts/parse errors turned into `0` or dropped asymmetrically).
-  - Hardcoded overrides, stale cached outputs, or plotting scripts using a different model/subset than captioned.
-- **Numerical & algorithmic bugs:** Single-start optimization stuck in local minima, early stopping/loose tolerances, parameters hitting bounds; MCMC failures ($\hat{R}$, low ESS, divergent transitions, short warmup); underflow/overflow (raw probability products vs. log-sum-exp), edge-case division by zero, grid-spacing sensitivity, or single-seed fragility.
-- **Bugs vs. bitrot:** Log missing/deprecated packages, API breaks, or OS/path failures as **environment bitrot** (Verification Ledger / Bitrot Notes), not paper errors. Check whether small numerical diffs reflect seed/library variance vs. substantive mismatch.
+- **Implementation vs. text:** exclusions, filters, covariates, priors, or hyperparameters in code that diverge from the paper or are undisclosed; misaligned joins or wrong array axes.
+- **Silent failures:** `NaN`/`Inf`/timeouts/parse errors turned into `0` or dropped asymmetrically; hardcoded overrides; stale cached outputs; plotting scripts using a different model or subset than captioned.
+- **Numerical fragility:** local minima from single-start optimization, parameters at bounds, undisclosed MCMC warnings ($\hat{R}$, low ESS, divergent transitions), grid-spacing sensitivity, or single-seed results.
+- **Bugs vs. bitrot:** log missing/deprecated packages, API breaks, and OS/path failures as bitrot, not paper errors. Check whether small numerical diffs reflect seed/library variance.
 
 ## D. Statistical Arithmetic & Numeric Forensics (Category 4)
 
-Run with a Python script in `scripts/` (works even on PDF-only audits):
-
-- **Statcheck-style consistency:** Recompute exact two-tailed (or stated one-tailed) $p$-values from reported $t$, $F$, $\chi^2$, $r$, and $z$ statistics and df, accounting for rounding; distinguish decision errors (crossing the paper's significance threshold) from minor rounding slips.
-- **CI, SE, and $p$-value agreement:** Check 95% CIs against point estimates, SEs/SDs, $N$, and $p$-values (accounting for documented robust/bootstrap/Bayesian methods).
-- **Sample-size, exclusion, & table arithmetic:** Verify $N_{\text{recruited}} - N_{\text{excluded}} = N_{\text{analyzed}}$, subgroup sums, df vs. design, row/column totals, percentages vs. counts ($k/N$), and repeated numbers across abstract, text, tables, figures, and supplement.
-- **GRIM / GRIMMER checks (when applicable):** For integer scales with known $N$ and item count, verify whether reported means/SDs are mathematically possible (mark `Suspected` if missingness is unclear).
-- **Figure-to-text alignment:** Read plotted values, error bars, and axis scales directly from the VoR PDF (`read_file`) and check against prose and tables.
+- **Statcheck-style consistency:** recompute $p$-values from reported test statistics and df, and check CIs against estimates, SEs, and $N$. Allow for rounding, one-tailed tests, and robust/bootstrap/Bayesian methods; distinguish decision errors (crossing the significance threshold) from rounding slips.
+- **Sample-size arithmetic:** recruited minus excluded equals analyzed, df match the design, percentages match counts, and repeated numbers agree everywhere they appear.
+- **GRIM / GRIMMER:** for integer scales with known $N$ and item count, check that reported means/SDs are possible (mark `Suspected` if missingness is unclear).
+- **Figure-to-text alignment:** read plotted values, error bars, and axis scales from the VoR PDF (`read_file`) and check them against prose and tables.
 
 ## E. Production, Typesetting & VoR-vs.-Source Failure Modes (Category 5)
 
