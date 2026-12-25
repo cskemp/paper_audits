@@ -1,0 +1,1130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Post-Publication Error Audit: Kemp (2026) — Symmetry in category systems across languages</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <style>
+    :root {
+      --bg: #fcfcfd;
+      --surface: #ffffff;
+      --text: #1b2430;
+      --muted: #526071;
+      --border: #dfe5ec;
+      --border-soft: #eef2f6;
+      --accent: #1d4ed8;
+      --accent-soft: #eff6ff;
+      --human-bg: #fffdf5;
+      --human-border: #d97706;
+      --code-bg: #f3f5f8;
+      --sub-bg: #fef3c7;
+      --sub-fg: #92400e;
+      --sub-bd: #f59e0b;
+      --min-bg: #f1f5f9;
+      --min-fg: #475569;
+      --min-bd: #cbd5e1;
+      --head-bg: #fee2e2;
+      --head-fg: #991b1b;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-size: 15.5px;
+      line-height: 1.65;
+    }
+    .page-header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 2rem 1.5rem 1.4rem;
+    }
+    .page-header-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+    .eyebrow {
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin-bottom: 0.35rem;
+    }
+    h1 {
+      margin: 0 0 0.5rem;
+      font-size: clamp(1.5rem, 2.6vw, 2.05rem);
+      line-height: 1.25;
+      letter-spacing: -0.015em;
+    }
+    .subtitle {
+      margin: 0 0 1rem;
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+    .toc {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 1.1rem;
+      font-size: 0.88rem;
+      padding-top: 0.65rem;
+      border-top: 1px solid var(--border-soft);
+    }
+    .toc a {
+      color: var(--muted);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .toc a:hover { color: var(--accent); text-decoration: underline; }
+    main {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 1.75rem 1.5rem 4rem;
+    }
+    h2 {
+      margin-top: 2.3rem;
+      margin-bottom: 0.8rem;
+      padding-bottom: 0.35rem;
+      border-bottom: 1px solid var(--border);
+      font-size: 1.32rem;
+      line-height: 1.3;
+    }
+    h3 {
+      margin-top: 1.6rem;
+      margin-bottom: 0.6rem;
+      font-size: 1.08rem;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    ul, ol { padding-left: 1.4rem; margin-top: 0.4rem; margin-bottom: 0.9rem; }
+    li { margin-bottom: 0.45rem; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.86em;
+      background: var(--code-bg);
+      padding: 0.12em 0.35em;
+      border-radius: 4px;
+      word-break: break-word;
+    }
+    .human-conclusions {
+      background: var(--human-bg);
+      border: 1px solid #fde68a;
+      border-left: 4px solid var(--human-border);
+      border-radius: 8px;
+      padding: 1.2rem 1.4rem 1rem;
+      margin: 0 0 1.8rem;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+    }
+    .human-conclusions h2 {
+      margin-top: 0;
+      border-bottom-color: #fde68a;
+      color: #78350f;
+    }
+    .inline-finding-ref {
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .table-wrap {
+      overflow-x: auto;
+      margin: 1rem 0 1.5rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.89rem;
+      line-height: 1.5;
+    }
+    th, td {
+      text-align: left;
+      vertical-align: top;
+      padding: 0.65rem 0.75rem;
+      border-bottom: 1px solid var(--border-soft);
+    }
+    thead th {
+      background: #f6f8fb;
+      font-weight: 600;
+      color: #334155;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    tbody tr:last-child td { border-bottom: none; }
+    tbody tr:hover { background: #fafcff; }
+    .findings-table .col-num { width: 2.8rem; white-space: nowrap; font-weight: 600; }
+    .findings-table .col-sev,
+    .findings-table .col-aff,
+    .findings-table .col-conf,
+    .findings-table .col-cat { white-space: nowrap; }
+    .findings-table .col-loc { min-width: 135px; max-width: 190px; font-size: 0.84rem; color: var(--muted); }
+    .findings-table .col-err { min-width: 340px; }
+    .findings-table .col-ev { min-width: 190px; max-width: 260px; font-size: 0.84rem; }
+    .findings-table .col-fud { min-width: 70px; }
+    .finding-anchor { color: var(--muted); }
+    .finding-anchor:hover { color: var(--accent); }
+    .badge, .pill, .cat-tag {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 0.16rem 0.5rem;
+      border-radius: 999px;
+      line-height: 1.35;
+    }
+    .badge-substantive { background: var(--sub-bg); color: var(--sub-fg); border: 1px solid var(--sub-bd); }
+    .badge-minor { background: var(--min-bg); color: var(--min-fg); border: 1px solid var(--min-bd); }
+    .badge-critical { background: #fee2e2; color: #991b1b; border: 1px solid #ef4444; }
+    .pill-headline { background: var(--head-bg); color: var(--head-fg); }
+    .pill-secondary { background: #e0f2fe; color: #075985; }
+    .pill-replication { background: #ede9fe; color: #5b21b6; }
+    .pill-record { background: #f1f5f9; color: #475569; }
+    .conf-tag { font-size: 0.8rem; color: #166534; font-weight: 500; }
+    .cat-tag { background: #f8fafc; color: #334155; border: 1px solid #cbd5e1; }
+    .cat-theory { background: #eff6ff; color: #1e40af; border-color: #bfdbfe; }
+    .cat-validity { background: #fdf2f8; color: #9d174d; border-color: #fbcfe8; }
+    .cat-code { background: #ecfdf5; color: #065f46; border-color: #a7f3d0; }
+    .cat-production { background: #fff7ed; color: #9a3412; border-color: #fed7aa; }
+    .cat-math { background: #f5f3ff; color: #5b21b6; border-color: #ddd6fe; }
+    .cat-numbers { background: #ecfeff; color: #155e75; border-color: #a5f3fc; }
+    .cat-citations { background: #fefce8; color: #854d0e; border-color: #fef08a; }
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.65rem 1.2rem;
+      padding: 0.75rem 0.95rem;
+      margin: 0.8rem 0 0.75rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.84rem;
+    }
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.35rem;
+    }
+    .filter-label { font-weight: 600; color: var(--muted); margin-right: 0.2rem; }
+    .filter-btn {
+      appearance: none;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 0.24rem 0.6rem;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      cursor: pointer;
+      transition: background 0.12s, border-color 0.12s;
+    }
+    .filter-btn:hover { background: #eef2f7; }
+    .filter-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+      font-weight: 600;
+    }
+    .filter-count {
+      margin-left: auto;
+      color: var(--muted);
+      font-weight: 500;
+    }
+    tr.hidden-row { display: none; }
+    .page-footer {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 1.5rem 1.5rem 2.5rem;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.84rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+    .katex { font-size: 1.02em; }
+    @media print {
+      .toc, .filter-bar { display: none; }
+      body { background: #fff; font-size: 11pt; }
+      .table-wrap { overflow: visible; border: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="page-header">
+    <div class="page-header-inner">
+      <div class="eyebrow">Post-Publication Error Audit &middot; 2026-12-26</div>
+      <h1>Post-Publication Error Audit: Kemp (2026), <em>Symmetry in category systems across languages</em></h1>
+      <p class="subtitle">
+        <em>Nature Communications</em>, 17, 358 &middot;
+        DOI: <a href="https://doi.org/10.1038/s41467-025-67463-4" target="_blank" rel="noopener">10.1038/s41467-025-67463-4</a><br>
+        Markdown audit: <a href="https://github.com/cskemp/paper_audits/blob/main/kemp_2026_symmetry/post_publication_review_2026-12-26.md" target="_blank" rel="noopener">kemp_2026_symmetry/post_publication_review_2026-12-26.md</a> &middot;
+        Claims ledger: <a href="https://github.com/cskemp/paper_audits/blob/main/kemp_2026_symmetry/claims_ledger_2026-12-26.md" target="_blank" rel="noopener">kemp_2026_symmetry/claims_ledger_2026-12-26.md</a> &middot;
+        Audit skill: <a href="https://github.com/cskemp/paper_audits/blob/main/skills/post-publication-review/SKILL.md" target="_blank" rel="noopener">skills/post-publication-review/SKILL.md</a>
+      </p>
+      <nav class="toc" aria-label="Section navigation">
+        <a href="#audit-conclusions">Audit Conclusions</a>
+        <a href="#header-metadata">Header Metadata</a>
+        <a href="#executive-summary">Executive Summary</a>
+        <a href="#category-coverage-summary">Category Coverage</a>
+        <a href="#scope-limits-and-verification-ledger">Scope &amp; Verification</a>
+        <a href="#numbered-findings-table">Numbered Findings (27)</a>
+        <a href="#bitrot--non-error-notes">Bitrot &amp; Non-Error Notes</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+<section class="human-conclusions" aria-labelledby="audit-conclusions"><h2 id="audit-conclusions">Audit Conclusions</h2>
+<p><em>This section is the only human-generated part of this
+file.</em></p>
+<p><strong>Edited by Charles Kemp, 25/12/2026</strong></p>
+<p>The biggest issue appears to be the kinship coding bug in <a href="#finding-1" class="inline-finding-ref">#1</a>. Fixing
+this appears not to change any of the conclusions.</p>
+<p>In response to the previous version of this audit I updated
+preprocessing files in the GitHub repository (see <a href="#finding-11" class="inline-finding-ref">#11</a>).</p>
+</section>
+<h2 id="header-metadata">Header Metadata</h2>
+<ul>
+<li><strong>Citation &amp; DOI:</strong> Kemp, C. (2026). Symmetry in
+category systems across languages. <em>Nature Communications</em>, 17,
+358 (published online 14 January 2026). DOI:
+<a href="https://doi.org/10.1038/s41467-025-67463-4" target="_blank" rel="noopener"><code>10.1038/s41467-025-67463-4</code></a> | PMCID:
+<code>PMC12805004</code> | PMID: <code>41535274</code>.</li>
+<li><strong>Artifacts Audited (with SHA-256 hashes):</strong>
+<ul>
+<li>Published Version of Record (VoR) PDF: <code>PMC12805004.pdf</code>
+(11 pp.: 1-page Minerva Access cover sheet + 10-page <em>Nature
+Communications</em> article; author-provided local copy).</li>
+<li>Published VoR JATS XML (Europe PMC REST API):
+<code>PMC12805004.xml</code>
+(<code>1560271dedabf267d05c8e43b58fb7bb7db8c2af3e79bd5f37d745ab42b99f3f</code>).</li>
+<li>Published VoR figure images
+(<code>41467_2025_67463_Fig1_HTML.jpg</code>–<code>Fig4_HTML.jpg</code>),
+Supplementary Information PDF
+(<code>41467_2025_67463_MOESM2_ESM.pdf</code>, 10 pp.,
+<code>d229d07ee53ebf97ba70d07916c071a5e73de0061de2e86a8</code>),
+Transparent Peer Review file
+(<code>41467_2025_67463_MOESM1_ESM.pdf</code>, 16 pp.,
+<code>9f4f0293a6818c98e826b95b2c49d26b0444b4c52b2943201ce6d09f5aec79d7</code>),
+and Reporting Summary (<code>41467_2025_67463_MOESM3_ESM.pdf</code>, 3
+pp.,
+<code>a468a4f522c67b30194a7dcbedac7694709c5ce328da41da0a009fba04198307</code>),
+retrieved from the Europe PMC supplementary bundle.</li>
+<li>Public preprint PDF: PsyArXiv <code>qep2j_v2</code> (44 pp., posted
+2025-12-01,
+<code>0f8fed429fe40c286d139e028a63b0c71a0e1ec4597946c80aa1ff4359ceafce</code>).</li>
+<li>Public Code &amp; Data Repository:
+<a href="https://github.com/cskemp/parity" target="_blank" rel="noopener"><code>https://github.com/cskemp/parity</code></a> — audited at initial
+publication snapshot <code>v1.0.0</code> (<code>2febff3</code>, archived
+at Zenodo <a href="https://doi.org/10.5281/zenodo.17429647" target="_blank" rel="noopener"><code>10.5281/zenodo.17429647</code></a> /
+<a href="https://doi.org/10.5281/zenodo.17429648" target="_blank" rel="noopener"><code>10.5281/zenodo.17429648</code></a>,
+<code>cskemp/parity-v1.0.0.zip</code>,
+<code>ee616a67e361a07f6a60bfaaa16243a424accbae5624666e4fbd3d1ac8d4e84c</code>),
+prior GitHub HEAD <code>701b6817a4698c047ff0e39bc02a1ba3c2bf4c68</code>,
+and updated GitHub <code>main</code> commit
+<code>6411ace96cb785a49a1f53abe343dc4e45ff9da8</code>
+(<code>2026-12-26</code>, which added the May 7, 2025 Kinbank CLDF
+snapshot,
+<code>data/rawdata/nintemann_demonstratives/read_demonstratives.R</code>,
+<code>combinat</code> <code>0.0-8</code> in <code>renv.lock</code>, and
+updated <code>README.md</code> documentation).</li>
+<li>External primary sources opened directly: Cope (1919) p. 135
+(<code>cope_calendarsoftheindiansnorthofmexico.pdf</code>,
+author-provided local copy, &amp; Internet Archive
+<code>calendarsofindia00cope_0</code>); Passmore et al. (2023) S1 File
+(<a href="https://doi.org/10.1371/journal.pone.0283218.s001" target="_blank" rel="noopener"><code>10.1371/journal.pone.0283218.s001</code></a>, S2 Table); Kemp &amp;
+Regier (2012) Murdock archive
+(<a href="http://charleskemp.com/kinship/murdockdata.zip" target="_blank" rel="noopener"><code>http://charleskemp.com/kinship/murdockdata.zip</code></a>,
+<code>mastertree.pdf</code>, <code>README_Murdockdata</code>); Chen,
+Futrell &amp; Mahowald (2023) code
+(<a href="https://github.com/cshnican/spatial_demonstratives" target="_blank" rel="noopener"><code>https://github.com/cshnican/spatial_demonstratives</code></a>).</li>
+<li>Prior audit report consolidated and updated:
+<code>post_publication_review_2026-12-25.md</code> and
+<code>claims_ledger_2026-12-25.md</code>.</li>
+</ul></li>
+<li><strong>Audit Tier:</strong> Full 8-category audit
+(<code>VoR PDF + VoR XML + SI + Reporting Summary + Peer Review + Preprint + Public GitHub &amp; Zenodo code/data, updated through commit 6411ace</code>).</li>
+<li><strong>Audit Date:</strong> 2026-12-26 (updating 2026-12-25 initial
+audit).</li>
+<li><strong>Model Used:</strong> Gemini Neon (High).</li>
+<li><strong>Context / Subagents:</strong> Initial 2026-12-25 audit
+conducted in a fresh conversation with two independent fresh
+<code>"self"</code> subagents for the Completeness Pass (blind claims
+extraction + ledger audit) and adversarial Refutation Pass; 2026-12-26
+follow-up checks in <code>scripts/verify_followup_2026-12-26.R</code>
+were executed and cross-checked in read-only mode against
+<code>cskemp/parity</code> commit <code>6411ace</code>.</li>
+<li><strong>Pre-Existing Post-Publication Record:</strong> Web search by
+title and DOI (<a href="https://doi.org/10.1038/s41467-025-67463-4" target="_blank" rel="noopener"><code>10.1038/s41467-025-67463-4</code></a>) confirmed
+<strong>no</strong> published errata, corrigenda, retractions, or
+PubPeer threads as of 2026-12-26.</li>
+</ul>
+<h2 id="executive-summary">Executive Summary</h2>
+<ul>
+<li><strong>Error Counts:</strong>
+<ul>
+<li><strong>Critical (conclusions affected):</strong> 0
+(<code>0 Confirmed</code>, <code>0 Suspected</code>)</li>
+<li><strong>Substantive (record inaccurate, conclusions
+intact):</strong> 11 (<code>11 Confirmed</code>,
+<code>0 Suspected</code>)</li>
+<li><strong>Minor (localized slips/typos):</strong> 16
+(<code>16 Confirmed</code>, <code>0 Suspected</code>) — <strong>27
+Confirmed findings total</strong>, <strong>0 Suspected</strong> (+2
+Minor findings newly uncovered in <code>read_demonstratives.R</code>;
+Finding <a href="#finding-11" class="inline-finding-ref">#11</a> resolved on GitHub <code>main</code> in commit
+<code>6411ace</code> while remaining open on the archived Zenodo
+<code>v1.0.0</code> snapshot <code>2febff3</code>).</li>
+</ul></li>
+<li><strong>Most Serious Findings (Headline Directional Parity
+Conclusions Intact):</strong>
+<ul>
+<li><strong>Kinship coding bug verified on the exact May 7, 2025
+published Kinbank snapshot (<a href="#finding-1" class="inline-finding-ref">#1</a>, <code>Code</code>,
+<code>Headline</code>):</strong> <code>read_kinship.R</code> now
+reproduces <code>data/kinbank_kinship.csv</code> bit-for-bit
+(<code>0</code> diff). On this exact snapshot, fixing
+<code>k_cousins</code> (<code>mBD/mZD/fBD/fZD</code> →
+<code>mMBD/mMZD/fMBD/fMZD</code>) changes <strong>433 / 1,058 systems
+(40.9%)</strong>, flips <strong>151 parities</strong>, and removes
+<strong>40 languages</strong> (15 with <code>size &gt; 1</code>) that
+had zero true cousin terms (<code>glmmTMB</code>:
+<code>0.640 [0.574, 0.701]</code> → <code>0.619 [0.564, 0.671]</code>,
+<code>nsys</code>: <code>880 → 743</code>; raw even rises
+<code>59.0% → 61.5%</code>). Fixing <code>k_parentsiblings</code>
+(adding <code>mFB/mFZ/fFB/fFZ</code>, present in 528 languages) changes
+<strong>91 / 1,179 systems (7.7%)</strong> and flips <strong>51
+parities</strong> (<code>glmmTMB</code>:
+<code>0.742 [0.693, 0.785]</code> → <code>0.742 [0.689, 0.788]</code>,
+<code>nsys</code>: <code>1,106 → 1,109</code>). Even-preference
+conclusions remain intact.</li>
+<li><strong>Undisclosed <code>filter(size &gt; 1)</code> exclusion
+removes 57% of <code>grandchildren</code> systems (<a href="#finding-2" class="inline-finding-ref">#2</a>,
+<code>Validity</code>, <code>Headline</code>):</strong>
+<code>main_analyses.Rmd</code> silently drops 1,439 Kinbank
+<code>size = 1</code> systems (597/1,046 = 57.1% of
+<code>grandchildren</code>) and 594 Murdock <code>size = 1</code>
+systems (310/535 = 57.9% of <code>grandchildren</code>) without
+disclosure in Methods p. 8 or SI pp. 4–5. Retaining
+<code>size = 1</code> reverses <code>grandchildren</code> to strongly
+odd (<code>0.381 [0.296, 0.474]</code>), while the other 5 kinship
+subdomains remain significantly even.</li>
+<li><strong>Mathematical formalization gaps and false equivalences (<a href="#finding-4" class="inline-finding-ref">#4</a>,
+<a href="#finding-5" class="inline-finding-ref">#5</a>, <a href="#finding-7" class="inline-finding-ref">#7</a>, <a href="#finding-8" class="inline-finding-ref">#8</a>, <code>Math</code>):</strong> Under literal Methods Eq. (1)
+(strict partitions of continuous spaces), continuous <code>Linear</code>
+allows only odd sizes, continuous <code>Bisected Circular</code> allows
+only multiples of 4 (forbidding <span class="math inline">k = 2,
+6</span>), and the color disk forbids <span class="math inline">k =
+4</span> (predictions recover only under an unstated modulo-boundary
+formalism); the social-classification proof on VoR p. 5 omits required
+exogamy and unique-partner axioms; the seasonal sinusoid transformation
+on VoR p. 7 conflates time reversal with temperature inversion; and SI
+pp. 8–9 falsely equates spatial demonstrative distance symmetry with
+having a single row pattern (mathematically false for all <span
+class="math inline">D \ge 3</span>).</li>
+<li><strong>Phylogenetic regex bug, Stan string mismatch, and repository
+reproducibility (<a href="#finding-3" class="inline-finding-ref">#3</a>, <a href="#finding-9" class="inline-finding-ref">#9</a>, <a href="#finding-10" class="inline-finding-ref">#10</a>, <a href="#finding-11" class="inline-finding-ref">#11</a>, <code>Code</code>):</strong>
+<code>generate_phylogenies.R</code> uses unescaped unanchored
+<code>str_detect(chain.1, col)</code>, altering up to 9.1% of pairwise
+phylogenetic correlations (<code>max abs(dA) = 0.50</code>) and shifting
+95% CIs by up to <code>0.04</code> (all tested headline conclusions
+survive); a string mismatch (<code>"relation"</code> vs
+<code>"orientation"</code>) ran spatial-demonstratives orientation
+symmetry at <code>3,000 / 0.95</code> with 3 undisclosed divergences
+instead of <code>10,000 / 0.99</code>; archived
+<code>main_analyses.Rmd</code> / <code>data_area_table.tex</code>
+undercounts 13 of 16 rows of SI Table S1 by 152 entries; and commit
+<code>6411ace</code> on <code>cskemp/parity</code> <code>main</code>
+resolves <a href="#finding-11" class="inline-finding-ref">#11</a> (reproducing all four derived CSVs bit-for-bit), leaving
+<a href="#finding-11" class="inline-finding-ref">#11</a> open only for the archived Zenodo <code>v1.0.0</code> snapshot
+(<code>2febff3</code>).</li>
+<li><strong>Abstract &amp; Fig. 2 caption overstatement (<a href="#finding-6" class="inline-finding-ref">#6</a>,
+<code>Validity</code>, <code>Headline</code>) and two Minor bugs in
+<code>read_demonstratives.R</code> (<a href="#finding-12" class="inline-finding-ref">#12</a>, <a href="#finding-13" class="inline-finding-ref">#13</a>,
+<code>Code</code>):</strong> Abstract and Fig. 2 caption claim an even
+preference for moon phases and panel (m)
+<code>locational (other)</code>, contradicting Results pp. 4–5 where 95%
+CIs include 0.5. Auditing <code>read_demonstratives.R</code> uncovered
+two Minor bugs: <code>full = (cell_count == 3 * dlevel)</code> retains
+South Efate despite missing <code>D2</code> (no label change), and
+unnormalized Unicode curly vs. straight apostrophes miscoded Tohono
+O'Odham (<code>D</code>: <code>TRUE → FALSE</code>) and Zinacantán
+Tzotzil (<code>O</code>: <code>FALSE → TRUE</code>, 2 row patterns →
+1)—explaining why those two languages appeared as empirical
+counterexamples to SI pp. 8–9 in
+<code>nintemann_demonstratives.csv</code> (aggregate rates shift
+negligibly: <code>D</code> 175/193 → 174/193; <code>O</code> 131/193 →
+132/193).</li>
+</ul></li>
+</ul>
+<h3 id="category-coverage-summary">Category Coverage Summary</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Category</th>
+<th>Claims / items identified</th>
+<th>Resolved / inspected</th>
+<th>How checked</th>
+<th>Errors found (<code>Confirmed</code> / <code>Suspected</code>)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Math</td>
+<td>18 claims</td>
+<td>18 resolved (11 supported, 7 contradicted, 0 unresolved)</td>
+<td>Independent derivations, group-action proofs, and exhaustive
+counterexample searches
+(<code>scripts/verify_math_theory.py</code>)</td>
+<td>4 Confirmed / 0 Suspected (Findings <a href="#finding-4" class="inline-finding-ref">#4</a>, <a href="#finding-5" class="inline-finding-ref">#5</a>, <a href="#finding-7" class="inline-finding-ref">#7</a>, <a href="#finding-8" class="inline-finding-ref">#8</a>)</td>
+</tr>
+<tr>
+<td>Theory</td>
+<td>6 claims</td>
+<td>3 resolved (3 supported, 0 contradicted, 3 unresolved — partly
+checked)</td>
+<td>Independent formalization checks
+(<code>scripts/verify_math_theory.py</code>); 3 informal
+framing/default-heuristic claims left unresolved</td>
+<td>0 Confirmed / 0 Suspected (partly checked)</td>
+</tr>
+<tr>
+<td>Code</td>
+<td>13 claims</td>
+<td>13 resolved (2 supported, 11 contradicted, 0 unresolved)</td>
+<td>Line-by-line audit of <code>cskemp/parity</code> (incl.
+<code>6411ace</code> <code>read_demonstratives.R</code> &amp; May 2025
+Kinbank), Zenodo <code>v1.0.0</code>, full <code>glmmTMB</code> &amp;
+targeted <code>brms</code> reruns (<code>verify_code_and_data.py</code>,
+<code>verify_r_fast.R</code>, <code>verify_r_phylo_sensitivity.R</code>,
+<code>verify_remaining_gaps.R</code>,
+<code>verify_followup_2026-12-26.R</code>)</td>
+<td>11 Confirmed / 0 Suspected (Findings <a href="#finding-1" class="inline-finding-ref">#1</a>, <a href="#finding-3" class="inline-finding-ref">#3</a>, <a href="#finding-9" class="inline-finding-ref">#9</a>, <a href="#finding-10" class="inline-finding-ref">#10</a>, <a href="#finding-11" class="inline-finding-ref">#11</a>, <a href="#finding-12" class="inline-finding-ref">#12</a>, <a href="#finding-13" class="inline-finding-ref">#13</a>,
+<a href="#finding-14" class="inline-finding-ref">#14</a>, <a href="#finding-15" class="inline-finding-ref">#15</a>, <a href="#finding-21" class="inline-finding-ref">#21</a>, <a href="#finding-22" class="inline-finding-ref">#22</a>)</td>
+</tr>
+<tr>
+<td>Numbers</td>
+<td>16 claims</td>
+<td>16 resolved (12 supported, 4 contradicted, 0 unresolved)</td>
+<td>Recomputed all raw counts, exclusions, parity totals, Table S1/S2
+row sums, and transformed CIs against VoR/SI text and rendered
+figures</td>
+<td>4 Confirmed / 0 Suspected (Findings <a href="#finding-16" class="inline-finding-ref">#16</a>, <a href="#finding-17" class="inline-finding-ref">#17</a>, <a href="#finding-18" class="inline-finding-ref">#18</a>, <a href="#finding-19" class="inline-finding-ref">#19</a>)</td>
+</tr>
+<tr>
+<td>Production</td>
+<td>0 ledger claims (21 VoR+SI PDF pages, 8 VoR/SI figs, 3 SI tables,
+44-page preprint diff)</td>
+<td>All 21 PDF pages, 8 figures, 3 tables, and preprint diff visually
+inspected</td>
+<td>High-resolution visual inspection of <code>PMC12805004.pdf</code>,
+<code>MOESM2_ESM.pdf</code>, VoR figure JPEGs, VoR XML, and
+<code>preprint_qep2j_v2.pdf</code></td>
+<td>3 Confirmed / 0 Suspected (Findings <a href="#finding-25" class="inline-finding-ref">#25</a>, <a href="#finding-26" class="inline-finding-ref">#26</a>, <a href="#finding-27" class="inline-finding-ref">#27</a>)</td>
+</tr>
+<tr>
+<td>Citations</td>
+<td>19 claims</td>
+<td>3 resolved (1 supported, 2 contradicted, 16 unresolved — partly
+checked)</td>
+<td>Opened primary sources directly (Cope 1919 PDF, Passmore et al. 2023
+S1 File, Murdock zip, Chen et al. GitHub); 16 paywalled/inaccessible
+sources remain <code>unverified</code></td>
+<td>2 Confirmed / 0 Suspected (Findings <a href="#finding-23" class="inline-finding-ref">#23</a>, <a href="#finding-24" class="inline-finding-ref">#24</a>; partly checked)</td>
+</tr>
+<tr>
+<td>Validity</td>
+<td>3 claims</td>
+<td>3 resolved (0 supported, 3 contradicted, 0 unresolved)</td>
+<td>Two-way manufacture checks, <code>size &gt; 1</code> sensitivity
+across tense/locational/kinship, WCS threshold sweeps,
+Abstract/caption-vs-Results reconciliation</td>
+<td>3 Confirmed / 0 Suspected (Findings <a href="#finding-2" class="inline-finding-ref">#2</a>, <a href="#finding-6" class="inline-finding-ref">#6</a>, <a href="#finding-20" class="inline-finding-ref">#20</a>)</td>
+</tr>
+<tr>
+<td>Links</td>
+<td>0 ledger claims (14 URLs/DOIs)</td>
+<td>14 inspected</td>
+<td>HTTP resolution checks via <code>curl -sL</code>; Zenodo
+<code>v1.0.0</code> vs GitHub <code>6411ace</code> diff</td>
+<td>0 Confirmed / 0 Suspected (12 HTTP 200; eHRAF HTTP 451;
+<code>nature.com</code> transient HTTP 503; published repo drift tracked
+under Findings <a href="#finding-11" class="inline-finding-ref">#11</a>, <a href="#finding-22" class="inline-finding-ref">#22</a>)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="scope-limits-and-verification-ledger">Scope, Limits, and
+Verification Ledger</h2>
+<ul>
+<li><strong>Audited vs. Unavailable Artifacts:</strong>
+<ul>
+<li><em>Audited:</em> Published VoR PDF (<code>PMC12805004.pdf</code>),
+Europe PMC JATS XML (<code>PMC12805004.xml</code>), VoR figure images
+(<code>Fig1</code>–<code>Fig4</code>), Supplementary Information PDF
+(<code>MOESM2_ESM.pdf</code>), Reporting Summary
+(<code>MOESM3_ESM.pdf</code>), Transparent Peer Review
+(<code>MOESM1_ESM.pdf</code>), PsyArXiv preprint <code>qep2j_v2</code>,
+Zenodo <code>v1.0.0</code> archive (<code>2febff3</code>), and public
+GitHub repo <a href="https://github.com/cskemp/parity" target="_blank" rel="noopener"><code>https://github.com/cskemp/parity</code></a> (both
+<code>701b681</code> and updated <code>main</code> <code>6411ace</code>,
+which added the May 7, 2025 Kinbank snapshot and
+<code>read_demonstratives.R</code>).</li>
+<li><em>Unavailable:</em> (1) raw third-party directional database of
+Hoffmann et al. (2022) (withheld by original authors; derived
+<code>ozspace_sizes.csv</code> audited); (2) no preregistration was
+found or cited; (3) 16 paywalled or lending-restricted cited primary
+sources.</li>
+</ul></li>
+<li><strong>Code Provenance:</strong> All audited scripts and datasets
+are publicly available at <a href="https://github.com/cskemp/parity" target="_blank" rel="noopener"><code>https://github.com/cskemp/parity</code></a>
+(<code>v1.0.0</code> <code>2febff3</code> archived at
+<a href="https://doi.org/10.5281/zenodo.17429647" target="_blank" rel="noopener"><code>https://doi.org/10.5281/zenodo.17429647</code></a>; updated
+<code>main</code> <code>6411ace</code>).</li>
+<li><strong>Executed Checks (isolated in
+<code>/tmp/audit_kemp_2026_symmetry/</code> using Python
+<code>py310</code> and R 4.4):</strong>
+<ol type="1">
+<li><code>scripts/verify_math_theory.py</code> (<code>py310</code>,
+&lt;1 s, exit 0, output <code>math_theory_log.txt</code>): verified all
+discrete/continuous linear, bisected circular, color disk,
+binary-feature, overlapping, locational-pair, marriage-system, seasonal
+sinusoid, and spatial-demonstrative mathematical claims.</li>
+<li><code>scripts/verify_code_and_data.py</code> (<code>py310</code>, ~3
+s, exit 0, output <code>code_data_log.txt</code>): audited all CSV/XLSX
+datasets, rawdata Kinbank recomputation (<code>cousins</code> &amp;
+<code>parent's siblings</code> bug-fix), AustKin scrape/sizes, spatial
+demonstratives grid-by-grid symmetry checks across all 194 languages,
+and Murdock counts.</li>
+<li><code>scripts/verify_r_fast.R</code> (<code>Rscript</code>, 12 s,
+exit 0, output <code>r_fast_log.txt</code>): verified WCS color
+thresholds (50%–80%), <code>deictic</code> <code>glmmTMB</code> NA
+handling, <code>size &gt; 1</code> sensitivity for tense/locational/all
+6 Kinbank subdomains, and <code>generate_phylogenies.R</code> regex
+matrix diffs for 6 domains.</li>
+<li><code>scripts/verify_r_phylo_sensitivity.R</code>
+(<code>Rscript</code> + Stan/<code>brms</code>, 9 m 55 s, exit 0, output
+<code>r_phylo_sensitivity_log.txt</code>): reproduced published
+<code>brms</code> phylogenetic models bit-for-bit (<code>deictic</code>,
+<code>tense</code>, <code>seasons</code>, <code>moon phases</code>,
+<code>spatial demonstratives orientation</code>), confirmed the 3
+divergent transitions in <code>SD-orient</code>, ran exact-phylogeny and
+<code>tense size &gt; 1</code> Bayesian refits, and ran
+<code>glmmTMB</code> on corrected vs buggy Kinbank <code>cousins</code>
+and <code>parent's siblings</code>.</li>
+<li><code>scripts/verify_remaining_gaps.R</code> (<code>Rscript</code> +
+Stan/<code>brms</code>, 9 m 53 s, exit 0, output
+<code>remaining_gaps_log.txt</code>): verified
+<code>brms::get_prior()</code>, cardinal/non-cardinal family counts,
+remaining 5 <code>glmmTMB</code>/<code>glm</code> models (completing
+14/14 Fig. S4 reproduction), remaining 5 <code>brms</code> models
+(<code>cardinal</code>, <code>locational other</code>,
+<code>color</code>, <code>life forms</code>, <code>SD-distance</code>)
+plus <code>tense</code> exact-phylo at <code>adapt_delta = 0.99</code>,
+phylo regex matrix diffs for <code>color</code> and all 6 Kinbank
+subdomains, Table S1 multi-macroarea counts, and
+Mandarin/Latvian/English examples.</li>
+<li><code>scripts/verify_followup_2026-12-26.R</code>
+(<code>Rscript</code>, ~5 s, exit 0, output
+<code>followup_2026-12-26_log.txt</code>) + UTF-8 apostrophe/South Efate
+check (<code>py310</code>, &lt;1 s): verified bit-for-bit reproduction
+of <code>data/kinbank_kinship.csv</code>,
+<code>data/nintemann_demonstratives.csv</code>,
+<code>data/murdock_kinship.csv</code>, and
+<code>data/austkin_sizes.csv</code> from <code>cskemp/parity</code>
+<code>6411ace</code>, recomputed exact Kinbank bug-fix counts and
+<code>glmmTMB</code> models on the May 7, 2025 snapshot, and audited
+<code>read_demonstratives.R</code> across all 194 languages.</li>
+</ol>
+<ul>
+<li><em>Not executed due to runtime (~2 h):</em> The 6 large Kinbank
+<code>brms</code> phylogenetic MCMC runs
+(<code>n = 449</code>–<code>1,172</code>, <code>10,000</code> iterations
+each) were not re-sampled in Stan; their phylogenetic VCV matrices, data
+counts, <code>size &gt; 1</code> sensitivity, kin-type bug fixes, and
+<code>glmmTMB</code> multilevel counterparts were executed in full, and
+their published Stan outputs/warnings were inspected directly in knitted
+<code>main_analyses.html</code>.</li>
+</ul></li>
+<li><strong>Citation Verification Counts:</strong> 19 citation claims in
+ledger (<code>claims_ledger_2026-12-26.md</code>); 3 verified directly
+in opened primary sources (<code>C61</code> Cope 1919 contradicted on
+OCR typos, <code>C67</code> Randall &amp; Hunn / Ellen page-range error
+confirmed from bibliography spans, <code>C69</code> Chen et al. 2023
+verified in GitHub code); 16 <code>unverified</code>
+(paywalled/inaccessible primary texts).</li>
+<li><strong>Unresolved Ledger Claims (19 total, unchanged from
+2026-12-25):</strong>
+<ul>
+<li><code>C22</code>, <code>C23</code>, <code>C24</code>
+(<code>Theory</code>, VoR pp. 1, 2, 5): informal theoretical framing and
+qualitative default-frequency/folk-biology heuristics without a formal
+mathematical model to derive or refute.</li>
+<li><code>C28</code> (<code>Citations</code>, VoR p. 7),
+<code>C56</code> (Orlove 2003), <code>C57</code> (Tent 1998 linguistic
+forms), <code>C58</code> (Velupillai 2016 / Comrie 1985),
+<code>C59</code> (Lévi-Strauss 1978 p. 2), <code>C60</code> (White 1963
+/ Das 1945), <code>C62</code> (Ivens 1927, Internet Archive HTTP 401),
+<code>C63</code> (Patz 2002, HTML wrapper only), <code>C64</code>
+(Kelley &amp; Milone 2011), <code>C65</code> (Mollica et al. 2021,
+closed-OA PMC), <code>C66</code> (Frank et al. 2017 / Szagun et al. 2009
+/ Williams et al. 2021), <code>C68</code> (Palmer 1999),
+<code>C70</code> (Nintemann et al. 2020), <code>C71</code> (Tent 1993),
+<code>C72</code> (Berlin &amp; Kay 1969 / Zaslavsky et al. 2018),
+<code>C73</code> (Passmore 2023 preprint PDF not opened): primary texts
+paywalled or not directly opened in full text; marked
+<code>unverified</code>.</li>
+</ul></li>
+<li><strong>Completeness &amp; Refutation Pass Outcomes (2026-12-25
+initial audit, carried forward):</strong>
+<ul>
+<li><em>Completeness Pass</em> (fresh <code>"self"</code> subagent):
+independently extracted 89 claims from VoR + SI, identified missing
+claims (Fig. 2 caption panel (m) overstatement, undisclosed
+<code>compass_relative</code> exclusion, Data/Code availability
+reproducibility, and <code>lingtypology</code>/Glottolog provenance),
+flagged 10 bundled rows for atomic splitting, and caught 18
+evidence-logging gaps—all closed by adding
+<code>scripts/verify_remaining_gaps.R</code>, augmenting
+<code>scripts/verify_math_theory.py</code>, and splitting the ledger
+into atomic rows (73 initial + 2 follow-up = 75 total).</li>
+<li><em>Refutation Pass</em> (second fresh <code>"self"</code>
+subagent): stress-tested all 14 candidate findings; downgraded 4 from
+<code>Substantive</code> to <code>Minor</code>, split 2 minor record
+slips out of Substantive rows, refined Findings <a href="#finding-4" class="inline-finding-ref">#4</a> and <a href="#finding-8" class="inline-finding-ref">#8</a> to remove an
+unfair overlapping-categories critique and cover both readings of
+temperature inversion, corrected the Table S1 discrepancy count to 152
+missing row-entries across 13/16 rows (Finding <a href="#finding-10" class="inline-finding-ref">#10</a>), and confirmed zero
+findings warranted <code>Critical</code> severity.</li>
+</ul></li>
+<li><strong>Bitrot Limits:</strong> Audit R environment ran
+<code>lingtypology 1.1.25</code>, <code>glmmTMB 1.1.11</code>, and
+<code>brms 2.22.0</code> versus <code>renv.lock</code>'s
+<code>1.1.24</code>, <code>1.1.13</code>, and <code>2.23.0</code>; all
+14 <code>glmmTMB</code> estimates and all 9 executed <code>brms</code>
+models reproduced published values bit-for-bit to 4 decimals, showing no
+statistical bitrot (<code>read_demonstratives.R</code> emits a harmless
+<code>dplyr</code> deprecation warning on <code>cur_data()</code>).</li>
+</ul>
+<h2 id="numbered-findings-table">Numbered Findings Table</h2>
+
+<div class="filter-bar" role="region" aria-label="Filter findings">
+  <div class="filter-group">
+    <span class="filter-label">Severity:</span>
+    <button class="filter-btn active" data-filter-type="severity" data-filter-val="all">All (27)</button>
+    <button class="filter-btn" data-filter-type="severity" data-filter-val="Substantive">Substantive (11)</button>
+    <button class="filter-btn" data-filter-type="severity" data-filter-val="Minor">Minor (16)</button>
+  </div>
+  <div class="filter-group">
+    <span class="filter-label">Category:</span>
+    <button class="filter-btn active" data-filter-type="category" data-filter-val="all">All</button>
+    <button class="filter-btn" data-filter-type="category" data-filter-val="Code">Code (11)</button>
+    <button class="filter-btn" data-filter-type="category" data-filter-val="Math">Math (4)</button>
+    <button class="filter-btn" data-filter-type="category" data-filter-val="Numbers">Numbers (4)</button>
+    <button class="filter-btn" data-filter-type="category" data-filter-val="Validity">Validity (3)</button>
+    <button class="filter-btn" data-filter-type="category" data-filter-val="Production">Production (3)</button>
+    <button class="filter-btn" data-filter-type="category" data-filter-val="Citations">Citations (2)</button>
+  </div>
+  <span class="filter-count" id="filter-count">Showing 27 of 27 findings</span>
+</div>
+<div class="table-wrap"><table id="findings-table" class="findings-table">
+<thead>
+<tr>
+<th>#</th>
+<th>Severity</th>
+<th>Affects</th>
+<th>Confidence</th>
+<th>Category</th>
+<th>Location</th>
+<th>Error &amp; impact</th>
+<th>Evidence</th>
+<th>Follow-up / Decision</th>
+</tr>
+</thead>
+<tbody>
+<tr data-severity="Substantive" data-category="Code" data-affects="Headline"><td class="col-num" id="finding-1"><a href="#finding-1" class="finding-anchor">#1</a></td><td class="col-sev"><span class="badge badge-substantive">Substantive</span></td><td class="col-aff"><span class="pill pill-headline">Headline</span></td><td class="col-conf"><span class="conf-tag">Confirmed</span></td><td class="col-cat"><span class="cat-tag cat-code">Code</span></td><td class="col-loc"><code>read_kinship.R</code> L40–41, L60–65; SI Table S3 (p. 4); VoR
+pp. 5, 8 (Figs. 2g, 2k, 3)</td><td class="col-err">Verified on the exact May 7, 2025 published Kinbank snapshot
+(<code>6411ace</code>): <code>k_cousins</code> (and Table S3) includes 4
+niece kin types (<code>mBD, mZD, fBD, fZD</code>, present in 448
+languages) instead of matrilateral female cousins
+(<code>mMBD, mMZD, fMBD, fMZD</code>, 699 languages)—propagated from
+typos in Passmore et al. (2023) S2 Table—corrupting 40.9% (433/1,058) of
+cousin systems, flipping 151 parities, and including 40 languages (15
+with <code>size &gt; 1</code>) with zero true cousin terms;
+<code>k_parentsiblings</code> omits 4 unaged paternal aunt/uncle types
+(<code>mFB, mFZ, fFB, fFZ</code>, 528 languages), altering 7.7%
+(91/1,179) of systems and 51 parities. Even-preference conclusions
+survive in <code>glmmTMB</code> (<code>cousins</code>: 0.640 → 0.619,
+<code>nsys</code> 880 → 743, raw even 59.0% → 61.5%;
+<code>parent's siblings</code>: 0.742 → 0.742, <code>nsys</code> 1,106 →
+1,109).</td><td class="col-ev"><code>scripts/verify_followup_2026-12-26.R</code>,
+<code>followup_2026-12-26_log.txt</code>; Kinbank
+<code>parameters.csv</code>; Passmore et al. (2023) S1 File S2 Table;
+ledger C34</td><td class="col-fud"></td></tr>
+<tr data-severity="Substantive" data-category="Validity" data-affects="Headline"><td class="col-num" id="finding-2"><a href="#finding-2" class="finding-anchor">#2</a></td><td class="col-sev"><span class="badge badge-substantive">Substantive</span></td><td class="col-aff"><span class="pill pill-headline">Headline</span></td><td class="col-conf"><span class="conf-tag">Confirmed</span></td><td class="col-cat"><span class="cat-tag cat-validity">Validity</span></td><td class="col-loc"><code>main_analyses.Rmd</code> L604, L643; VoR pp. 5, 8; SI pp. 4–5
+(Fig. S1)</td><td class="col-err">Undisclosed <code>filter(size &gt; 1)</code> drops 1,439 Kinbank
+systems (597/1,046 = 57.1% of <code>grandchildren</code>, 304/1,173
+<code>grandparents</code>, 233/1,028 <code>nieces+nephews</code>,
+178/1,058 <code>cousins</code>, 72 <code>parent's siblings</code>, 55
+<code>siblings</code>) and 594 Murdock systems (310/535 = 57.9% of
+<code>grandchildren</code>) while Methods p. 8 discloses only dropping
+<code>mG</code>/<code>fG</code>. Although VoR p. 2 exempts the trivial
+1-category partition (and 543/585 Kinbank <code>size = 1</code>
+grandchildren cover all 8 types), including <code>size = 1</code>
+reverses <code>grandchildren</code> to strongly odd
+(<code>0.381 [0.296, 0.474]</code>), contradicting the unqualified claim
+that all 6 subdomains favor even systems (5/6 survive).</td><td class="col-ev"><code>scripts/verify_code_and_data.py</code>,
+<code>code_data_log.txt</code>, <code>scripts/verify_r_fast.R</code>,
+<code>r_fast_log.txt</code>; ledger C35</td><td class="col-fud"></td></tr>
+<tr data-severity="Substantive" data-category="Code" data-affects="Headline"><td class="col-num" id="finding-3"><a href="#finding-3" class="finding-anchor">#3</a></td><td class="col-sev"><span class="badge badge-substantive">Substantive</span></td><td class="col-aff"><span class="pill pill-headline">Headline</span></td><td class="col-conf"><span class="conf-tag">Confirmed</span></td><td class="col-cat"><span class="cat-tag cat-code">Code</span></td><td class="col-loc"><code>analysis/generate_phylogenies.R</code> L53; VoR pp. 4, 7–8
+(Fig. 3)</td><td class="col-err">Inherited from Guzmán Naranjo &amp; Becker (2022),
+<code>build_phylos()</code> uses unescaped unanchored
+<code>str_detect(chain.1, col)</code>, failing to match Glottolog clade
+names containing parentheses (e.g., <code>Ama (Papua New Guinea)</code>)
+even against themselves and spuriously matching substrings
+(<code>Slavic</code> in <code>Balto-Slavic</code>, <code>Ik</code> in
+<code>Ika</code>, <code>Even</code> in <code>Evenki</code>). Alters up
+to 9.1% of pairwise phylogenetic correlations (<code>siblings</code>:
+9.1%, <code>parent's siblings</code>: 8.9%; max abs diff 0.50) and
+shifts 95% CIs up to 0.04 (e.g., moon phases LB 0.489 → 0.448); all
+tested headline conclusions remain intact.</td><td class="col-ev"><code>scripts/verify_r_fast.R</code>, <code>r_fast_log.txt</code>,
+<code>r_phylo_sensitivity_log.txt</code>,
+<code>remaining_gaps_log.txt</code>; ledger C45</td><td class="col-fud"></td></tr>
+<tr data-severity="Substantive" data-category="Math" data-affects="Headline"><td class="col-num" id="finding-4"><a href="#finding-4" class="finding-anchor">#4</a></td><td class="col-sev"><span class="badge badge-substantive">Substantive</span></td><td class="col-aff"><span class="pill pill-headline">Headline</span></td><td class="col-conf"><span class="conf-tag">Confirmed</span></td><td class="col-cat"><span class="cat-tag cat-math">Math</span></td><td class="col-loc">VoR pp. 2, 4, 6 (Methods Eq. 1, Fig. 1); SI pp. 1, 5–6 (Fig.
+S2)</td><td class="col-err">Eq. (1) formally defines a category system as a strict
+point-by-point partition <span class="math inline">R_C: S \times S \to
+\{0,1\}</span> on continuous spaces. Under literal Eq. (1), the fixed
+point 0 of <span class="math inline">t(x)=-x</span> forces only odd
+symmetric partitions of continuous <span
+class="math inline">[-1,1]</span> (contradicting Linear = Both); <span
+class="math inline">r_h = r_v \circ \rho</span> fixes <span
+class="math inline">\pm\pi/2</span> on continuous <span
+class="math inline">S^1</span>, forcing <span class="math inline">k
+\equiv 0 \pmod 4</span> and precluding <span class="math inline">k = 2,
+6</span> in Fig. 1 and SI p. 1; and the fixed origin of the color disk
+forbids the 4-category system on SI p. 6. Predictions recover under an
+unstated modulo-boundary formalism (<span class="math inline">S
+\setminus B</span> with <span class="math inline">T</span>-invariant
+boundary set <span class="math inline">B</span> disjoint from privileged
+points) suggested informally on SI p. 1.</td><td class="col-ev"><code>scripts/verify_math_theory.py</code>,
+<code>math_theory_log.txt</code>; ledger C01, C03, C08</td><td class="col-fud"></td></tr>
+<tr data-severity="Substantive" data-category="Math" data-affects="Headline"><td class="col-num" id="finding-5"><a href="#finding-5" class="finding-anchor">#5</a></td><td class="col-sev"><span class="badge badge-substantive">Substantive</span></td><td class="col-aff"><span class="pill pill-headline">Headline</span></td><td class="col-conf"><span class="conf-tag">Confirmed</span></td><td class="col-cat"><span class="cat-tag cat-math">Math</span></td><td class="col-loc">VoR p. 5 (Australian Aboriginal social classification)</td><td class="col-err">Unqualified proof claims that sex-reversal invariance of the
+marriage relation forces pairing of marriageable categories and
+therefore an even total number of categories. Mathematically false
+without two unstated axioms (exogamy and a unique prescribed
+marriageable category per class, both explicit in White 1963): size-3
+counterexamples (<span class="math inline">M = K_3</span>, or a
+unique-partner involution with one endogamous class) satisfy
+sex-reversal invariance. Empirical AustKin result is unaffected because
+Australian section/subsection/moiety systems satisfy both axioms.</td><td class="col-ev"><code>scripts/verify_math_theory.py</code>,
+<code>math_theory_log.txt</code>; ledger C06</td><td class="col-fud"></td></tr>
+<tr data-severity="Substantive" data-category="Validity" data-affects="Headline"><td class="col-num" id="finding-6"><a href="#finding-6" class="finding-anchor">#6</a></td><td class="col-sev"><span class="badge badge-substantive">Substantive</span></td><td class="col-aff"><span class="pill pill-headline">Headline</span></td><td class="col-conf"><span class="conf-tag">Confirmed</span></td><td class="col-cat"><span class="cat-tag cat-validity">Validity</span></td><td class="col-loc">VoR p. 1 (Abstract), p. 3 (Fig. 2 caption) vs pp. 4–5 (Results, Fig.
+3)</td><td class="col-err">High-visibility summary text overstates empirical support relative
+to Results and the paper's own statistical criterion (95% CI excluding
+0.5): Abstract states unqualifiedly that phases of the moon "tend to
+have an even number of categories", whereas Results p. 4 explicitly
+notes its 95% CI includes 0.5 ("does not have strong support";
+frequentist CI also includes 0.5); Fig. 2 caption claims "panels (c)
+through (m) show a preference for even systems", directly contradicting
+Results p. 5 for panel (m) <code>locational (other)</code> ("overall,
+there is not a strong preference for even-numbered systems", 95% CI
+<code>[0.437, 0.674]</code>, 56% raw even).</td><td class="col-ev">VoR pp. 1, 3, 4–5; <code>r_phylo_sensitivity_log.txt</code>,
+<code>remaining_gaps_log.txt</code>; ledger C53</td><td class="col-fud"></td></tr>
+<tr data-severity="Substantive" data-category="Math" data-affects="Secondary"><td class="col-num" id="finding-7"><a href="#finding-7" class="finding-anchor">#7</a></td><td class="col-sev"><span class="badge badge-substantive">Substantive</span></td><td class="col-aff"><span class="pill pill-secondary">Secondary</span></td><td class="col-conf"><span class="conf-tag">Confirmed</span></td><td class="col-cat"><span class="cat-tag cat-math">Math</span></td><td class="col-loc">SI pp. 8–9 (Spatial demonstratives)</td><td class="col-err">Claims making the same distinctions at each distance level holds "if
+and only [if] a system is distance symmetric" (SI p. 8) and "any
+distance-symmetric system will have a single row pattern only" (SI pp.
+8–9). Under SI p. 7's definition of distance symmetry (distance reversal
+<span class="math inline">d \mapsto D+1-d</span>, confirmed in
+<code>read_demonstratives.R</code> <code>check_symmetry()</code>), both
+statements are mathematically false for all <span class="math inline">D
+\ge 3</span> (and the converse fails at <span class="math inline">D = 2,
+3</span>). In published <code>nintemann_demonstratives.csv</code>, 2
+real <span class="math inline">D = 3</span> languages
+(<code>Tohono O'Odham</code> and <code>Zinacantán Tzotzil</code>)
+exhibit <code>is_distance_symmetric = TRUE</code> with 2 distinct row
+patterns (caused by unnormalized curly apostrophes in
+<code>read_demonstratives.R</code>, see Finding #13).</td><td class="col-ev"><code>scripts/verify_math_theory.py</code>,
+<code>math_theory_log.txt</code>, <code>read_demonstratives.R</code>,
+<code>followup_2026-12-26_log.txt</code>; ledger C18, C19</td><td class="col-fud"></td></tr>
+<tr data-severity="Substantive" data-category="Math" data-affects="Secondary"><td class="col-num" id="finding-8"><a href="#finding-8" class="finding-anchor">#8</a></td><td class="col-sev"><span class="badge badge-substantive">Substantive</span></td><td class="col-aff"><span class="pill pill-secondary">Secondary</span></td><td class="col-conf"><span class="conf-tag">Confirmed</span></td><td class="col-cat"><span class="cat-tag cat-math">Math</span></td><td class="col-loc">VoR p. 7 (Methods — Seasons, Fig. 4a)</td><td class="col-err">Claims the first transformation of Fig. 1 (time reversal) "also
+corresponds to inverting the temperature axis." On the paper's own
+circular seasonal state space <span class="math inline">(T,
+\text{rising/falling})</span> (VoR p. 7), time reversal <span
+class="math inline">(T, s) \mapsto (T, -s)</span> fixes solstices and
+swaps spring <span class="math inline">\leftrightarrow</span> autumn
+(<span class="math inline">r_v</span>), whereas functional temperature
+inversion <span class="math inline">T(t) \mapsto -T(t)</span> maps <span
+class="math inline">(T, s) \mapsto (-T, -s)</span> (half-year shift
+<span class="math inline">\rho</span>, the second transformation) and
+coordinate temperature inversion holding <span
+class="math inline">s</span> fixed maps <span class="math inline">(T, s)
+\mapsto (-T, +s)</span> (<span class="math inline">r_v \circ
+\rho</span>). Neither coincides with time reversal (conclusions
+unaffected since <span class="math inline">D_4</span> contains all
+three).</td><td class="col-ev"><code>scripts/verify_math_theory.py</code>,
+<code>math_theory_log.txt</code>; ledger C11</td><td class="col-fud"></td></tr>
+<tr data-severity="Substantive" data-category="Code" data-affects="Secondary"><td class="col-num" id="finding-9"><a href="#finding-9" class="finding-anchor">#9</a></td><td class="col-sev"><span class="badge badge-substantive">Substantive</span></td><td class="col-aff"><span class="pill pill-secondary">Secondary</span></td><td class="col-conf"><span class="conf-tag">Confirmed</span></td><td class="col-cat"><span class="cat-tag cat-code">Code</span></td><td class="col-loc"><code>main_analyses.Rmd</code> L217 vs L1091; VoR p. 8 (Methods); SI
+p. 8</td><td class="col-err"><code>run_phylo()</code> checks
+<code>domainname == "spatial demonstratives (orientation)"</code> to set
+<code>iter = 10000, adapt_delta = 0.99</code>, but L1091 passes
+<code>"spatial demonstratives (relation)"</code>. Consequently, the
+published orientation-symmetry model actually ran at
+<code>iter = 3000, adapt_delta = 0.95</code> with 3 undisclosed
+divergent transitions (<code>sd_rel_results_phylo$warnings</code> never
+printed), yielding published <code>0.72 [0.61, 0.86]</code>. Running at
+the documented <code>10,000 / 0.99</code> removes all warnings and
+shifts the CI slightly to <code>0.72 [0.61, 0.85]</code> (conclusion
+intact).</td><td class="col-ev"><code>scripts/verify_r_phylo_sensitivity.R</code>,
+<code>r_phylo_sensitivity_log.txt</code>;
+<code>main_analyses.html</code>; ledger C44</td><td class="col-fud"></td></tr>
+<tr data-severity="Substantive" data-category="Code" data-affects="Replication"><td class="col-num" id="finding-10"><a href="#finding-10" class="finding-anchor">#10</a></td><td class="col-sev"><span class="badge badge-substantive">Substantive</span></td><td class="col-aff"><span class="pill pill-replication">Replication</span></td><td class="col-conf"><span class="conf-tag">Confirmed</span></td><td class="col-cat"><span class="cat-tag cat-code">Code</span></td><td class="col-loc"><code>main_analyses.Rmd</code> L1140–1152;
+<code>output/tables/data_area_table.tex</code>; SI Table S1 (p. 2)</td><td class="col-err">Archived <code>main_analyses.Rmd</code>,
+<code>main_analyses.html</code>, and
+<code>output/tables/data_area_table.tex</code> (in Zenodo
+<code>v1.0.0</code>, GitHub <code>6411ace</code>, and already in commit
+<code>ce8c3c7</code>) fail to reproduce published SI Table S1,
+undercounting 13 of 16 domains by 152 domain-language entries (e.g., 212
+vs 233 tense, 1,054 vs 1,081 siblings, 153 vs 156 day names) because
+L1140 patches only <code>area == ""</code> (leaving <code>NA</code> and
+multi-macroarea strings unhandled) and L1152 silently drops non-standard
+area columns.</td><td class="col-ev"><code>output/tables/data_area_table.tex</code>,
+<code>main_analyses.html</code>, <code>remaining_gaps_log.txt</code>; SI
+Table S1 p. 2; ledger C51</td><td class="col-fud"></td></tr>
+<tr data-severity="Substantive" data-category="Code" data-affects="Replication"><td class="col-num" id="finding-11"><a href="#finding-11" class="finding-anchor">#11</a></td><td class="col-sev"><span class="badge badge-substantive">Substantive</span></td><td class="col-aff"><span class="pill pill-replication">Replication</span></td><td class="col-conf"><span class="conf-tag">Confirmed</span></td><td class="col-cat"><span class="cat-tag cat-code">Code</span></td><td class="col-loc">Archived Zenodo <code>v1.0.0</code> (<code>2febff3</code>,
+<a href="https://doi.org/10.5281/zenodo.17429647" target="_blank" rel="noopener"><code>10.5281/zenodo.17429647</code></a>); VoR p. 9 (Data &amp; Code
+availability)</td><td class="col-err">Published Zenodo <code>v1.0.0</code> archive (and prior GitHub
+<code>701b681</code>) cannot end-to-end reproduce two intermediate
+datasets: (a) <code>data/rawdata/kinbank/</code> holds an older Dec 2024
+snapshot (1,235 languages) that does not reproduce
+<code>data/kinbank_kinship.csv</code> (1,254 languages); and (b)
+<code>read_demonstratives.R</code> (generating
+<code>data/nintemann_demonstratives.csv</code>) is absent.
+<strong>Resolved on GitHub <code>cskemp/parity</code> <code>main</code>
+in commit <code>6411ace</code></strong> (both scripts now reproduce
+their published CSVs bit-for-bit); remains open on the published Zenodo
+<code>v1.0.0</code> archive until a new release is archived.</td><td class="col-ev"><code>code_data_log.txt</code>,
+<code>followup_2026-12-26_log.txt</code>; <code>cskemp/parity</code>
+commit <code>6411ace</code>; ledger C52</td><td class="col-fud"></td></tr>
+<tr data-severity="Minor" data-category="Code" data-affects="Secondary"><td class="col-num" id="finding-12"><a href="#finding-12" class="finding-anchor">#12</a></td><td class="col-sev"><span class="badge badge-minor">Minor</span></td><td class="col-aff"><span class="pill pill-secondary">Secondary</span></td><td class="col-conf"><span class="conf-tag">Confirmed</span></td><td class="col-cat"><span class="cat-tag cat-code">Code</span></td><td class="col-loc"><code>data/rawdata/nintemann_demonstratives/read_demonstratives.R</code>
+L28–29, L61–84 (in <code>6411ace</code>); SI p. 6</td><td class="col-err">Completeness filter <code>full = (cell_count == 3 * dlevel)</code>
+misses non-contiguous distance levels: <strong>South Efate</strong> has
+only <code>D1</code> and <code>D3</code> (missing <code>D2</code>) in
+raw Nintemann data yet passes as complete (<code>6 == 3 * 2</code>), and
+<code>create_reversal_permutation(2)</code> maps <code>D1 → D2</code>,
+<code>D3 → NA</code>, leaving <code>D1</code> ordered before
+<code>D3</code> (testing the identity permutation rather than reversal).
+No effect on South Efate's <code>TRUE/TRUE</code> labels since all 6
+cells have distinct terms, though an incomplete 3-level grid is retained
+among the 193 analyzed languages.</td><td class="col-ev"><code>read_demonstratives.R</code> L28–29, L61–84;
+<code>followup_2026-12-26_log.txt</code>; ledger C74</td><td class="col-fud"></td></tr>
+<tr data-severity="Minor" data-category="Code" data-affects="Secondary"><td class="col-num" id="finding-13"><a href="#finding-13" class="finding-anchor">#13</a></td><td class="col-sev"><span class="badge badge-minor">Minor</span></td><td class="col-aff"><span class="pill pill-secondary">Secondary</span></td><td class="col-conf"><span class="conf-tag">Confirmed</span></td><td class="col-cat"><span class="cat-tag cat-code">Code</span></td><td class="col-loc"><code>data/rawdata/nintemann_demonstratives/read_demonstratives.R</code>
+L20–21 (in <code>6411ace</code>); SI pp. 7–8</td><td class="col-err">Concatenates raw <code>Word</code> strings into
+<code>word_string</code> without normalizing Unicode curly vs. straight
+apostrophes (<code>‘</code>, <code>’</code>, <code>'</code>), miscoding
+2 of 193 languages: <strong>Tohono O'Odham</strong>
+(<code>is_distance_symmetric</code>: <code>TRUE → FALSE</code>) and
+<strong>Zinacantán Tzotzil</strong> (<code>is_relation_symmetric</code>:
+<code>FALSE → TRUE</code>, 2 row patterns → 1). Aggregate proportions
+shift negligibly (<code>D</code>: 175/193 = 90.7% → 174/193 = 90.2%;
+<code>O</code>: 131/193 = 67.9% → 132/193 = 68.4%).</td><td class="col-ev"><code>read_demonstratives.R</code> L20–21;
+<code>followup_2026-12-26_log.txt</code>; ledger C75</td><td class="col-fud"></td></tr>
+<tr data-severity="Minor" data-category="Code" data-affects="Replication"><td class="col-num" id="finding-14"><a href="#finding-14" class="finding-anchor">#14</a></td><td class="col-sev"><span class="badge badge-minor">Minor</span></td><td class="col-aff"><span class="pill pill-replication">Replication</span></td><td class="col-conf"><span class="conf-tag">Confirmed</span></td><td class="col-cat"><span class="cat-tag cat-code">Code</span></td><td class="col-loc"><code>main_analyses.Rmd</code> L675; VoR pp. 5, 8 (AustKin)</td><td class="col-err">Undisclosed manual override
+<code>mutate(size = if_else(Name == "Mayi-Kutuna", 4, size))</code>
+corrects <code>Mayi-Kutuna</code> from <code>NumEntries = 6</code> in
+<code>austkin_sizes.csv</code> to 4. Raw <code>austkin_scrape.txt</code>
+(L4872–4888) confirms <code>Mayi-Kutuna</code> genuinely has a 4-section
+system (Link 1 clean 4 rows; Link 2 malformed 6-row table with
+duplicated <code>Mantyingumu</code>), so the fix is substantively valid,
+but non-disclosure impedes replication from
+<code>austkin_sizes.csv</code>.</td><td class="col-ev"><code>main_analyses.Rmd</code> L675; <code>code_data_log.txt</code>;
+<code>austkin_scrape.txt</code> L4872–4888; ledger C38</td><td class="col-fud"></td></tr>
+<tr data-severity="Minor" data-category="Code" data-affects="Replication"><td class="col-num" id="finding-15"><a href="#finding-15" class="finding-anchor">#15</a></td><td class="col-sev"><span class="badge badge-minor">Minor</span></td><td class="col-aff"><span class="pill pill-replication">Replication</span></td><td class="col-conf"><span class="conf-tag">Confirmed</span></td><td class="col-cat"><span class="cat-tag cat-code">Code</span></td><td class="col-loc"><code>main_analyses.Rmd</code> L492; VoR p. 8 (Non-cardinal
+directional systems)</td><td class="col-err">Undisclosed exclusion of 1 <code>compass_relative</code> system
+(<code>Yanyuwa</code>, size 4) from <code>ozspace_sizes.csv</code>;
+Methods p. 8 lists only topographic and vertical-elevation systems (and
+mixed systems containing them) as excluded.</td><td class="col-ev"><code>main_analyses.Rmd</code> L492; <code>code_data_log.txt</code>;
+<code>ozspace_sizes.csv</code>; ledger C40</td><td class="col-fud"></td></tr>
+<tr data-severity="Minor" data-category="Numbers" data-affects="Record"><td class="col-num" id="finding-16"><a href="#finding-16" class="finding-anchor">#16</a></td><td class="col-sev"><span class="badge badge-minor">Minor</span></td><td class="col-aff"><span class="pill pill-record">Record</span></td><td class="col-conf"><span class="conf-tag">Confirmed</span></td><td class="col-cat"><span class="cat-tag cat-numbers">Numbers</span></td><td class="col-loc">VoR p. 4 (Fig. 3); SI p. 9 (Fig. S4); <code>main_analyses.Rmd</code>
+L383, L811–826</td><td class="col-err">Fig. 3 and Fig. S4 y-axis labels state
+<code>deictic day names (n = 157)</code> (and
+<code>main_analyses.html</code> TABLE 0 prints
+<code>nlang = 157, nsys = 157</code>), whereas both phylogenetic and
+frequentist regressions actually fitted <code>n = 156</code> (Natleba
+dropped for missing glottocode), matching Methods p. 7 and Tables S1–S2.
+Zero statistical impact.</td><td class="col-ev"><code>scripts/verify_r_fast.R</code>, <code>r_fast_log.txt</code>,
+<code>r_phylo_sensitivity_log.txt</code>; visual check of Fig. 3 &amp;
+Fig. S4; ledger C26</td><td class="col-fud"></td></tr>
+<tr data-severity="Minor" data-category="Numbers" data-affects="Record"><td class="col-num" id="finding-17"><a href="#finding-17" class="finding-anchor">#17</a></td><td class="col-sev"><span class="badge badge-minor">Minor</span></td><td class="col-aff"><span class="pill pill-record">Record</span></td><td class="col-conf"><span class="conf-tag">Confirmed</span></td><td class="col-cat"><span class="cat-tag cat-numbers">Numbers</span></td><td class="col-loc">VoR p. 4 (Moon phases, Fig. 2d); <code>main_analyses.Rmd</code>
+L442</td><td class="col-err">Text states Fig. 2d shows the 52 collected moon-phase systems, but
+<code>main_analyses.Rmd</code> L442 applies
+<code>filter(!is.na(gcode))</code> prior to counting/plotting, so Fig.
+2d plots only 51 systems (18 of size 4; 34 even, 17 odd instead of 19 of
+size 4; 35 even, 17 odd).</td><td class="col-ev"><code>code_data_log.txt</code>; high-res visual check of
+<code>Fig2_HTML.jpg</code> &amp; VoR p. 3; ledger C31</td><td class="col-fud"></td></tr>
+<tr data-severity="Minor" data-category="Numbers" data-affects="Record"><td class="col-num" id="finding-18"><a href="#finding-18" class="finding-anchor">#18</a></td><td class="col-sev"><span class="badge badge-minor">Minor</span></td><td class="col-aff"><span class="pill pill-record">Record</span></td><td class="col-conf"><span class="conf-tag">Confirmed</span></td><td class="col-cat"><span class="cat-tag cat-numbers">Numbers</span></td><td class="col-loc">SI pp. 6–7 (Fig. S3a–b); <code>main_analyses.Rmd</code>
+L975–1063</td><td class="col-err">Text states Serbian/Croatian were deduplicated "leaving 193
+languages for analysis. The eight most common systems are shown in
+Figure S3a", but Fig. S3a and Fig. S3b plot 194 languages
+(<code>n = 71</code> includes both; bars sum to 194 = 176+18 and 132+62)
+prior to deduplication on L1065. Percentages (91%, 68%) are unchanged
+under rounding.</td><td class="col-ev"><code>code_data_log.txt</code>; <code>main_analyses.Rmd</code>
+L975–1071; ledger C49</td><td class="col-fud"></td></tr>
+<tr data-severity="Minor" data-category="Numbers" data-affects="Record"><td class="col-num" id="finding-19"><a href="#finding-19" class="finding-anchor">#19</a></td><td class="col-sev"><span class="badge badge-minor">Minor</span></td><td class="col-aff"><span class="pill pill-record">Record</span></td><td class="col-conf"><span class="conf-tag">Confirmed</span></td><td class="col-cat"><span class="cat-tag cat-numbers">Numbers</span></td><td class="col-loc">SI p. 7 (Spatial demonstratives)</td><td class="col-err">Text states "6 of the 8 systems in Figure S3a are orientation
+symmetric", whereas only 5 of the 8 panels carry the <code>O</code>
+label (<code>n = 71, 29, 13, 8, 6</code>), consistent with SI p. 9 which
+itself identifies the 3 non-orientation-symmetric panels (3rd, 5th,
+8th).</td><td class="col-ev"><code>code_data_log.txt</code>; visual check of SI p. 7 Fig. S3a;
+ledger C48</td><td class="col-fud"></td></tr>
+<tr data-severity="Minor" data-category="Validity" data-affects="Record"><td class="col-num" id="finding-20"><a href="#finding-20" class="finding-anchor">#20</a></td><td class="col-sev"><span class="badge badge-minor">Minor</span></td><td class="col-aff"><span class="pill pill-record">Record</span></td><td class="col-conf"><span class="conf-tag">Confirmed</span></td><td class="col-cat"><span class="cat-tag cat-validity">Validity</span></td><td class="col-loc">VoR p. 1 (Abstract) vs p. 2, p. 7, p. 9</td><td class="col-err">Abstract states the theory is tested against "cross-linguistic data
+previously compiled for a range of domains ... including ... phases of
+the moon", contradicting VoR p. 2 ("mostly compiled") and Methods p. 7 /
+Data Availability p. 9 (moon-phase database newly compiled for this
+study).</td><td class="col-ev">VoR pp. 1, 2, 7, 9; ledger C54</td><td class="col-fud"></td></tr>
+<tr data-severity="Minor" data-category="Code" data-affects="Record"><td class="col-num" id="finding-21"><a href="#finding-21" class="finding-anchor">#21</a></td><td class="col-sev"><span class="badge badge-minor">Minor</span></td><td class="col-aff"><span class="pill pill-record">Record</span></td><td class="col-conf"><span class="conf-tag">Confirmed</span></td><td class="col-cat"><span class="cat-tag cat-code">Code</span></td><td class="col-loc">VoR p. 8 (Methods — Regression models)</td><td class="col-err">States all default <code>brms</code> priors are "a half student-t
+prior with 3 degrees of freedom, a location of 0 and a scale of 2.5";
+<code>brms::get_prior()</code> actually sets a full symmetric
+<code>student_t(3, 0, 2.5)</code> prior on <code>Intercept</code> (half
+Student-<span class="math inline">t</span> with <code>lb = 0</code>
+applies only to <code>sd</code>). Code uses <code>brms</code> defaults
+unaffected.</td><td class="col-ev"><code>scripts/verify_remaining_gaps.R</code>,
+<code>remaining_gaps_log.txt</code>; ledger C43</td><td class="col-fud"></td></tr>
+<tr data-severity="Minor" data-category="Code" data-affects="Record"><td class="col-num" id="finding-22"><a href="#finding-22" class="finding-anchor">#22</a></td><td class="col-sev"><span class="badge badge-minor">Minor</span></td><td class="col-aff"><span class="pill pill-record">Record</span></td><td class="col-conf"><span class="conf-tag">Confirmed</span></td><td class="col-cat"><span class="cat-tag cat-code">Code</span></td><td class="col-loc">VoR p. 7 (Methods), p. 10 (Ref 55); <code>renv.lock</code>;
+<code>data/README.md</code></td><td class="col-err">Stale version metadata: Methods p. 7 cites <code>lingtypology</code>
+v1.1.20 and Glottolog 5.0 (Ref 55, Zenodo <code>10804357</code>),
+whereas archived <code>renv.lock</code> (Zenodo <code>v1.0.0</code> and
+GitHub <code>6411ace</code>) pins <code>lingtypology</code> v1.1.24 and
+<code>data/README.md</code> states <code>data/languoid.csv</code> was
+downloaded from Glottolog 5.1 (while linking the Glottolog 5.0
+DOI).</td><td class="col-ev"><code>renv.lock</code>, <code>data/README.md</code>, VoR pp. 7, 10;
+ledger C46</td><td class="col-fud"></td></tr>
+<tr data-severity="Minor" data-category="Citations" data-affects="Record"><td class="col-num" id="finding-23"><a href="#finding-23" class="finding-anchor">#23</a></td><td class="col-sev"><span class="badge badge-minor">Minor</span></td><td class="col-aff"><span class="pill pill-record">Record</span></td><td class="col-conf"><span class="conf-tag">Confirmed</span></td><td class="col-cat"><span class="cat-tag cat-citations">Citations</span></td><td class="col-loc">SI p. 1 (Supplementary Discussion — Privileged points)</td><td class="col-err">Verbatim quote from Cope (1919, p. 135) contains two OCR corruptions
+of Indigenous ethnonym spellings: <code>"Juanenfo"</code> (for
+<strong>Juaneño</strong>) and <code>"Zufi"</code> (for
+<strong>Zuñi</strong>).</td><td class="col-ev">Visual check of Cope (1919) p. 135
+(<code>cope_calendarsoftheindiansnorthofmexico.pdf</code>, PDF p. 20;
+Internet Archive <code>calendarsofindia00cope_0</code>); ledger C61</td><td class="col-fud"></td></tr>
+<tr data-severity="Minor" data-category="Citations" data-affects="Record"><td class="col-num" id="finding-24"><a href="#finding-24" class="finding-anchor">#24</a></td><td class="col-sev"><span class="badge badge-minor">Minor</span></td><td class="col-aff"><span class="pill pill-record">Record</span></td><td class="col-conf"><span class="conf-tag">Confirmed</span></td><td class="col-cat"><span class="cat-tag cat-citations">Citations</span></td><td class="col-loc">VoR p. 8 (Methods — Folk biology)</td><td class="col-err">Page attribution on quoted critique of Brown reads
+<code>"([62, 63], p 344)"</code>, whereas Ref 63 (Ellen 1987) spans pp.
+123–130; p. 344 belongs exclusively to Ref 62 (Randall &amp; Hunn 1984,
+pp. 329–349).</td><td class="col-ev">VoR pp. 8, 10 (Refs 62, 63); ledger C67</td><td class="col-fud"></td></tr>
+<tr data-severity="Minor" data-category="Production" data-affects="Record"><td class="col-num" id="finding-25"><a href="#finding-25" class="finding-anchor">#25</a></td><td class="col-sev"><span class="badge badge-minor">Minor</span></td><td class="col-aff"><span class="pill pill-record">Record</span></td><td class="col-conf"><span class="conf-tag">Confirmed</span></td><td class="col-cat"><span class="cat-tag cat-production">Production</span></td><td class="col-loc">VoR p. 3 (Results — Deictic day names)</td><td class="col-err">Broken supplementary cross-reference points readers to
+<em>"frequentist confidence intervals are reported in Fig. S5"</em>; the
+SI contains only Figures S1–S4, and the frequentist confidence interval
+plot is Figure S4 (SI p. 9).</td><td class="col-ev">Visual check of VoR p. 3 &amp; <code>MOESM2_ESM.pdf</code> pp. 1–10
+(also present in <code>preprint_qep2j_v2.pdf</code> p. 8)</td><td class="col-fud"></td></tr>
+<tr data-severity="Minor" data-category="Production" data-affects="Record"><td class="col-num" id="finding-26"><a href="#finding-26" class="finding-anchor">#26</a></td><td class="col-sev"><span class="badge badge-minor">Minor</span></td><td class="col-aff"><span class="pill pill-record">Record</span></td><td class="col-conf"><span class="conf-tag">Confirmed</span></td><td class="col-cat"><span class="cat-tag cat-production">Production</span></td><td class="col-loc">SI p. 3 (Table S2); <code>main_analyses.Rmd</code> L1177</td><td class="col-err">R operator-precedence bug <code>2:top_family_count + 1</code>
+misplaces <code>Afro-Asiatic</code> out of alphabetical order after
+<code>Uto-Aztecan</code>; additionally, Table S2 omits
+<code>social categories</code> without explanation while SI p. 2 states
+Tables S1 and S2 show distributions "for all data sets described in the
+main text".</td><td class="col-ev"><code>main_analyses.Rmd</code> L1177; visual check of
+<code>MOESM2_ESM.pdf</code> pp. 2–3</td><td class="col-fud"></td></tr>
+<tr data-severity="Minor" data-category="Production" data-affects="Record"><td class="col-num" id="finding-27"><a href="#finding-27" class="finding-anchor">#27</a></td><td class="col-sev"><span class="badge badge-minor">Minor</span></td><td class="col-aff"><span class="pill pill-record">Record</span></td><td class="col-conf"><span class="conf-tag">Confirmed</span></td><td class="col-cat"><span class="cat-tag cat-production">Production</span></td><td class="col-loc">VoR pp. 4, 6, 7, 8, 9; SI p. 8</td><td class="col-err">Localized copyediting/typesetting slips across VoR and SI (all also
+present in <code>preprint_qep2j_v2.pdf</code>): unclosed parenthesis on
+VoR p. 4
+(<code>(new moon, first quarter, full moon and third quarter,</code>);
+misspelled surname <code>Kelly</code> vs <code>Kelley</code> (VoR p. 7
+vs Ref 57); <code>Pama-Nyungyan</code> vs <code>Pama-Nyungan</code> (VoR
+p. 8 vs Table S2); missing umlaut <code>ubermorgen</code> 3x (VoR p. 6);
+missing space <code>wcsR</code> (VoR p. 9); <code>3th Conference</code>
+for <code>13th Conference</code> in Ref 39 (VoR p. 9); missing
+<code>if</code> in <em>"if and only a system"</em> (SI p. 8).</td><td class="col-ev">Visual check of <code>PMC12805004.pdf</code>,
+<code>MOESM2_ESM.pdf</code>, <code>PMC12805004.xml</code>, and
+<code>preprint_qep2j_v2.pdf</code></td><td class="col-fud"></td></tr>
+</tbody>
+</table></div>
+<h2 id="bitrot--non-error-notes">Bitrot &amp; Non-Error Notes</h2>
+<ul>
+<li><strong>Group notation <span class="math inline">D_2</span> and
+<span class="math inline">D_4</span> (VoR p. 6, Methods — C09):</strong>
+Not an error; Methods p. 6 explicitly specifies the standard algebraic
+order-<span class="math inline">2n</span> convention (<span
+class="math inline">D_2 \cong Z_2</span> of order 2; <span
+class="math inline">D_4 \cong V_4</span> of order 4).</li>
+<li><strong>Overlapping categories critique (refuted during 2026-12-25
+Refutation Pass):</strong> Methods p. 6 explicitly states the approach
+<em>"can also be generalized to systems with overlapping
+categories"</em>, and under set-family invariance restricted to proper
+subsets of <span class="math inline">\{0,1\}^d</span>, all orbits under
+<span class="math inline">\mathbb{Z}_2^d</span> remain even.</li>
+<li><strong>Murdock &amp; AustKin preprocessing
+(<code>read_murdock_kinship.R</code>,
+<code>parse_scrape.py</code>):</strong> Verified bit-for-bit
+reproduction of <code>murdock_kinship.csv</code> and
+<code>austkin_sizes.csv</code>; all Murdock column indices match Kemp
+&amp; Regier (2012) <code>mastertree.pdf</code>.
+(<code>read_murdock_kinship.R</code>'s trailing debug plot command
+throws a harmless <code>object 'parity' not found</code> error after
+writing <code>murdock_kinship.csv</code>.)</li>
+<li><strong>Tense <code>size = 1</code> &amp; WCS color threshold
+robustness (C27, C41):</strong> Excluding the 23 optional single-tense
+systems still yields an odd preference strictly below 0.5
+(<code>0.367 [0.194, 0.484]</code>, exact phylo, 0 warnings); WCS color
+remains balanced across 50%–80% modal-response thresholds.</li>
+<li><strong>Unreported <code>all_results_bayes</code> Stan warnings
+(<code>main_analyses.html</code> TABLE 1):</strong> Explicitly noted in
+<code>main_analyses.Rmd</code> as excluded from the paper; not an error
+in the published record.</li>
+<li><strong>Fig. 4b Northern Hemisphere moon-phase icons (C12):</strong>
+Visually verified as astronomically accurate.</li>
+<li><strong>External link status (Category 8):</strong>
+<a href="http://ehrafworldcultures.yale.edu/" target="_blank" rel="noopener"><code>http://ehrafworldcultures.yale.edu/</code></a> returned HTTP 451 and
+<a href="https://doi.org/10.1038/s41467-025-67463-4" target="_blank" rel="noopener"><code>https://doi.org/10.1038/s41467-025-67463-4</code></a> returned
+transient HTTP 503 during audit; neither indicates a broken URL.</li>
+</ul>
+
+  </main>
+
+  <footer class="page-footer">
+    <span>Generated from <code>kemp_2026_symmetry/post_publication_review_2026-12-26.md</code>.</span>
+    <span><a href="index.html">All Audits</a> &middot; <a href="https://github.com/cskemp/paper_audits" target="_blank" rel="noopener">GitHub Repository</a></span>
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      if (window.katex) {
+        document.querySelectorAll('.math').forEach(function (el) {
+          katex.render(el.textContent, el, {
+            displayMode: el.classList.contains('display'),
+            throwOnError: false
+          });
+        });
+      }
+      const state = { severity: 'all', category: 'all' };
+      const rows = Array.from(document.querySelectorAll('#findings-table tbody tr'));
+      const countEl = document.getElementById('filter-count');
+      const buttons = Array.from(document.querySelectorAll('.filter-btn'));
+
+      function applyFilters() {
+        let shown = 0;
+        rows.forEach((row) => {
+          const matchSev = state.severity === 'all' || row.dataset.severity === state.severity;
+          const matchCat = state.category === 'all' || row.dataset.category === state.category;
+          const visible = matchSev && matchCat;
+          row.classList.toggle('hidden-row', !visible);
+          if (visible) shown += 1;
+        });
+        if (countEl) {
+          countEl.textContent = `Showing ${shown} of ${rows.length} findings`;
+        }
+      }
+
+      buttons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const type = btn.dataset.filterType;
+          const val = btn.dataset.filterVal;
+          state[type] = val;
+          buttons
+            .filter((b) => b.dataset.filterType === type)
+            .forEach((b) => b.classList.toggle('active', b === btn));
+          applyFilters();
+        });
+      });
+    });
+  </script>
+</body>
+</html>

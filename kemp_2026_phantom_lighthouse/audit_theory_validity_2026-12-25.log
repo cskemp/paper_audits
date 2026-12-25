@@ -1,0 +1,107 @@
+======================================================================
+1. RETINAL ANGULAR SPEED (SPHERICAL RETINA) vs FLAT PINHOLE PROJECTION
+   Claims C02, C03, C04, C05
+======================================================================
+1a. Spherical retina (angular speed psi_dot(t) = omega*(s+t)/sqrt(t^2+h^2)):
+  Model discrete near (t=17 m, phi=59.05 deg)      | phi=59.05 deg | s*(inf)= 16.06 m | s*(2499)= 16.27 m | s*(1000)= 16.59 m
+  Model continuous near (phi=60 deg, t=16.37 m)    | phi=60.00 deg | s*(inf)= 16.37 m | s*(2499)= 16.58 m | s*(1000)= 16.91 m
+  VR spotlight near edge (t=15 m, phi=62.12 deg)   | phi=62.12 deg | s*(inf)= 17.07 m | s*(2499)= 17.29 m | s*(1000)= 17.63 m
+  Quest 2 half-VFOV horizontal gaze (phi=49 deg)   | phi=49.00 deg | s*(inf)= 12.92 m | s*(2499)= 13.11 m | s*(1000)= 13.41 m
+  Yang & Purves max elevation (phi=36 deg)         | phi=36.00 deg | s*(inf)=  9.21 m | s*(2499)=  9.39 m | s*(1000)=  9.66 m
+  Directly overhead (t=0 m, phi=90 deg)            | phi=90.00 deg | s*(inf)= 28.35 m | s*(2499)= 28.67 m | s*(1000)= 29.17 m
+  Peak check s=10.0 m: t_peak= 80.37 m (= h^2/s), psi_dot(17)=0.8168, psi_dot(2499)=1.0039
+  Peak check s=20.0 m: t_peak= 40.19 m (= h^2/s), psi_dot(17)=1.1193, psi_dot(2499)=1.0079
+  Peak check s=67.0 m: t_peak= 12.00 m (= h^2/s), psi_dot(17)=2.5411, psi_dot(2499)=1.0267
+
+1b. Flat pinhole camera with upward gaze pitch alpha:
+    v_flat(t) = f*omega*(s+t)/(t*cos(alpha)+h*sin(alpha))
+    dv_flat/dt sign = sign(h*sin(alpha) - s*cos(alpha)) -> parallel iff s = h*tan(alpha)
+  alpha= 0 deg -> s* = h*tan(alpha) =     0.00 m
+  alpha=15 deg -> s* = h*tan(alpha) =     7.60 m
+  alpha=30 deg -> s* = h*tan(alpha) =    16.37 m
+  alpha=45 deg -> s* = h*tan(alpha) =    28.35 m
+  alpha=60 deg -> s* = h*tan(alpha) =    49.10 m
+  alpha=67 deg -> s* = h*tan(alpha) =    66.79 m
+  alpha=80 deg -> s* = h*tan(alpha) =   160.78 m
+  alpha=90 deg -> s* = h*tan(alpha) =      inf m
+  Counterexample alpha=30 deg, s=10.00 m: v_flat(t=[17,50,200,2499]) = [0.93434 1.04391 1.12072 1.15178]
+  Counterexample alpha=30 deg, s=16.37 m: v_flat(t=[17,50,200,2499]) = [1.1547 1.1547 1.1547 1.1547]
+  Counterexample alpha=30 deg, s=25.00 m: v_flat(t=[17,50,200,2499]) = [1.45342 1.30489 1.20077 1.15866]
+
+======================================================================
+2. SIDE-VIEWED BENT BEAM: BAYES vs FLAT PLANE vs SPHERICAL RETINA
+   Claims C06, C08
+======================================================================
+  Actual Unity VR (y=10-1.65, z=25):
+    L=15.0 m: Bayes tilt= 5.27 deg | Sphere const-elevation tilt= 5.27 deg | Flat plane tilt= 0.00 deg | horiz elev 18.47->15.98 deg
+    L=30.0 m: Bayes tilt= 8.82 deg | Sphere const-elevation tilt= 8.82 deg | Flat plane tilt= 0.00 deg | horiz elev 18.47->12.07 deg
+    L=50.0 m: Bayes tilt=11.56 deg | Sphere const-elevation tilt=11.56 deg | Flat plane tilt= 0.00 deg | horiz elev 18.47->8.50 deg
+  Paper claimed VR (y=30-1.65, z=25):
+    L=15.0 m: Bayes tilt=18.42 deg | Sphere const-elevation tilt=16.83 deg | Flat plane tilt= 0.00 deg | horiz elev 48.59->44.20 deg
+    L=30.0 m: Bayes tilt=21.20 deg | Sphere const-elevation tilt=26.30 deg | Flat plane tilt= 0.00 deg | horiz elev 48.59->35.98 deg
+    L=50.0 m: Bayes tilt=25.69 deg | Sphere const-elevation tilt=32.82 deg | Flat plane tilt= 0.00 deg | horiz elev 48.59->26.89 deg
+  2b. Least-squares zero-slope tilt at actual Unity VR (y=10-1.65, z=25): Bayes vs Constant-d=1000m (overestimation):
+    L in [ 0.0, 30.0] m: Bayes zero-slope= 9.70 deg vs Constant-d=1000m= 9.65 deg
+    L in [ 0.0, 50.0] m: Bayes zero-slope=13.70 deg vs Constant-d=1000m=13.65 deg
+    L in [10.0, 60.0] m: Bayes zero-slope=19.92 deg vs Constant-d=1000m=19.70 deg
+  2b2. SYNS y_hat(theta) monotonicity & yawed flat-plane tilt tan(beta) = (h/z0)*tan(gamma):
+    SYNS y_hat(theta) 1-deg bins: dips > 0.05 m start at 44.2 deg (y=10.01->9.91 m); VR stimulus range is [8.5, 20.5] deg
+    Flat plane yawed left by gamma= 0.0 deg -> horizontal tilt beta =  0.00 deg
+    Flat plane yawed left by gamma=27.8 deg -> horizontal tilt beta =  9.99 deg
+    Flat plane yawed left by gamma=38.7 deg -> horizontal tilt beta = 14.98 deg
+  2c. Bent-beam height & depth curvature across observer positions (Claim C08):
+    (h= 8.35, z0=25.0): y_hat 6.28->2.44 m; z_hat 18.82->7.30 m
+    (h=28.35, z0=25.0): y_hat 10.07->5.66 m; z_hat 8.88->4.99 m
+    (h=28.35, z0=40.0): y_hat 9.01->5.50 m; z_hat 12.71->7.76 m
+    (h=28.35, z0=17.0): y_hat 10.66->5.71 m; z_hat 6.39->3.43 m
+    (h=50.00, z0=30.0): y_hat 10.67->7.71 m; z_hat 6.40->4.62 m
+
+======================================================================
+3. LOGNORMAL LIKELIHOOD & LIDAR MAX-RANGE TRUNCATION ARTIFACT
+   Claims C07, C11
+======================================================================
+  SYNS (truncated prior): max nonzero d at 0.6 deg = 125.6 m; posterior mean at d_true=2499m = 125.52 m; mass in top-5 bins = 0.995447; raw max likelihood = 0.00e+00
+  SYNS (extrapolated tail alpha=1.88): d_hat_far=2497.34 m (true 2499.16 m), inferred height at 2499m=28.33 m (true 28.35 m), t_hat_near/t_near=0.96263 < t_hat_far/t_far=0.99927 -> s* = inf
+  Yang & Purves (truncated prior): max nonzero d at 0.6 deg = 249.6 m; posterior mean at d_true=2499m = 249.57 m; mass in top-5 bins = 0.999989; raw max likelihood = 0.00e+00
+  Yang & Purves (extrapolated tail alpha=2.94): d_hat_far=2492.23 m (true 2499.16 m), inferred height at 2499m=28.27 m (true 28.35 m), t_hat_near/t_near=0.97530 < t_hat_far/t_far=0.99723 -> s* = inf
+  Exact analytical check: for P(d) ~ d^(-alpha), E[d|d*=d_true] = d_true * exp((1.5 - alpha)*sigma^2):
+    alpha=1.5: d_hat/d_true = 1.000000, drop from 28.35 m = 0.000 m
+    alpha=2.0: d_hat/d_true = 0.999032, drop from 28.35 m = 0.027 m
+    alpha=3.0: d_hat/d_true = 0.997100, drop from 28.35 m = 0.082 m
+    alpha=4.0: d_hat/d_true = 0.995172, drop from 28.35 m = 0.137 m
+
+  3b. Lognormal sigma sweep on SYNS (as-published d<=125.6m vs untruncated 20km tail vs conjugate lognormal):
+    sigma=0.044 | pub-SYNS s*(mean)= 119.6 m P(>=120)=1.000 | 20km-SYNS s*(mean)=    inf s*(med)=    inf | conj-LN s*(mean)=288452.9
+    sigma=0.500 | pub-SYNS s*(mean)= 182.3 m P(>=120)=0.377 | 20km-SYNS s*(mean)=    inf s*(med)=    inf | conj-LN s*(mean)=  1864.6
+    sigma=1.000 | pub-SYNS s*(mean)= 167.6 m P(>=120)=0.068 | 20km-SYNS s*(mean)=    inf s*(med)=11103.6 | conj-LN s*(mean)=   396.1
+    sigma=1.500 | pub-SYNS s*(mean)= 136.5 m P(>=120)=0.025 | 20km-SYNS s*(mean)=15488.3 s*(med)= 1105.8 | conj-LN s*(mean)=   188.3
+    sigma=2.000 | pub-SYNS s*(mean)= 112.1 m P(>=120)=0.013 | 20km-SYNS s*(mean)= 2691.7 s*(med)=  324.3 | conj-LN s*(mean)=   128.1
+    sigma=3.000 | pub-SYNS s*(mean)=  88.5 m P(>=120)=0.007 | 20km-SYNS s*(mean)=  936.0 s*(med)=  125.1 | conj-LN s*(mean)=    90.3
+    sigma=5.000 | pub-SYNS s*(mean)=  74.9 m P(>=120)=0.005 | 20km-SYNS s*(mean)=  528.4 s*(med)=   75.0 | conj-LN s*(mean)=    73.0
+    sigma=  inf | pub-SYNS s*(mean)=  67.0 m P(>=120)=0.003 | 20km-SYNS s*(mean)=  377.3 s*(med)=   59.7 | conj-LN s*(mean)=    63.8
+
+======================================================================
+4. BAYESIAN UNIFORM MODEL ROBUSTNESS & SI p.3 CHECK
+   Claims C01, C09, C10, C16
+======================================================================
+  SYNS uniform mean theta_max=20.00 deg: s*(2499m)= 57.70 m | s*(1000m VR)= 64.17 m | s*(inf)= 52.89 m
+  SYNS uniform mean theta_max=36.00 deg: s*(2499m)= 59.43 m | s*(1000m VR)= 64.05 m | s*(inf)= 55.87 m
+  SYNS uniform mean theta_max=45.00 deg: s*(2499m)= 59.76 m | s*(1000m VR)= 63.86 m | s*(inf)= 56.56 m
+  SYNS uniform mean theta_max=49.00 deg: s*(2499m)= 63.99 m | s*(1000m VR)= 68.36 m | s*(inf)= 60.63 m
+  SYNS uniform mean theta_max=59.05 deg: s*(2499m)= 66.54 m | s*(1000m VR)= 70.77 m | s*(inf)= 63.29 m
+  SYNS uniform mean theta_max=60.00 deg: s*(2499m)= 68.11 m | s*(1000m VR)= 72.46 m | s*(inf)= 64.77 m
+  SI p.3 check at s=47m: v(59deg)=23.97 < v(36deg)=27.45 < v(far)=31.25 -> SUPPORTED
+  Fig 4b.i check at s=0m: v(near)=6.37, v_max=31.29 at t=805m, v(far)=30.68
+
+======================================================================
+5. VR DATA VALIDITY: ANCHORING, CONVERGENCE, & CROSS-METHOD CORRELATION
+   Claims C21-C27
+======================================================================
+  bbdepth  adj (n=23): init= -10.0 -> med=-12.50 | init=  10.0 -> med= -3.25 | paired p=0.0243, wilcoxon p=0.0101
+  bbdepth  sc  (n=22): init= -10.0 -> med=  7.50 | init=  10.0 -> med= 13.75 | paired p=0.1060, wilcoxon p=0.0522
+  bbhoriz  adj (n=30): init= -10.0 -> med=  9.00 | init=  10.0 -> med= 10.50 | paired p=0.0095, wilcoxon p=0.0030
+  bbhoriz  sc  (n=30): init= -10.0 -> med= 11.50 | init=  10.0 -> med=  9.75 | paired p=0.9417, wilcoxon p=0.3707
+  phantom  adj (n=30): init=  30.0 -> med= 45.62 | init= 150.0 -> med=165.00 | paired p=0.0023, wilcoxon p=0.0001
+  phantom  sc  (n=30): init=  30.0 -> med= 67.50 | init= 150.0 -> med=112.50 | paired p=0.0350, wilcoxon p=0.0066
+  phantom_sc convergence: init 30 -> >30 in 20/30; init 150 -> <150 in 20/30
+  phantom sc vs adj subject-median Spearman r = 0.398

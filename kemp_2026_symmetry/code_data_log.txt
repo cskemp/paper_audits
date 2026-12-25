@@ -1,0 +1,133 @@
+==========================================
+1. BASIC COUNTS, EXCLUSIONS & SIZE=1 AUDIT
+==========================================
+[Deictic] total rows=157, NA gcode=1, unique non-NA gcode=156
+  size counts: {3: 5, 4: 3, 5: 91, 6: 13, 7: 31, 8: 3, 9: 7, 11: 2, 13: 2}
+  odd/even: {'odd': 138, 'even': 19}
+  duplicate non-NA gcodes in deictic: 0 rows ([])
+
+[Tense] total rows=310, size==0: 77, size<0 or NA: 0, size>0: 233
+  NA gcode in size>0: 0 unique gcodes: 233
+  size counts (size>0): {1: 23, 2: 61, 3: 109, 4: 20, 5: 13, 6: 5, 7: 1, 8: 1}
+  odd/even (size>0): {'even': 87, 'odd': 146}
+  odd/even (if size>1): {'even': 87, 'odd': 123}
+
+[Seasons] total rows=54, size==0: 1, size>0: 53
+  unique gcodes (size>0): 51 NA gcode: 0
+  dup gcodes: [{'langname': 'Kunwinjku', 'gcode': 'gunw1252', 'size': 6}, {'langname': 'Kundjeyhmi', 'gcode': 'gunw1252', 'size': 6}, {'langname': 'Kiowa', 'gcode': 'kiow1266', 'size': 4}, {'langname': 'Kiowa', 'gcode': 'kiow1266', 'size': 2}]
+  size counts (size>0): {2: 15, 3: 3, 4: 11, 5: 7, 6: 12, 7: 2, 8: 1, 13: 2}
+  odd/even (all 53): {'odd': 14, 'even': 39}
+  odd/even (dedup 51): {'odd': 14, 'even': 37}
+
+[Moon phases] total rows=52, NA gcode: 1, non-NA gcode: 51
+  NA gcode rows: [{'gcode': nan, 'source': "de Baecker, L'archipel Indien; origines--langues--littératures--religions--morale--droit public et privé des populations", 'date': 1874, 'size': 4}]
+  size counts (all 52): {2: 2, 3: 6, 4: 19, 5: 9, 6: 7, 7: 1, 8: 4, 9: 1, 12: 2, 14: 1}
+  size counts (after filter(!is.na(gcode)), n=51!): {2: 2, 3: 6, 4: 18, 5: 9, 6: 7, 7: 1, 8: 4, 9: 1, 12: 2, 14: 1}
+  odd/even (all 52): {'odd': 17, 'even': 35}
+  odd/even (after filter(!is.na(gcode)), n=51!): {'odd': 17, 'even': 34}
+  dup gcodes: [{'gcode': 'yuki1243', 'source': 'Foster, A summary of Yuki culture', 'date': 1944, 'size': 4}, {'gcode': 'yuki1243', 'source': 'Gifford, The Coast Yuki', 'date': 1965, 'size': 6}, {'gcode': 'yama1264', 'source': 'Gusinde, The Yahgan: the life and thought of the water nomads of Cape Horn', 'date': 1937, 'size': 4}, {'gcode': 'yama1264', 'source': 'Bridges, A few notes on the structure of Yahgan', 'date': 1894, 'size': 2}]
+  unique non-NA gcodes: 49
+  moon columns: ['gcode', 'source', 'date', 'size']
+  source breakdown: {'Cope, Calendars of the Indians north of Mexico': 4, 'da Silva Sinha, Event-Based Time in Three Indigenous Amazonian and Xinguan Cultures and Languages': 3, 'Czekanowski,  Investigations in the area between the Nile and the Congo': 1, 'Silberbauer, Hunter and habitat in the central Kalahari desert': 1, 'Maybury-Lewis, David, Akwẽ-Shavante society': 1, 'Krause, In the wilderness of Brazil: report and results of the Leipzig Araguaia Expedition of 1908': 1, 'Fabian, Space-time of the Bororo of Brazil': 1, 'Gusinde, The Yahgan: the life and thought of the water nomads of Cape Horn': 1, "Gusine, (1931) The Fireland Indians: Vol. 1. The Selk'nam, on the life and thought of a hunting people of the Great Island of Tierra del Fu": 1, 'Kröger, The notion of the moon in the calendar and religion of the Bulsa (Ghana)': 1, 'Kashgary, The paradox of translating the untranslatable: equivalence vs non-equivalence in translating from Arabic into English': 1, 'Fox, Sun, moon and the tides: cosmological foundations for the ideas of order and perfection among the Rotinese of Eastern Indonesia': 1, 'Powdermaker, Life in Lesu: The study of Melanesian society in New Ireland': 1, 'Dieter, Adaptive changes in a tribal economy: a case study of the Winikina-Warao': 1, 'Bridges, A few notes on the structure of Yahgan': 1, 'Man, On the aboriginal inhabitants of the Andaman Islands, Part III': 1, 'Jenks, The Bontoc Igorot': 1, 'Junod, The life of a South African tribe': 1, 'Scheerer, The Nabaloi dialect': 1, 'Ginzel, Handbuch der mathematischen und technischen Chronologie; das Zeitrechnungswesen der Völker': 1, "de Baecker, L'archipel Indien; origines--langues--littératures--religions--morale--droit public et privé des populations": 1, 'Hamacher, Dancing with the stars: astronomy and music in the Torres Strait': 1, 'Parsons, Peguche, canton of Otavalo, province of Imbabura: a study of Andean Indians': 1, 'Handy, The native culture in the Marquesas': 1, 'Evans-Pritchard, The Nuer: a description of the modes of livelihood and political institutions of a Nilotic people': 1, 'Itkonen, The Lapps in Finland up to1945': 1, 'Linton, The Tanala, a hill tribe of Madagascar': 1, 'Bullock, The Mashona and the Matabele': 1, 'Loeb, In Feudal Africa': 1, 'Schultze, In namaland and the Kalahari': 1, 'Shrenk, The peoples of the Amur region': 1, 'Man, The Nicobar Islands and their People': 1, 'Temple, Ethnography': 1, 'Sather, The Bajau Laut: Adaptation, History and Fate in a Maritime Fishing Society of South-eastern Sabah': 1, 'Rajah, Remaining Karen: A study of cultural reproduction and the maintenance of identity': 1, 'Wallis, The Micmac Indians of Eastern Canada': 1, 'Collocott, Supplementary Tongan vocabulary': 1, 'Heckewelder, An account of the history, manners and customs': 1, 'Foster, A summary of Yuki culture': 1, 'Gifford, The Coast Yuki': 1, 'Gayton, Yokuts and western Mono ethnography': 1, 'Denig, Indian tribes of the Upper Missouri': 1, 'Spier, Yuman tribes of the Gila river': 1, 'Spencer, The Arunta: A study of a stone age people': 1, 'Damon, From Muyuw to the Trobriands': 1, 'Goodenough, Native astronomy in the Central Carolines': 1, 'Vogt, Zinacanteco astronomy': 1}
+  moon_phases.xlsx shape=(52, 15), cols=['Culture', 'Glottocode', 'HRAF_ID', 'Collection', 'Source', 'URL', 'Date', 'Phases of moon', 'System note', 'Text', 'Image', 'Other source', 'Other text', 'Other text 2', 'Notes']
+  moon_phases.xlsx HRAF_ID: {nan: 20, 'NS30': 2, 'FO57': 1, 'NT43': 1, 'SH04': 1, 'SH06': 1, 'SP08': 1, 'SP09': 1, 'SP26': 1, 'SD16': 1}
+  moon_phases.xlsx Source: {'Cope, Calendars of the Indians north of Mexico': 4, 'da Silva Sinha, Event-Based Time in Three Indigenous Amazonian and Xinguan Cultures and Languages': 3, 'Czekanowski,  Investigations in the area between the Nile and the Congo': 1, 'Silberbauer, Hunter and habitat in the central Kalahari desert': 1, 'Maybury-Lewis, David, Akwẽ-Shavante society': 1, 'Krause, In the wilderness of Brazil: report and results of the Leipzig Araguaia Expedition of 1908': 1, 'Fabian, Space-time of the Bororo of Brazil': 1, 'Gusinde, The Yahgan: the life and thought of the water nomads of Cape Horn': 1, "Gusine, (1931) The Fireland Indians: Vol. 1. The Selk'nam, on the life and thought of a hunting people of the Great Island of Tierra del Fu": 1, 'Kröger, The notion of the moon in the calendar and religion of the Bulsa (Ghana)': 1}
+  moon_phases.xlsx Other source: {nan: 49, 'https://original-ufdc.uflib.ufl.edu/AA00000228/00001/90  p 68': 1, 'collocott_supplementarytonganvocabulary.pdf': 1, 'https://cosmosmagazine.com/space/lunar-traditions-of-the-first-australians-2/': 1}
+
+[Locational] total ozspace rows=439, kept=231, cardinal=90, other=141
+  excluded types: {'vertical_topographic_scope_unknown_up_down': 58, 'vertical_and_topographic_elevation': 57, 'vertical_elevation_only': 30, 'vertical_topographic_elevation_and_river': 18, 'topographic_elevation_only': 15, 'vertical_topographic_elevation_and_coast': 12, 'vertical_topographic_elevation_river_and_coast': 6, 'topographic_elevation_and_coast': 3, 'topographic_elevation_and_river': 3, 'vertical_and_river': 2, 'topographic_elevation_coast_and_river': 2, 'compass_relative': 1, 'vertical_topographic_elevation_river_and_sun': 1}
+  cardinal size counts: {1: 8, 2: 12, 3: 8, 4: 56, 5: 3, 6: 2, 8: 1}
+  cardinal odd/even (all 90): {'odd': 19, 'even': 71}
+  cardinal odd/even (if size>1): {'odd': 11, 'even': 71}
+  other size counts: {1: 41, 2: 67, 3: 17, 4: 10, 5: 3, 6: 2, 9: 1}
+  other odd/even (all 141): {'odd': 62, 'even': 79}
+  other odd/even (if size>1): {'even': 79, 'odd': 21}
+
+[AustKin] total rows=905, filtered rows=853
+  ALL raw NumEntries counts in filtered 8 types: {0: 57, 2: 343, 4: 250, 6: 2, 8: 100, 14: 2, 16: 99}
+  Rows with odd or non-power-of-2 NumEntries in filtered 8 types:
+    count=4, unique languages=4
+    [{'ID': 243, 'Name': 'Garingbal', 'Code': 'E38', 'Category': 'sections', 'NumEntries': 6}, {'ID': 668, 'Name': 'Iwaidja', 'Code': 'N39', 'Category': 'subsections', 'NumEntries': 14}, {'ID': 692, 'Name': 'Mawng', 'Code': 'N64', 'Category': 'subsections', 'NumEntries': 14}, {'ID': 322, 'Name': 'Mayi-Kutuna', 'Code': 'G24', 'Category': 'sections', 'NumEntries': 6}]
+  After max(NumEntries) per (ID,Name,Code), BEFORE Mayi-Kutuna fix: {0: 4, 2: 88, 4: 125, 6: 1, 8: 63, 16: 54}
+  Non-zero rows with non-power-of-2 after max: [{'ID': 322, 'Name': 'Mayi-Kutuna', 'Code': 'G24', 'NumEntries': 6}]
+  Zero rows after max: 4
+  Total non-zero systems: 331
+  Excluded phratries/totems NumEntries: {('phratries', 0): 1, ('phratries', 4): 1, ('phratries', 6): 1, ('phratries', 7): 1, ('phratries', 10): 1, ('totems', 0): 16, ('totems', 3): 6, ('totems', 10): 6, ('totems', 4): 5, ('totems', 2): 4, ('totems', 6): 2, ('totems', 8): 2, ('totems', 1): 1, ('totems', 5): 1, ('totems', 7): 1, ('totems', 12): 1, ('totems', 26): 1, ('totems', 36): 1}
+
+[Life forms] total rows=144, unique glottocode=144, size==0: 0
+  size counts: {1: 3, 2: 8, 3: 26, 4: 51, 5: 34, 6: 14, 7: 5, 8: 2, 9: 1}
+  odd/even: {'odd': 69, 'even': 75}
+
+==========================================
+2. KINBANK: SIZE==1 DROPS & KIN-TYPE BUG AUDIT
+==========================================
+  [Saved cousins         ] total=1058, size==1 dropped=178, kept(size>1)= 880 (uniq gcode= 803) | size>1: even=519/880 (0.590) | all(incl 1): even=519/1058 (0.491)
+  [Saved grandchildren   ] total=1046, size==1 dropped=597, kept(size>1)= 449 (uniq gcode= 419) | size>1: even=365/449 (0.813) | all(incl 1): even=365/1046 (0.349)
+  [Saved grandparents    ] total=1173, size==1 dropped=304, kept(size>1)= 869 (uniq gcode= 808) | size>1: even=753/869 (0.867) | all(incl 1): even=753/1173 (0.642)
+  [Saved nieces_nephews  ] total=1028, size==1 dropped=233, kept(size>1)= 795 (uniq gcode= 724) | size>1: even=560/795 (0.704) | all(incl 1): even=560/1028 (0.545)
+  [Saved parent_siblings ] total=1178, size==1 dropped= 72, kept(size>1)=1106 (uniq gcode=1018) | size>1: even=809/1106 (0.731) | all(incl 1): even=809/1178 (0.687)
+  [Saved siblings        ] total=1227, size==1 dropped= 55, kept(size>1)=1172 (uniq gcode=1081) | size>1: even=778/1172 (0.664) | all(incl 1): even=778/1227 (0.634)
+
+  [Murdock saved counts]
+  [Murdock cousins         ] total= 525, size==1 dropped= 86, kept(size>1)= 439 | size>1: even=256/439 (0.583) | all(incl 1): even=256/525 (0.488)
+  [Murdock grandchildren   ] total= 535, size==1 dropped=310, kept(size>1)= 225 | size>1: even=210/225 (0.933) | all(incl 1): even=210/535 (0.393)
+  [Murdock grandparents    ] total= 560, size==1 dropped=100, kept(size>1)= 460 | size>1: even=429/460 (0.933) | all(incl 1): even=429/560 (0.766)
+  [Murdock nieces_nephews  ] total= 530, size==1 dropped= 56, kept(size>1)= 474 | size>1: even=289/474 (0.610) | all(incl 1): even=289/530 (0.545)
+  [Murdock parent_siblings ] total= 557, size==1 dropped=  0, kept(size>1)= 557 | size>1: even=452/557 (0.811) | all(incl 1): even=452/557 (0.811)
+  [Murdock siblings        ] total= 549, size==1 dropped= 42, kept(size>1)= 507 | size>1: even=363/507 (0.716) | all(incl 1): even=363/549 (0.661)
+
+  [Recomputing Kinbank from rawdata/kinbank/forms.csv]
+    [DEBUG] kf rows=211685, kl rows=1235, kf Language_IDs missing from kl=0, Glottocode NA in kl=0
+    [DEBUG] language_IDs in saved parent_siblings not in forms.csv recomputation: 48 (sample: ['v_awaawap1236', 'v_erzyamordvinerzy1239', 'v_skoltsaamiskol1241', 'v_misimapaneatimisi1243', 'v_awiyaanaawiy1238', 'v_tereitere1278', 'v_kazymkhantynort2672', 'v_southtairorasout2943', 'p_xtido1248', 'v_orokoloorok1267'])
+
+  >>> parent_siblings <<<
+    Saved CSV: n_all=1178, n_gt1=1106, even_gt1=809
+    Recomp PUB: n_all=1153, n_gt1=1086, uniq_gcodes=995, even_gt1=788 (0.7256)
+    Recomp FIX: n_all=1153, n_gt1=1086, uniq_gcodes=995, even_gt1=795 (0.7320)
+    Systems with changed size (or added/dropped): 67 / 1153 (5.8%)
+    Systems (size>1 in both) that flipped parity: 45
+    Languages with omitted unaged paternal uncle/aunt types (mFB/mFZ/fFB/fFZ): 502
+    PUB top sizes (size>1): {2: 277, 3: 161, 4: 393, 5: 93, 6: 97, 7: 36, 8: 17, 9: 8, 10: 3, 12: 1}
+    FIX top sizes (size>1): {2: 266, 3: 161, 4: 396, 5: 85, 6: 96, 7: 38, 8: 28, 9: 5, 10: 7, 12: 2}
+
+  >>> cousins <<<
+    Saved CSV: n_all=1058, n_gt1=880, even_gt1=519
+    Recomp PUB: n_all=1030, n_gt1=852, uniq_gcodes=774, even_gt1=501 (0.5880)
+    Recomp FIX: n_all=990, n_gt1=717, uniq_gcodes=648, even_gt1=444 (0.6192)
+    Systems with changed size (or added/dropped): 416 / 1030 (40.4%)
+    Systems (size>1 in both) that flipped parity: 141
+    Languages with misincluded niece types (mBD/mZD/fBD/fZD): 424; languages with omitted cousin types (mMBD/mMZD/fMBD/fMZD): 675
+    Languages included in published cousins ONLY due to niece terms (0 true cousin terms!): 40
+    PUB top sizes (size>1): {2: 182, 3: 142, 4: 155, 5: 88, 6: 70, 7: 46, 8: 32, 9: 26, 10: 31, 11: 17}
+    FIX top sizes (size>1): {2: 156, 3: 119, 4: 151, 5: 68, 6: 55, 7: 25, 8: 35, 9: 25, 10: 23, 11: 12}
+
+==========================================
+3. SPATIAL DEMONSTRATIVES AUDIT
+==========================================
+[Spatial dem] rows in CSV=1455, unique (Language,Region)=194, unique glottocode(id)=193
+  dup glottocodes: [{'Language': 'Croatian', 'Region': 'europe', 'id': 'sout1528', 'dlevel': 2, 'is_distance_symmetric': True, 'is_relation_symmetric': True}, {'Language': 'Serbian', 'Region': 'europe', 'id': 'sout1528', 'dlevel': 2, 'is_distance_symmetric': True, 'is_relation_symmetric': True}]
+  dlevel counts (194 langs): {2: 117, 3: 62, 4: 12, 5: 1, 6: 2}
+  194 langs: dist_sym=176/194 (0.9072), rel_sym=132/194 (0.6804)
+  193 dedup: dist_sym=175/193 (0.9067), rel_sym=131/193 (0.6788)
+  CSV is_distance_symmetric vs distance-inversion (paper def): 0 mismatches -> []
+  CSV is_distance_symmetric vs all-distance-perms S_D:         2 mismatches -> [("Tohono O'Odham", 3, True, True, False, False), ('Tzotzil, ZinacantÃ¡n', 3, True, True, False, False)]
+  CSV is_distance_symmetric vs single-row-pattern (Chen):      2 mismatches -> [("Tohono O'Odham", 3, True, True, False, False), ('Tzotzil, ZinacantÃ¡n', 3, True, True, False, False)]
+  CSV is_relation_symmetric vs all-orientation-perms S_3:      0 mismatches -> []
+  REAL LANGUAGES where distance-inversion != single-row-pat:   2 -> [("Tohono O'Odham", 3, True, True, False, False), ('Tzotzil, ZinacantÃ¡n', 3, True, True, False, False)]
+
+  Fig. S3a top systems (count > 2): total=8
+    #1: n=71, D=True, O=True
+    #2: n=29, D=True, O=True
+    #3: n=22, D=True, O=False
+    #4: n=13, D=True, O=True
+    #5: n=12, D=True, O=False
+    #6: n=8, D=True, O=True
+    #7: n=6, D=True, O=True
+    #8: n=3, D=False, O=False
+  Count with D=True: 7/8, Count with O=True: 5/8
+
+==========================================
+4. MURDOCK RAWDATA COLUMN CHECK
+==========================================
+  rwpartitions.txt shape=(520, 113), total languages (sum col 0)=566
+

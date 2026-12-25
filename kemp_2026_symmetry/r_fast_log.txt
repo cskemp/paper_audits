@@ -1,0 +1,48 @@
+=== 1. PACKAGE VERSIONS ===
+  lingtypology: 1.1.25
+  glmmTMB: 1.1.11
+  brms: 2.22.0
+  wcs: 0.1.0
+  ape: 5.8.1
+
+=== 2. GLOTTOLOG AREA NA vs EMPTY STRING CHECK ===
+  gl rows: 27177 | area=='' : 92 | is.na(area): 0 
+
+=== 3. WCS COLOR CHECK (60% threshold & sensitivity) ===
+  thr=0.5: n_rows=110, uniq_lang_nr=110, uniq_gcode=110, NA_gcode=0 | odd=48, even=62 (0.564)
+  thr=0.6: n_rows=110, uniq_lang_nr=110, uniq_gcode=110, NA_gcode=0 | odd=56, even=54 (0.491)
+
+ 2  3  4  5  6  7  8  9 10 
+ 1  9 13 28 29 14  5  5  6 
+  thr=0.7: n_rows=110, uniq_lang_nr=110, uniq_gcode=110, NA_gcode=0 | odd=54, even=56 (0.509)
+  thr=0.8: n_rows=109, uniq_lang_nr=109, uniq_gcode=109, NA_gcode=0 | odd=56, even=53 (0.486)
+
+=== 4. DEICTIC glmmTMB WITH vs WITHOUT NA GLOTTOCODE ===
+  glmmTMB with NA row:    nobs = 156 coef = -2.00526 CI = -2.596484 -1.414037 
+  glmmTMB without NA row: nobs = 156 coef = -2.00526 CI = -2.596484 -1.414037 
+
+=== 5. TENSE & LOCATIONAL (OTHER) & KINBANK SENSITIVITY TO size > 1 (glmmTMB) ===
+  Tense (size>0, n=233): prob=0.3597 [0.2874, 0.4389]
+  Tense (size>1, n=210): prob=0.4072 [0.3326, 0.4863]
+  Locational other (size>0, n=141): prob=0.5597 [0.4626, 0.6524]
+  Locational other (size>1, n=100): prob=0.9998 [0.9955, 1.0000]
+  Kinbank siblings         | size>1 (n=1172): 0.693 [0.627, 0.751] | incl size=1 (n=1227): 0.665 [0.600, 0.724]
+  Kinbank parent_siblings  | size>1 (n=1106): 0.742 [0.693, 0.785] | incl size=1 (n=1178): 0.718 [0.662, 0.767]
+  Kinbank grandparents     | size>1 (n= 869): 0.933 [0.869, 0.967] | incl size=1 (n=1173): 0.777 [0.689, 0.846]
+  Kinbank grandchildren    | size>1 (n= 449): 0.877 [0.787, 0.932] | incl size=1 (n=1046): 0.381 [0.296, 0.474]
+  Kinbank nieces_nephews   | size>1 (n= 795): 0.702 [0.636, 0.760] | incl size=1 (n=1028): 0.573 [0.513, 0.630]
+  Kinbank cousins          | size>1 (n= 880): 0.640 [0.574, 0.701] | incl size=1 (n=1058): 0.561 [0.503, 0.618]
+
+=== 6. GENERATE_PHYLOGENIES.R REGEX/SUBSTRING BUG AUDIT ===
+  deictic day names     : n_lang= 156, clades= 588, regex_errs=0, mismatched_cols= 30, max|dA|=0.1667, mean|dA|=0.00248, frac_pairs_diff=0.049
+    sample mismatched clades: Zapotec | Zapotecan | Malaita | Makira | Western Romance | Slavic | Buriat | Mixtec 
+  tense                 : n_lang= 233, clades= 850, regex_errs=0, mismatched_cols= 23, max|dA|=0.5000, mean|dA|=0.00034, frac_pairs_diff=0.003
+    sample mismatched clades: Central Philippine | Ama (Papua New Guinea) | Corachol | Yaunde-Fang (A.70) | Basaa-Yaunde (A40-70) | Ik | Nakh | Zapotec 
+  seasons               : n_lang=  51, clades= 177, regex_errs=0, mismatched_cols=  7, max|dA|=0.1667, mean|dA|=0.00850, frac_pairs_diff=0.055
+    sample mismatched clades: Makaa-Njem (A.80) | Makaa-Kako (A.80-90) | Thura-Yura | Arandic | Kiowa | Algonquian | Nyunga 
+  moon phases           : n_lang=  49, clades= 238, regex_errs=0, mismatched_cols= 10, max|dA|=0.1667, mean|dA|=0.00280, frac_pairs_diff=0.038
+    sample mismatched clades: Central Cordilleran | Buli (Ghana) | Nama (Namibia) | Khoekhoe | Ndonga (R.20) | Polynesian | Shona (S.10) | Tonga (Tonga Islands) 
+  life forms            : n_lang= 144, clades= 582, regex_errs=0, mismatched_cols= 25, max|dA|=0.1667, mean|dA|=0.00186, frac_pairs_diff=0.020
+    sample mismatched clades: Anindilyakwa | Tacanan | Aztec | Bisa-Lamba (M.50) | Cholan | Corachol | Fore | Goroka 
+  spatial demonstratives: n_lang= 193, clades= 822, regex_errs=0, mismatched_cols= 34, max|dA|=0.5000, mean|dA|=0.00042, frac_pairs_diff=0.009
+    sample mismatched clades: Western Romance | Romani | Manding | Slavic | Bulgarian | Czech | Even | Ewe 

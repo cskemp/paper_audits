@@ -1,0 +1,38 @@
+=== 1. Linear & Bisected Linear (C01, C02, C14) ===
+[Discrete linear even_n, n=6] symmetric connected partition sizes: [1, 2, 3, 4, 5, 6]
+[Discrete linear odd_n, n=7] symmetric connected partition sizes: [1, 3, 5, 7]
+[Continuous [-1,1] Reading 2 (modulo boundaries)] Linear sizes=[1, 2, 3, 4, 5, 6, 7, 8], Bisected Linear (0 not in B) sizes=[1, 3, 5, 7]
+
+=== 2. Bisected Circular Structure (C03, C15, C16) ===
+[Discrete circle n=8 (n mod 4 = 0)] symmetric connected partition sizes (k>=2): [4, 8]
+[Discrete circle n=10 (n mod 4 = 2)] symmetric connected partition sizes (k>=2): [2, 4, 6, 8, 10]
+[Continuous S^1 Reading 2 (modulo boundaries, priv 0,180)] sizes=[2, 4, 6], unique 2-cat boundary=[[90, 270]]
+
+=== 3. Color Disk (C08) ===
+[C08 Color disk] Strict Eq. (1) on {O,E,W,N,S} connected symmetric sizes=[1, 2, 3, 5] (size 4 IMPOSSIBLE when O must be assigned)
+[C08 Color disk] Reading 2 (modulo boundary at O): 4-wedge sym=True, 5-cat (Fig S2b) sym=True
+
+=== 4. Binary Feature Structure & Overlapping (C04, C05, C10) ===
+[Binary features d=2] ALL symmetric partition sizes: [1, 2, 4]
+[Binary features d=2] orbit sizes of nonempty proper subsets under Z_2^d: [2, 4]
+[C10 Overlapping with full set S] size=3 family {S, B, Z} symmetric under Z_2^2? True
+  Note on C10: Eq. (1) defines R_C as a partition equivalence relation; overlapping systems require set-family invariance t(A) in C, not Eq. (1) directly.
+[Binary features d=3] orbit sizes of nonempty proper subsets under Z_2^d: [2, 4, 8]
+[C05 Kinship simultaneous sex swap + age swap] 3-category partition symmetric? True
+
+=== 5. Locational Pairs (C07) & Marriage Systems (C06) ===
+[C07 Locational pairs] 1 spanning pair + 2 split pairs => size=5 (odd) symmetric? True (even holds when no category merges an opposing pair)
+[C06 Counterexample 1] |C|=3, M=K_3 (exogamous, >1 partner): sex-swap symmetric=True, exogamous=True
+[C06 Counterexample 2] |C|=3, unique partner w/ 1 endogamous class: sex-swap symmetric=True
+
+=== 6. Seasons Sinusoid (C11) ===
+[C11 Seasons] time_rev == temp_inv? False; temp_inv == half_year? True
+  time_rev:  {'Summer': 'Summer', 'Autumn': 'Spring', 'Winter': 'Winter', 'Spring': 'Autumn'}
+  temp_inv:  {'Summer': 'Winter', 'Autumn': 'Spring', 'Winter': 'Summer', 'Spring': 'Autumn'}
+
+=== 7. Spatial Demonstratives (C17-C21) ===
+[C18/C19 Counterexample D=3] dist_sym=True, row_patterns=2
+[C18/C19 Counterexample D=4] dist_sym=True, row_patterns=2
+[C18 Converse Counterexample D=3] row_patterns=1, dist_sym=False
+[C20/C21 Exhaustive 2x3] osym=6, C20_viol=0, C21_per_row_viol=0
+

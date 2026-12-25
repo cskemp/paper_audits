@@ -1,0 +1,76 @@
+=== 1. BRMS DEFAULT PRIOR CHECK (C34) ===
+                prior     class      coef group resp dpar nlpar lb ub
+ student_t(3, 0, 2.5) Intercept                                      
+ student_t(3, 0, 2.5)        sd                                  0   
+ student_t(3, 0, 2.5)        sd               g                  0   
+ student_t(3, 0, 2.5)        sd Intercept     g                  0   
+       source
+      default
+      default
+ (vectorized)
+ (vectorized)
+
+=== 2. CARDINAL & NON-CARDINAL DETAILS (C27, C31) ===
+  Cardinal dedup n= 87 unique gcodes= 87 
+  Cardinal Wajarri (waja1257) kept size: 3 
+  Cardinal family counts:
+
+    Pama-Nyungan      Gunwinyguan       Nyulnyulan          Bunaban 
+              69                3                3                2 
+ Iwaidjan Proper Mangarrayi-Maran       Maningrida          Garrwan 
+               2                2                2                1 
+ Limilngan-Wulna          Tangkic        Yangmanic 
+               1                1                1 
+  Pama-Nyungan frac: 69/87 = 0.7931
+  Non-cardinal nsys= 141 unique gcodes= 82 
+
+=== 3. REMAINING glmmTMB MODELS (C36, Fig. S4) ===
+  glmmTMB seasons              (n= 51): coef=0.9719, prob=0.725 [0.588, 0.830]
+  glmmTMB moon phases          (n= 49): coef=0.7561, prob=0.681 [0.475, 0.834]
+  glmmTMB color                (n=110): coef=-0.0432, prob=0.489 [0.392, 0.588]
+  glmmTMB life forms           (n=144): coef=0.0834, prob=0.521 [0.439, 0.601]
+  glm     locational (cardinal) (n= 87): coef=1.2751, prob=0.782 [0.687, 0.860]
+
+=== 4. REMAINING BRMS MODELS (cardinal, other, color, life forms, SD-distance, tense exact ad=0.99) ===
+  Cardinal (brms logistic)                     | n= 87 | prob=0.7820 [0.6834, 0.8623] | warns=NONE
+  Locational other (brms glottocode RE)        | n=141 | prob=0.5591 [0.4370, 0.6740] | warns=NONE
+  Locational other size>1 (brms)               | n=100 | prob=0.8972 [0.7462, 0.9832] | warns=NONE
+  [Phylo regex] color: max|dA|=0.2500, frac_diff=0.006
+  Color (phylo buggy)                          | n=110 | prob=0.4783 [0.3401, 0.6046] | warns=NONE
+  Color (phylo exact)                          | n=110 | prob=0.4767 [0.3347, 0.6109] | warns=NONE
+  Life forms (phylo buggy)                     | n=144 | prob=0.5155 [0.4039, 0.6185] | warns=NONE
+  Life forms (phylo exact)                     | n=144 | prob=0.5139 [0.3967, 0.6178] | warns=NONE
+  SD-distance (phylo buggy)                    | n=193 | prob=0.9275 [0.8692, 0.9768] | warns=NONE
+  SD-distance (phylo exact)                    | n=193 | prob=0.9272 [0.8678, 0.9751] | warns=There were 8 divergent transitions after warmup. See
+https://mc-stan.org/misc/warnings.html#divergent-transitions-after-warmup
+to find out why this is a problem and how to eliminate them. | Examine the pairs() plot to diagnose sampling problems
+
+  Tense size>0 (exact phylo, ad=0.99)          | n=233 | prob=0.3068 [0.1302, 0.4227] | warns=NONE
+  Tense size>1 (exact phylo, ad=0.99)          | n=210 | prob=0.3666 [0.1938, 0.4841] | warns=NONE
+
+=== 5. PHYLO REGEX MATRIX DIFF ON ALL 6 KINBANK SUBDOMAINS ===
+  Kinbank siblings         (n_lang=1081): max|dA|=0.5000, mean|dA|=0.01102, frac_pairs_diff=0.091
+  Kinbank parent_siblings  (n_lang=1018): max|dA|=0.5000, mean|dA|=0.01112, frac_pairs_diff=0.089
+  Kinbank grandparents     (n_lang= 808): max|dA|=0.5000, mean|dA|=0.00667, frac_pairs_diff=0.051
+  Kinbank grandchildren    (n_lang= 419): max|dA|=0.5000, mean|dA|=0.00307, frac_pairs_diff=0.024
+  Kinbank nieces_nephews   (n_lang= 724): max|dA|=0.5000, mean|dA|=0.00575, frac_pairs_diff=0.054
+  Kinbank cousins          (n_lang= 803): max|dA|=0.5000, mean|dA|=0.00500, frac_pairs_diff=0.051
+
+=== 6. VERIFY SPECIFIC EXAMPLES (English SD, Mandarin/Latvian Kinbank, Table S1 multi-area bug) ===
+  English SD rows: 6 dlevel: 2 D: TRUE O: FALSE n_types: 4 
+  Mandarin siblings in kinbank_kinship.csv:
+[38;5;246m# A tibble: 1 × 5[39m
+  language_ID             glottocode glottolog_name    size class   
+  [3m[38;5;246m<chr>[39m[23m                   [3m[38;5;246m<chr>[39m[23m      [3m[38;5;246m<chr>[39m[23m            [3m[38;5;246m<dbl>[39m[23m [3m[38;5;246m<chr>[39m[23m   
+[38;5;250m1[39m v_mandarinchinamand1415 mand1415   Mandarin Chinese     6 siblings
+  Latvian grandparents in kinbank_kinship.csv:
+[38;5;246m# A tibble: 1 × 5[39m
+  language_ID       glottocode glottolog_name  size class       
+  [3m[38;5;246m<chr>[39m[23m             [3m[38;5;246m<chr>[39m[23m      [3m[38;5;246m<chr>[39m[23m          [3m[38;5;246m<dbl>[39m[23m [3m[38;5;246m<chr>[39m[23m       
+[38;5;250m1[39m v_latvianlatv1249 latv1249   Latvian            7 grandparents
+  Table S1 multi-area check deictic day names       : total= 156, non-standard/dropped= 2 (examples: Eurasia;Papunesia | Africa;Eurasia;South America)
+  Table S1 multi-area check tense                   : total= 233, non-standard/dropped= 0 (examples: )
+  Table S1 multi-area check seasons                 : total=  51, non-standard/dropped= 1 (examples: Australia;Papunesia)
+  Table S1 multi-area check moon phases             : total=  49, non-standard/dropped= 0 (examples: )
+  Table S1 multi-area check siblings                : total=1081, non-standard/dropped= 5 (examples: Eurasia;Papunesia | Africa;Eurasia;South America | Australia;Papunesia | Eurasia;South America)
+  Table S1 multi-area check spatial demonstratives  : total= 193, non-standard/dropped= 1 (examples: Africa;Eurasia;South America)

@@ -1,0 +1,32 @@
+=== 1. SPATIAL DEMONSTRATIVES (ORIENTATION/RELATION) BUG CHECK ===
+  SD-orient ACTUAL repo (iter=3000, ad=0.95)       | n= 193 | logodds=0.9519 [0.4618, 1.8095] | prob=0.7215 [0.6134, 0.8593] | warns=There were 3 divergent transitions after warmup. See
+https://mc-stan.org/misc/warnings.html#divergent-transitions-after-warmup
+to find out why this is a problem and how to eliminate them. | Examine the pairs() plot to diagnose sampling problems
+
+  SD-orient REPORTED (iter=10000, ad=0.99)         | n= 193 | logodds=0.9269 [0.4606, 1.7424] | prob=0.7164 [0.6131, 0.8510] | warns=NONE
+  SD-orient REPORTED + exact phylo                 | n= 193 | logodds=0.9695 [0.4721, 2.0153] | prob=0.7250 [0.6159, 0.8824] | warns=NONE
+
+=== 2. TENSE PHYLO: size>0 vs size>1 & EXACT PHYLO ===
+  Tense PUBLISHED (size>0, buggy phylo)            | n= 233 | logodds=-0.8143 [-1.8284, -0.3120] | prob=0.3070 [0.1384, 0.4226] | warns=NONE
+  Tense PUBLISHED (size>0, exact phylo)            | n= 233 | logodds=-0.8807 [-2.2166, -0.3249] | prob=0.2930 [0.0983, 0.4195] | warns=There were 2 divergent transitions after warmup. See
+https://mc-stan.org/misc/warnings.html#divergent-transitions-after-warmup
+to find out why this is a problem and how to eliminate them. | Examine the pairs() plot to diagnose sampling problems
+
+  Tense size>1 (n=210, exact phylo)                | n= 210 | logodds=-0.5759 [-1.6457, -0.0593] | prob=0.3599 [0.1617, 0.4852] | warns=There were 1 divergent transitions after warmup. See
+https://mc-stan.org/misc/warnings.html#divergent-transitions-after-warmup
+to find out why this is a problem and how to eliminate them. | Examine the pairs() plot to diagnose sampling problems
+
+
+=== 3. SEASONS, MOON PHASES, DEICTIC: BUGGY vs EXACT PHYLO ===
+  Seasons buggy phylo                              | n=  51 | logodds=1.5758 [0.2095, 4.1604] | prob=0.8286 [0.5522, 0.9846] | warns=NONE
+  Seasons exact phylo                              | n=  51 | logodds=1.6513 [0.1193, 4.4983] | prob=0.8391 [0.5298, 0.9890] | warns=NONE
+  Moon phases buggy phylo                          | n=  49 | logodds=1.1520 [-0.0425, 3.3182] | prob=0.7599 [0.4894, 0.9650] | warns=NONE
+  Moon phases exact phylo                          | n=  49 | logodds=1.1628 [-0.2092, 3.8297] | prob=0.7618 [0.4479, 0.9787] | warns=NONE
+  Deictic buggy phylo                              | n= 156 | logodds=-2.2395 [-3.5488, -1.5096] | prob=0.0963 [0.0280, 0.1810] | warns=NONE
+  Deictic exact phylo                              | n= 156 | logodds=-2.2609 [-3.6208, -1.5277] | prob=0.0944 [0.0261, 0.1783] | warns=NONE
+
+=== 4. KINBANK BUG-FIX (glmmTMB) ON RAWDATA/KINBANK ===
+  parent_siblings PUB        | nsys=1086, nlang= 995 | raw_even=0.7256 | glmmTMB prob=0.7346 [0.6840, 0.7798]
+  parent_siblings FIX        | nsys=1086, nlang= 995 | raw_even=0.7320 | glmmTMB prob=0.7371 [0.6820, 0.7856]
+  cousins PUB (buggy)        | nsys= 852, nlang= 774 | raw_even=0.5880 | glmmTMB prob=0.6316 [0.5677, 0.6912]
+  cousins FIX (corrected)    | nsys= 717, nlang= 648 | raw_even=0.6192 | glmmTMB prob=0.6240 [0.5674, 0.6774]

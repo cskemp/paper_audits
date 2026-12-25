@@ -43,7 +43,7 @@ Read the abstract, main text, footnotes, captions, and SI in order, and write th
    - claims of equivalence, impossibility, necessity, uniqueness, or universality ("equivalent to", "only if", "for all", "cannot", "predicts no");
    - every claim about what a rival or baseline account predicts;
    - headline empirical results and the attributed prior findings they depend on.
-2. **Record for each claim:** ID, short verbatim quote, location, category, what it affects (`Headline`: a main claim or the argument for it; `Secondary`: a supporting claim), method, outcome, and a pointer to the evidence.
+2. **Record for each claim:** ID, short verbatim quote, location, category, what it affects (`Headline`: a main claim or the argument for it; `Secondary`: a supporting claim), method, outcome, and a pointer to the evidence. Keep rows atomic—one claim, defect category, or cited source per row—so verified and unverified items do not share an outcome.
 3. **Record method and outcome separately as you work.** Method: `derived` (independently), `executed`, `source-checked`, `read-only` (plausibility only), or `none`. Outcome: `supported`, `contradicted` (`Confirmed` finding), or `unresolved` (including `Suspected` findings); add any finding number. Judge the claim as stated: running code or opening a source does not by itself support it, and `read-only` or `none` always means `unresolved`. Every `derived` claim, including `supported` ones, must link to a saved derivation in `scripts/` or a log.
 
 ## What to Check
@@ -62,7 +62,7 @@ Cover all eight categories, but finish the ledger's `Headline` claims and all ri
 ## Completeness & Refutation Pass (before finalizing)
 
 1. **Find missed claims.** Give a fresh `"self"` subagent only the paper and SI, tell it not to open the audit folder, and ask it to list the load-bearing claims, including Introduction and Discussion prose. Only after it replies, send it the ledger and linked evidence, and ask which claims are missing and which outcomes the evidence does not support. Add and check what it finds.
-2. **Refute findings.** Give another fresh `"self"` subagent each `Critical` and `Substantive` finding, including any from step 1, with its evidence and the artifacts. Ask it to try to prove the finding wrong (misreading, disclosed elsewhere in the paper/SI, bitrot, faulty check script) without editing any files. Move refuted findings to the report's non-error notes, mark those with an unsettled counterargument `Suspected`, and update the ledger.
+2. **Refute findings.** Give another fresh `"self"` subagent each `Critical` and `Substantive` finding, including any from step 1, with its evidence and the artifacts. Ask it to try to refute, downgrade (via sensitivity/impact checks), or merge (when double-counting the same root cause) each finding—checking for misreadings, disclosures elsewhere, bitrot, or faulty scripts—without editing any files. Move refuted findings to non-error notes, mark unsettled ones `Suspected`, apply justified downgrades or merges, and update the ledger.
 
 If subagents are unavailable, do both passes yourself and say so in the report.
 

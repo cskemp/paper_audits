@@ -1,0 +1,21 @@
+=== 1. EXACT KINBANK BUG-FIX IMPACT ON MAY 7 2025 SNAPSHOT (commit 6411ace) ===
+
+>>> parent_siblings (reproduces published CSV exactly? TRUE) <<<
+  Total union systems: 1179 | changed=91 (7.7%) | parity flips (size>1 in both)=51 | only_pub=0 (gt1=0) | only_fix=1
+  PUB (size>1): nsys=1106, nlang=1018, raw_even=0.7315, glmmTMB=0.7415 [0.6926, 0.7850]
+  FIX (size>1): nsys=1109, nlang=1021, raw_even=0.7340, glmmTMB=0.7417 [0.6892, 0.7881]
+
+>>> cousins (reproduces published CSV exactly? TRUE) <<<
+  Total union systems: 1058 | changed=433 (40.9%) | parity flips (size>1 in both)=151 | only_pub=40 (gt1=15) | only_fix=0
+  PUB (size>1): nsys= 880, nlang= 803, raw_even=0.5898, glmmTMB=0.6401 [0.5739, 0.7013]
+  FIX (size>1): nsys= 743, nlang= 674, raw_even=0.6151, glmmTMB=0.6190 [0.5638, 0.6713]
+
+=== 2. CHECK KINBANK PARAMETERS COUNTS IN MAY 7 2025 SNAPSHOT ===
+  Languages with misincluded niece types (mBD/mZD/fBD/fZD): 448 
+  Languages with omitted cousin types (mMBD/mMZD/fMBD/fMZD): 699 
+  Languages with omitted paternal uncle/aunt types (mFB/mFZ/fFB/fFZ): 528 
+UTF-8 quote normalization changes (D, O, n_row_pats): 2 languages
+  ("Tohono O'Odham", 3, (True, False, 2), (False, False, 2))
+  ('Tzotzil, Zinacantán', 3, (True, False, 2), (True, True, 1))
+South Efate raw Types: {'D3': 14, 'D1': 9, 'SI': 5}
+

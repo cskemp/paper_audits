@@ -1,0 +1,1160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Post-Publication Error Audit: Kemp, Xu, &amp; Cropper (2026)</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <style>
+    :root {
+      --bg: #fcfcfd;
+      --surface: #ffffff;
+      --text: #1b2430;
+      --muted: #526071;
+      --border: #dfe5ec;
+      --border-soft: #eef2f6;
+      --accent: #1d4ed8;
+      --accent-soft: #eff6ff;
+      --human-bg: #fffdf5;
+      --human-border: #d97706;
+      --code-bg: #f3f5f8;
+      --sub-bg: #fef3c7;
+      --sub-fg: #92400e;
+      --sub-bd: #f59e0b;
+      --min-bg: #f1f5f9;
+      --min-fg: #475569;
+      --min-bd: #cbd5e1;
+      --head-bg: #fee2e2;
+      --head-fg: #991b1b;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-size: 15.5px;
+      line-height: 1.65;
+    }
+    .page-header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 2rem 1.5rem 1.4rem;
+    }
+    .page-header-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+    .eyebrow {
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin-bottom: 0.35rem;
+    }
+    h1 {
+      margin: 0 0 0.5rem;
+      font-size: clamp(1.5rem, 2.6vw, 2.05rem);
+      line-height: 1.25;
+      letter-spacing: -0.015em;
+    }
+    .subtitle {
+      margin: 0 0 1rem;
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+    .toc {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 1.1rem;
+      font-size: 0.88rem;
+      padding-top: 0.65rem;
+      border-top: 1px solid var(--border-soft);
+    }
+    .toc a {
+      color: var(--muted);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .toc a:hover { color: var(--accent); text-decoration: underline; }
+    main {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 1.75rem 1.5rem 4rem;
+    }
+    h2 {
+      margin-top: 2.3rem;
+      margin-bottom: 0.8rem;
+      padding-bottom: 0.35rem;
+      border-bottom: 1px solid var(--border);
+      font-size: 1.32rem;
+      line-height: 1.3;
+    }
+    h3 {
+      margin-top: 1.6rem;
+      margin-bottom: 0.6rem;
+      font-size: 1.08rem;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    ul, ol { padding-left: 1.4rem; margin-top: 0.4rem; margin-bottom: 0.9rem; }
+    li { margin-bottom: 0.45rem; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.86em;
+      background: var(--code-bg);
+      padding: 0.12em 0.35em;
+      border-radius: 4px;
+      word-break: break-word;
+    }
+    .human-conclusions {
+      background: var(--human-bg);
+      border: 1px solid #fde68a;
+      border-left: 4px solid var(--human-border);
+      border-radius: 8px;
+      padding: 1.2rem 1.4rem 1rem;
+      margin: 0 0 1.8rem;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+    }
+    .human-conclusions h2 {
+      margin-top: 0;
+      border-bottom-color: #fde68a;
+      color: #78350f;
+    }
+    .inline-finding-ref {
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .table-wrap {
+      overflow-x: auto;
+      margin: 1rem 0 1.5rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.89rem;
+      line-height: 1.5;
+    }
+    th, td {
+      text-align: left;
+      vertical-align: top;
+      padding: 0.65rem 0.75rem;
+      border-bottom: 1px solid var(--border-soft);
+    }
+    thead th {
+      background: #f6f8fb;
+      font-weight: 600;
+      color: #334155;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    tbody tr:last-child td { border-bottom: none; }
+    tbody tr:hover { background: #fafcff; }
+    .findings-table .col-num { width: 2.8rem; white-space: nowrap; font-weight: 600; }
+    .findings-table .col-sev,
+    .findings-table .col-aff,
+    .findings-table .col-conf,
+    .findings-table .col-cat { white-space: nowrap; }
+    .findings-table .col-loc { min-width: 135px; max-width: 190px; font-size: 0.84rem; color: var(--muted); }
+    .findings-table .col-err { min-width: 340px; }
+    .findings-table .col-ev { min-width: 190px; max-width: 260px; font-size: 0.84rem; }
+    .findings-table .col-fud { min-width: 70px; }
+    .finding-anchor { color: var(--muted); }
+    .finding-anchor:hover { color: var(--accent); }
+    .badge, .pill, .cat-tag {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 0.16rem 0.5rem;
+      border-radius: 999px;
+      line-height: 1.35;
+    }
+    .badge-substantive { background: var(--sub-bg); color: var(--sub-fg); border: 1px solid var(--sub-bd); }
+    .badge-minor { background: var(--min-bg); color: var(--min-fg); border: 1px solid var(--min-bd); }
+    .badge-critical { background: #fee2e2; color: #991b1b; border: 1px solid #ef4444; }
+    .pill-headline { background: var(--head-bg); color: var(--head-fg); }
+    .pill-secondary { background: #e0f2fe; color: #075985; }
+    .pill-replication { background: #ede9fe; color: #5b21b6; }
+    .pill-record { background: #f1f5f9; color: #475569; }
+    .conf-tag { font-size: 0.8rem; color: #166534; font-weight: 500; }
+    .cat-tag { background: #f8fafc; color: #334155; border: 1px solid #cbd5e1; }
+    .cat-theory { background: #eff6ff; color: #1e40af; border-color: #bfdbfe; }
+    .cat-validity { background: #fdf2f8; color: #9d174d; border-color: #fbcfe8; }
+    .cat-code { background: #ecfdf5; color: #065f46; border-color: #a7f3d0; }
+    .cat-production { background: #fff7ed; color: #9a3412; border-color: #fed7aa; }
+    .cat-math { background: #f5f3ff; color: #5b21b6; border-color: #ddd6fe; }
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.65rem 1.2rem;
+      padding: 0.75rem 0.95rem;
+      margin: 0.8rem 0 0.75rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.84rem;
+    }
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.35rem;
+    }
+    .filter-label { font-weight: 600; color: var(--muted); margin-right: 0.2rem; }
+    .filter-btn {
+      appearance: none;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 0.24rem 0.6rem;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      cursor: pointer;
+      transition: background 0.12s, border-color 0.12s;
+    }
+    .filter-btn:hover { background: #eef2f7; }
+    .filter-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+      font-weight: 600;
+    }
+    .filter-count {
+      margin-left: auto;
+      color: var(--muted);
+      font-weight: 500;
+    }
+    tr.hidden-row { display: none; }
+    .page-footer {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 1.5rem 1.5rem 2.5rem;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.84rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+    .katex { font-size: 1.02em; }
+    @media print {
+      .toc, .filter-bar { display: none; }
+      body { background: #fff; font-size: 11pt; }
+      .table-wrap { overflow: visible; border: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="page-header">
+    <div class="page-header-inner">
+      <div class="eyebrow">Post-Publication Error Audit &middot; 2026-12-25</div>
+      <h1>Post-Publication
+Error Audit: Kemp, Xu, &amp; Cropper (2026)</h1>
+      <p class="subtitle">
+        <em>Open Mind: Discoveries in Cognitive Science</em>, 10, 1593&ndash;1608 &middot;
+        DOI: <a href="https://doi.org/10.1162/OPMI.a.390" target="_blank" rel="noopener">10.1162/OPMI.a.390</a><br>
+        Markdown audit: <a href="https://github.com/cskemp/paper_audits/blob/main/kemp_2026_phantom_lighthouse/post_publication_review_2026-12-25.md" target="_blank" rel="noopener">kemp_2026_phantom_lighthouse/post_publication_review_2026-12-25.md</a> &middot;
+        Audit skill: <a href="https://github.com/cskemp/paper_audits/blob/main/skills/post-publication-review/SKILL.md" target="_blank" rel="noopener">skills/post-publication-review/SKILL.md</a>
+      </p>
+      <nav class="toc" aria-label="Section navigation">
+        <a href="#audit-conclusions">Audit Conclusions</a>
+        <a href="#header-metadata">Header Metadata</a>
+        <a href="#executive-summary">Executive Summary</a>
+        <a href="#category-coverage-summary">Category Coverage</a>
+        <a href="#scope-limits-and-verification-ledger">Scope &amp; Verification</a>
+        <a href="#numbered-findings-table">Numbered Findings (21)</a>
+        <a href="#bitrot--non-error-notes">Bitrot &amp; Non-Error Notes</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+<section class="human-conclusions" aria-labelledby="audit-conclusions"><h2 id="audit-conclusions">Audit Conclusions</h2>
+<p><em>This section is the only human-generated part of this
+file.</em></p>
+<p><strong>Edited by Charles Kemp, 25/12/2026</strong></p>
+<p>Most notable results are</p>
+<ul>
+<li><a href="#finding-1" class="inline-finding-ref">#1</a> in the numbered findings table. The paper uses a pinhole camera
+projection to operationalize the naive projection / retinal speed
+account. A spherical projection is more reasonable because the retina
+lines the interior of the eyeball, and if we use a spherical projection
+then the naive projection account does predict the existence of a
+critical point. The predicted critical separation, however, is smaller
+than we find in our experiment, which means that the Bayesian model
+accounts better for our data than the “spherical projection”
+account.</li>
+<li><a href="#finding-2" class="inline-finding-ref">#2</a> in the table. The paper suggests that a model with a lognormal
+likelihood predicts the phantom illusion, but the demonstration in the
+paper is an artefact of the truncated SYNS prior (the scanner used to
+construct this prior only recorded distances out to 125 m or so). The
+sensory noise parameter needs to be much greater than the value used in
+the paper (0.044) in order for the lognormal likelihood to capture the
+phantom illusion.</li>
+<li><a href="#finding-6" class="inline-finding-ref">#6</a> in the table. In the VR experiment, the beam height was 30 m for
+the phantom condition but 10 m for the height and depth conditions. I
+think we used different heights for the conditions in order to make the
+beam more easily visible in the height and depth conditions.</li>
+</ul>
+</section>
+<h2 id="header-metadata">Header Metadata</h2>
+<ul>
+<li><strong>Citation:</strong> Kemp, C., Xu, W., &amp; Cropper, S. J.
+(2026). A Bayesian Account of the Phantom Lighthouse Illusion. <em>Open
+Mind: Discoveries in Cognitive Science</em>, 10, 1593–1608. DOI:
+<a href="https://doi.org/10.1162/OPMI.a.390" target="_blank" rel="noopener"><code>10.1162/OPMI.a.390</code></a> (PMC: <code>PMC13733552</code>, PMID:
+<code>42985172</code>).</li>
+<li><strong>Artifacts Audited:</strong>
+<ul>
+<li>Published Version of Record (VoR) PDF: <code>opmi.a.390.pdf</code>
+(16 pp., MIT Press; author-provided local copy).</li>
+<li>Published VoR Supplementary Information PDF:
+<code>opmi.a.390-supplementary_information.pdf</code> (6 pp.; author-provided local copy).</li>
+<li>Preregistration PDF: <code>AsPredicted #141366.pdf</code>
+(<a href="https://aspredicted.org/16Y_72N" target="_blank" rel="noopener"><code>https://aspredicted.org/16Y_72N</code></a> / <code>ac9b8.pdf</code>,
+preregistered 2023-08-19; author-provided local copy).</li>
+<li>Public Code &amp; Data Repository:
+<a href="https://github.com/cskemp/phantomlighthouse" target="_blank" rel="noopener"><code>https://github.com/cskemp/phantomlighthouse</code></a> (isolated clone
+<code>/tmp/audit_phantomlighthouse/repo</code>, <code>HEAD</code> commit
+<code>f0f22f644b4824d13acdccb2c147e37c47d9ac46</code>; includes
+<code>model_predictions.ipynb</code>,
+<code>analyze_expt_vr.Rmd</code>/<code>.html</code>,
+<code>expt_vr.csv</code>, SYNS &amp; Yang-Purves <code>.pkl</code>
+priors, and Unity <code>.cs</code>/<code>.unity</code> source
+files).</li>
+<li>Prior audit report &amp; scripts carried forward and re-verified:
+<code>post_publication_review_2026-12-24.md</code> and
+<code>scripts/{audit_model.py, audit_vr_data.py, audit_citations_xml.py}</code>
+(including prior VoR JATS XML <code>PMC13733552</code>, PsyArXiv v2
+preprint, Zenodo metadata, and demo webpage/video checks).</li>
+<li>User-supplied retinal-projection note independently verified and
+expanded (<code>README_retinal_projection.md</code>).</li>
+</ul></li>
+<li><strong>Audit Tier:</strong> Full 8-category audit
+(<code>VoR PDF + VoR SI PDF + Preregistration PDF + Public GitHub code/data/Unity scenes + Independent theoretical derivations</code>),
+updating and consolidating
+<code>post_publication_review_2026-12-24.md</code> with dedicated
+Category 2 (<code>Theory</code>) and expanded Category 7
+(<code>Validity</code>) audits.</li>
+<li><strong>Audit Date:</strong> 2026-12-25</li>
+<li><strong>Model Used:</strong> Gemini Neon (High)</li>
+<li><strong>Context / Subagents:</strong> Fresh conversation context for
+the updated audit; executed with independent Python (<code>py310</code>)
+and R (<code>brms</code>/<code>lme4</code>) scripts plus two independent
+fresh <code>"self"</code> subagents for the Completeness Pass (blind
+claims extraction + ledger audit) and adversarial Refutation Pass.</li>
+<li><strong>Pre-Existing Post-Publication Record:</strong> Web search
+(<code>search_web</code>) confirmed <strong>no</strong> published
+errata, corrigenda, retractions, or PubPeer threads associated with DOI
+<a href="https://doi.org/10.1162/OPMI.a.390" target="_blank" rel="noopener"><code>10.1162/OPMI.a.390</code></a> as of 2026-12-25.</li>
+</ul>
+<h2 id="executive-summary">Executive Summary</h2>
+<ul>
+<li><strong>Error Counts:</strong>
+<ul>
+<li><strong>Critical (conclusions affected):</strong> 0
+(<code>0 Confirmed</code>, <code>0 Suspected</code>)</li>
+<li><strong>Substantive (record inaccurate, conclusions
+intact):</strong> 7 (<code>7 Confirmed</code>,
+<code>0 Suspected</code>)</li>
+<li><strong>Minor (localized slips/typos):</strong> 14
+(<code>14 Confirmed</code>, <code>0 Suspected</code>)</li>
+</ul></li>
+<li><strong>Most Serious Findings (Core Empirical Conclusions Intact,
+Headline Rival-Account Argument Affected):</strong>
+<ul>
+<li><strong>Retinal-speed equivalence &amp; flat-plane gaze-pitch error
+(#1, <code>Theory</code>, <code>Headline</code>):</strong> Discussion p.
+1606 claims an account based on retinal speeds is equivalent to naive
+projection (predicting <span class="math inline">s^* = 0</span>,
+illusion for all <span class="math inline">s &gt; 0</span>) and that
+<em>"the existence of a critical point is the greatest challenge"</em>
+for both accounts; Footnote 1 (p. 1595) similarly claims pinhole-camera
+beams are parallel only at <span class="math inline">s = 0</span>. On a
+roughly spherical retina, gaze-invariant angular speed <span
+class="math inline">\dot{\psi}(t) = \omega(s+t)/\sqrt{t^2+h^2}</span>
+predicts a non-zero critical separation <span class="math inline">s^* =
+h\tan(\phi_{\text{near}}/2) \approx 16.3\text{–}28.7\text{ m}</span>
+(and even a flat pinhole camera pitched upward by <span
+class="math inline">\alpha &gt; 0</span> has <span
+class="math inline">s^* = h\tan\alpha</span>). The headline
+<em>qualitative</em> contrast (existence of a critical point) fails,
+though the main empirical conclusion favoring the Bayesian model over
+spherical retinal speed survives on <em>location</em>
+(<code>~67 m</code> vs. <code>16–29 m</code>, outside all three
+main-text 95% CIs <code>[51, 95]</code>, <code>[31, 104]</code>,
+<code>[67, 153] m</code>).</li>
+<li><strong>Lognormal-likelihood results at <span
+class="math inline">\sigma = 0.044</span> are LiDAR max-range censoring
+artifacts (#2, <code>Theory</code>, <code>Secondary</code>):</strong>
+The paper claims the illusions hold across all
+prior/likelihood/estimator variants (pp. 1597, 1600; SI Fig. S2e–h) and
+reports lognormal (<span class="math inline">\sigma = 0.044</span>)
+critical separations of <code>120/116 m</code> (SYNS) and
+<code>241/243 m</code> (Yang &amp; Purves). At <span
+class="math inline">t = 2499\text{ m}</span>, raw float64 likelihood
+underflows to <code>0.0</code> and <code>99.5%–99.999%</code> of
+posterior mass is pinned against the hard upper LiDAR/grid cutoffs
+(<code>125.6 m</code> SYNS; <code>249.8 m</code> YP grid cap despite a
+<code>300 m</code> scanner). Extrapolating each prior's own power-law
+tail eliminates both the bent-beam drop (<code>&lt;0.1 m</code>) and the
+phantom illusion (<span class="math inline">s^* = \infty</span>) at
+<span class="math inline">\sigma = 0.044</span>. The lognormal
+likelihood <em>can</em> genuinely produce both illusions without relying
+on the truncation wall, but only under much larger sensory noise (<span
+class="math inline">\sigma \gtrsim 1.5\text{–}3.0</span>, approaching
+the uniform-likelihood limit) paired with a faster-than-power-law tail
+(or a median estimator on an untruncated heavy-tailed SYNS prior).
+Primary uniform-likelihood results (<code>67 m</code>) survive.</li>
+<li><strong>Height-condition non-identifiability &amp;
+spherical/yawed-plane projection (#3, <code>Theory</code>,
+<code>Secondary</code>):</strong> Claims the bent-beam height experiment
+directly evidences the distance underestimation driving the phantom
+illusion (p. 1600) and cannot be explained by naive projection (p.
+1606). Because SYNS <span class="math inline">\hat{y}(\theta) =
+\hat{d}(\theta)\sin\theta</span> is strictly increasing over the actual
+VR elevation range (<code>[8.5°, 20.5°]</code>), equalizing endpoint
+perceived height is algebraically identical (<code>0.00°</code>
+difference; <code>&lt;= 0.22°</code> zero-slope difference) to
+constant-distance spherical projection (<span
+class="math inline">\hat{d}(\theta) \equiv C</span> for any constant
+<span class="math inline">C</span>, even massive absolute overestimation
+<span class="math inline">C = 1000\text{ m}</span>, using zero
+natural-scene prior), and leftward-yawed flat-plane projection also
+predicts <code>10.0°</code> tilt at <code>27.8°</code> yaw.</li>
+<li><strong>Undisclosed Stan divergences in SI combined
+<code>brms</code> models (#4, <code>Validity</code>,
+<code>Secondary</code>):</strong> The three SI Sec. 4 combined models
+had <code>40</code>, <code>132</code>, and <code>192</code> undisclosed
+post-warmup divergences (plus low Tail ESS on depth); refitting
+<code>fit_phantom_both</code> at <code>adapt_delta = 0.995</code> widens
+its 95% CI from <code>[24.3 m, 365 m]</code> to
+<code>[16.0 m, 524 m]</code> (now encompassing spherical retinal speed
+<code>16.3–28.7 m</code>). Main-text separate-method models are
+unaffected.</li>
+<li><strong>VR Methods misreport adjustment step sizes (#5) and
+bent-beam anchor height (#6, <code>Code</code>,
+<code>Replication</code>):</strong> Actual Unity code and
+<code>expt_vr.csv</code> used <code>10 m</code> and <code>0.5°</code>
+adjustment steps (not <code>5 m</code> and <code>2.5°</code>), and
+anchored the height/depth beam at height <code>10 m</code> (not
+<code>30 m</code>, which also shifts the model's quantitative
+height-tilt prediction from <code>~21°–26°</code> to
+<code>~9°–12°</code>, matching observed <code>9.75°–10.0°</code>).</li>
+<li><strong>Figure 2c &amp; Figure S1c y-axis ticks shifted upward by
++2.0 m (#7, <code>Production</code>, <code>Record</code>):</strong> Both
+plots label <code>y = 8</code> and <code>y = 13</code> as
+<code>'10'</code> and <code>'15'</code> despite plotting height above
+eye level, shifting the SYNS peak (<code>10.69 m</code>) to
+<code>~12.7 m</code> and contradicting both its caption and Figure
+3a.</li>
+</ul></li>
+</ul>
+<h3 id="category-coverage-summary">Category Coverage Summary</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Category</th>
+<th>Claims / items identified</th>
+<th>Resolved / inspected</th>
+<th>How checked</th>
+<th>Errors found (<code>Confirmed</code> / <code>Suspected</code>)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Math</td>
+<td>4 ledger claims</td>
+<td>4 resolved (<code>3</code> supported, <code>1</code>
+contradicted)</td>
+<td>Independent algebra &amp; <code>scripts/audit_model.py</code></td>
+<td>1 (<code>1</code> / <code>0</code>) — #15</td>
+</tr>
+<tr>
+<td>Theory</td>
+<td>13 ledger claims</td>
+<td>13 resolved (<code>5</code> supported, <code>8</code>
+contradicted)</td>
+<td>Independent derivations &amp; counterexample checks in
+<code>scripts/audit_theory_validity.py</code></td>
+<td>3 (<code>3</code> / <code>0</code>) — #1, #2, #3</td>
+</tr>
+<tr>
+<td>Code</td>
+<td>5 ledger claims</td>
+<td>5 resolved (<code>1</code> supported, <code>4</code>
+contradicted)</td>
+<td><code>scripts/audit_model.py</code>,
+<code>scripts/audit_vr_data.py</code>, Unity C#/scenes,
+<code>analyze_expt_vr.Rmd</code></td>
+<td>6 (<code>6</code> / <code>0</code>) — #5, #6, #8, #9, #13, #14</td>
+</tr>
+<tr>
+<td>Numbers</td>
+<td>4 ledger claims</td>
+<td>4 resolved (<code>4</code> supported, <code>0</code>
+contradicted)</td>
+<td><code>scripts/audit_vr_data.py</code>,
+<code>analyze_expt_vr.html</code> exact CIs &amp; medians</td>
+<td>0 (<code>0</code> / <code>0</code>) — no errors found</td>
+</tr>
+<tr>
+<td>Production</td>
+<td>22 PDF pages (1 ledger claim)</td>
+<td>22 pages inspected (<code>1</code> claim contradicted)</td>
+<td>Visual inspection of all 16 VoR + 6 SI pages (high-res on pp. 3, 5,
+7, 9); <code>model_predictions.ipynb</code></td>
+<td>7 (<code>7</code> / <code>0</code>) — #7, #16–#21</td>
+</tr>
+<tr>
+<td>Citations</td>
+<td>3 ledger claims (41 refs)</td>
+<td>0 ledger claims fully resolved (partly checked: 41/41 refs &amp;
+30/30 DOIs checked; 2 primary PDFs opened)</td>
+<td><code>scripts/audit_citations_xml.py</code>, Crossref metadata, 2
+opened PDFs (<code>Lappin et al., 2006</code>;
+<code>Landauer &amp; Epstein, 1969</code>)</td>
+<td>0 (<code>0</code> / <code>0</code>) — partly checked</td>
+</tr>
+<tr>
+<td>Validity</td>
+<td>6 ledger claims</td>
+<td>6 resolved (<code>2</code> supported, <code>4</code>
+contradicted)</td>
+<td>Preregistration comparison (<code>AsPredicted #141366.pdf</code>),
+<code>scripts/audit_theory_validity.py</code>, R
+<code>brms</code>/<code>lme4</code> refits, Unity scene checks</td>
+<td>4 (<code>4</code> / <code>0</code>) — #4, #10, #11, #12</td>
+</tr>
+<tr>
+<td>Links</td>
+<td>7 public URLs/DOIs (0 ledger claims)</td>
+<td>7 inspected (<code>6</code> HTTP 200; <code>1</code> HTTP 406 bot
+block verified via local PDF)</td>
+<td>Carried forward from 2026-12-24 <code>curl</code> checks &amp; local
+preregistration PDF</td>
+<td>0 (<code>0</code> / <code>0</code>) — no errors found</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="scope-limits-and-verification-ledger">Scope, Limits, and
+Verification Ledger</h2>
+<ul>
+<li><strong>Audited vs. Unavailable Artifacts:</strong>
+<ul>
+<li><em>Audited:</em> VoR PDF (<code>opmi.a.390.pdf</code>, 16 pp.), VoR
+SI PDF (<code>opmi.a.390-supplementary_information.pdf</code>, 6 pp.),
+Preregistration PDF (<code>AsPredicted #141366.pdf</code>, 2 pp.), full
+public GitHub repo (<code>cskemp/phantomlighthouse</code>, commit
+<code>f0f22f644b4824d13acdccb2c147e37c47d9ac46</code>:
+<code>model_predictions.ipynb</code>, <code>analyze_expt_vr.Rmd</code>,
+<code>analyze_expt_vr.html</code>, <code>expt_vr.csv</code>, SYNS &amp;
+Yang-Purves <code>.pkl</code> priors, Unity <code>.cs</code> and
+<code>.unity</code> scene files), and user-provided retinal-projection
+note (<code>README_retinal_projection.md</code>), plus carried-forward
+VoR JATS XML (<code>PMC13733552</code>), PsyArXiv v2 preprint, Zenodo
+metadata, and demo video checks from
+<code>post_publication_review_2026-12-24.md</code>.</li>
+<li><em>Unavailable / not re-run:</em> Zenodo
+<code>empirical_distance_priors.zip</code> (148 MB raw LiDAR
+preprocessing archive) was not downloaded/re-executed; Unity
+<code>.apk</code> builds (<code>L2.apk</code>, <code>L3.apk</code>) were
+not decompiled (audited from Unity <code>.cs</code>/<code>.unity</code>
+source and cross-checked against <code>expt_vr.csv</code> and Fig. 5b);
+historical 1937 French <em>Comptes Rendus</em> papers and print books
+(Floor 1982, Minnaert 1993, Sedgwick 1986, Somerville 2020, Goldstein
+1966, Rock &amp; McDermott 1964, Hershenson 1998) were not opened
+directly.</li>
+</ul></li>
+<li><strong>Code Provenance:</strong> All modeling, statistical, and
+Unity code audited came from the <strong>publicly released GitHub
+repository</strong>
+(<a href="https://github.com/cskemp/phantomlighthouse" target="_blank" rel="noopener"><code>https://github.com/cskemp/phantomlighthouse</code></a>, commit
+<code>f0f22f6</code>); no private/unpublished code was used.</li>
+<li><strong>Executed Checks (isolated in
+<code>/tmp/audit_phantomlighthouse/</code> using
+Python <code>py310</code> and R
+4.4.3):</strong>
+<ol type="1">
+<li><code>scripts/audit_theory_validity.py /tmp/audit_phantomlighthouse/repo</code>
+(~2 s, saved output in
+<code>audit_theory_validity_2026-12-25.log</code>) — Passed:
+independently derived and verified spherical retinal angular speed
+(<code>16.3–28.7 m</code>), flat pinhole pitch
+(<code>s* = h*tan(alpha)</code>), side-viewed bent beam equivalence
+(<code>Bayes</code> vs <code>Constant-d = 1000 m</code> vs yawed flat
+plane), bent-beam height/depth curvature across observer positions
+(<code>C08</code>), lognormal LiDAR max-range censoring vs extrapolated
+power-law tail (<code>s* = inf</code>, height drop
+<code>&lt; 0.1 m</code>), SYNS uniform robustness across
+<code>theta_max</code> (<code>20°–60°</code>) and VR <code>1000 m</code>
+range (<code>71 m</code>), SI p. 3 <code>36°</code> claim, and VR
+starting-point hysteresis/convergence (<code>30 -&gt; 67.5</code>,
+<code>150 -&gt; 112.5 m</code>, Spearman <code>r = 0.40</code>).</li>
+<li><code>scripts/audit_model.py</code> (~2 s) — Passed: re-verified
+SYNS/YP grids, Fig. 2c/S1c <code>+2.0 m</code> tick shift
+(<code>10.694 m</code>, <code>8.440 m</code>), lognormal SDs
+(<code>0.4406 m</code>, <code>4.4064 m</code>), exact infinitesimal
+velocity limit vs <code>theta = 0.01°</code>, MLM normalization
+invariance, and all 20 critical-separation cases (<code>67</code>,
+<code>65</code>, <code>78</code>, <code>89</code>, <code>120</code>,
+<code>55</code>, <code>68</code>, <code>54</code>, <code>116</code>,
+<code>47</code>, <code>241</code>, <code>1</code>,
+<code>243 m</code>).</li>
+<li><code>scripts/audit_vr_data.py</code> (~1 s) — Passed: re-verified
+<code>expt_vr.csv</code> (31 participants, RT exclusion
+<code>7205</code>, 7 <code>flipped_bbdepth</code>, undisclosed
+<code>data &lt;= 90</code> exclusion, exact medians,
+<code>&lt; 1 m</code> counts and halving trajectories, demo trials,
+initializations, and actual adjustment steps <code>10 m</code> and
+<code>0.5°</code>), plus exact <code>median_qi</code> extraction from
+<code>analyze_expt_vr.html</code> and Unity scene/C# checks
+(<code>Phantom.unity</code>, <code>BentBeam.unity</code>,
+<code>BentBeamDepth.unity</code>, <code>PrimaryReactorAll.cs</code>,
+<code>SecondaryReactorAll.cs</code>, <code>StaircaseAdjust.cs</code>,
+<code>Staircase.cs</code>, <code>MainManager.cs</code>).</li>
+<li>Independent R <code>brms</code>/<code>lme4</code> verification
+(carried out in 2026-12-24 audit and independently re-executed during
+the 2026-12-25 Refutation Pass) — Passed: confirmed
+<code>fit_phantom_both</code> shift from <code>[24.3, 365]</code> to
+<code>[16.0, 524] m</code> at <code>adapt_delta = 0.995</code> (4
+remaining divergences), <code>bbdepth_sc</code> sensitivity to
+<code>data &lt;= 90</code> (<code>p = 0.0113 -&gt; 0.0072</code>, median
+unchanged <code>11.50°</code>), and omitted preregistered combined
+frequentist LRTs (<code>height: p = 0.0032</code>;
+<code>depth: p = 0.605</code>).</li>
+</ol></li>
+<li><strong>Read-Only Checks:</strong> Full visual inspection of all 16
+VoR PDF pages (high-resolution zoom on pp. 3, 5, 7, 9), all 6 VoR SI PDF
+pages, and both pages of <code>AsPredicted #141366.pdf</code>; full
+inspection of Unity C# scripts and
+<code>analyze_expt_vr.Rmd</code>.</li>
+<li><strong>Citation &amp; Claim Verification Counts:</strong>
+<ul>
+<li><em>Exhaustive mechanical check (carried forward from 2026-12-24
+<code>scripts/audit_citations_xml.py</code>):</em> 41/41 references
+matched 73 in-text xrefs (0 uncited, 0 broken, 0 year mismatches); 30/30
+Crossref DOIs verified.</li>
+<li><em>Primary-source content verification:</em> <strong>2</strong>
+opened full-text PDFs (<code>Landauer &amp; Epstein, 1969</code>;
+<code>Lappin et al., 2006</code>) + <strong>10</strong>
+abstract/secondary checks; <strong>29</strong> references verified for
+existence/metadata only (<code>unverified</code> for verbatim
+quotes/page numbers).</li>
+</ul></li>
+<li><strong>Unresolved Ledger Claims:</strong>
+<ul>
+<li><code>C28</code> (<code>Citations</code>, <code>read-only</code>):
+Exact page quotes and historical <code>1 km</code> / <code>4 km</code>
+viewing distances in Colange &amp; Le Grand (1937), Dunoyer (1937),
+Floor (1982, p. 233), Minnaert (1993, p. 171), and Somerville (2020, p.
+61) remain <code>unverified</code> because full texts were not opened
+directly.</li>
+<li><code>C29</code> (<code>Citations</code>,
+<code>source-checked</code>): Lappin et al. (2006) and Landauer &amp;
+Epstein (1969) were verified in opened primary PDFs, but Goldstein
+(1966) and the verbatim Sedgwick (1986, p. 21.9) quote were not opened
+directly (<code>unverified</code>).</li>
+<li><code>C36</code> (<code>Citations</code>, <code>read-only</code>):
+Elevation-angle accuracy attributions to Hershenson (1998) and Rock
+&amp; McDermott (1964) were verified for bibliographic DOIs only
+(<code>unverified</code> for content).</li>
+</ul></li>
+<li><strong>Completeness &amp; Refutation Pass Outcomes:</strong>
+<ul>
+<li><em>Completeness Pass (independent fresh <code>"self"</code>
+subagent):</em> Extracted 40 load-bearing claims blind from VoR PDF + SI
+PDF, then audited the ledger and scripts. Identified 6
+missing/under-specified ledger items (preregistration adherence,
+height-condition diagnosticity, depth falsifiability, elevation-angle
+citations, <code>&lt; 1 m</code> trajectories, and Fig. 2c caption),
+prompted a Unity depth-condition sign-convention check (which ruled out
+a logging-sign bug), highlighted mathematical non-identifiability in the
+height condition (#3), caught the <code>"inverse Gaussian"</code>
+terminology slip (#15), and flagged the <code>"67–95 m"</code> CI
+intersection (#11) and omitted combined frequentist LRTs (#12).</li>
+<li><em>Refutation Pass (second independent fresh <code>"self"</code>
+subagent):</em> Pressure-tested all 11 candidate substantive findings
+against the paper, SI, preregistration, Unity code, and live Python/R
+reruns. <strong>Upheld</strong> 7 substantive findings (merging
+flat-plane gaze pitch into the unified retinal-projection finding #1 to
+avoid double-counting, and refining #3's framing to distinguish absolute
+distance underestimation from relative distance compression while adding
+the leftward-yawed flat-plane derivation and exact
+<code>[0°, 44°]</code> SYNS monotonicity bound).
+<strong>Downgraded</strong> 3 findings from <code>Substantive</code> to
+<code>Minor</code> with quantitative sensitivity proofs: undisclosed
+<code>data &lt;= 90</code> exclusion (#10, 1 corrupted wraparound trial
+in an already-discarded condition, median unchanged), Euler gimbal-lock
+inflections (#13, trajectory audit proved 3 of 4 anomalous staircases
+had zero effect on reported analyses and the 4th shifted
+<code>bbhoriz_sc</code> mean by only <code>0.16°–0.54°</code> and median
+by <code>0.00°</code>), and <code>"67–95 m"</code> / omitted combined
+LRTs (#11–#12, full separate CIs printed immediately prior and omitted
+LRTs confirm identical conclusions).</li>
+</ul></li>
+<li><strong>Bitrot Limits:</strong> Running <code>conda run</code>
+inside the sandbox failed on <code>~/.condarc</code>
+permissions, so Python scripts were executed directly via
+the <code>py310</code> Python binary; all modeling
+and statistical code ran cleanly with zero package bitrot.</li>
+</ul>
+<h2 id="numbered-findings-table">Numbered Findings Table</h2>
+
+<div class="filter-bar" role="region" aria-label="Filter findings">
+  <div class="filter-group">
+    <span class="filter-label">Severity:</span>
+    <button class="filter-btn active" data-filter-type="severity" data-filter-val="all">All (21)</button>
+    <button class="filter-btn" data-filter-type="severity" data-filter-val="Substantive">Substantive (7)</button>
+    <button class="filter-btn" data-filter-type="severity" data-filter-val="Minor">Minor (14)</button>
+  </div>
+  <div class="filter-group">
+    <span class="filter-label">Category:</span>
+    <button class="filter-btn active" data-filter-type="category" data-filter-val="all">All</button>
+    <button class="filter-btn" data-filter-type="category" data-filter-val="Theory">Theory (3)</button>
+    <button class="filter-btn" data-filter-type="category" data-filter-val="Validity">Validity (4)</button>
+    <button class="filter-btn" data-filter-type="category" data-filter-val="Code">Code (6)</button>
+    <button class="filter-btn" data-filter-type="category" data-filter-val="Production">Production (7)</button>
+    <button class="filter-btn" data-filter-type="category" data-filter-val="Math">Math (1)</button>
+  </div>
+  <span class="filter-count" id="filter-count">Showing 21 of 21 findings</span>
+</div>
+<div class="table-wrap"><table id="findings-table" class="findings-table">
+<thead>
+<tr>
+<th>#</th>
+<th>Severity</th>
+<th>Affects</th>
+<th>Confidence</th>
+<th>Category</th>
+<th>Location</th>
+<th>Error &amp; impact</th>
+<th>Evidence</th>
+<th>Follow-up / Decision</th>
+</tr>
+</thead>
+<tbody>
+<tr data-severity="Substantive" data-category="Theory" data-affects="Headline"><td class="col-num" id="finding-1"><a href="#finding-1" class="finding-anchor">#1</a></td><td class="col-sev"><span class="badge badge-substantive">Substantive</span></td><td class="col-aff"><span class="pill pill-headline">Headline</span></td><td class="col-conf"><span class="conf-tag">Confirmed</span></td><td class="col-cat"><span class="cat-tag cat-theory">Theory</span></td><td class="col-loc">Intro pp. 1594–1595, Fn. 1 (p. 1595), Theoretical Accounts pp.
+1605–1606</td><td class="col-err">Claims that a rival account based on <strong>retinal speed</strong>
+<em>"turns out to be equivalent to the naive projection account"</em>
+(predicting the phantom illusion for all <span class="math inline">s
+&gt; 0</span> m), that <em>"the existence of a critical point is the
+greatest challenge"</em> for both accounts, and (Fn. 1) that
+pinhole-camera beams are parallel only at <span class="math inline">s =
+0</span> m. Both claims hold only for a <strong>flat</strong> image
+plane with strictly <strong>horizontal</strong> optical axis (<span
+class="math inline">\alpha = 0^\circ</span>). On a roughly spherical
+retina, gaze-invariant angular speed <span
+class="math inline">\dot{\psi}(t) = \omega(s+t)/\sqrt{t^2+h^2}</span>
+predicts a non-zero critical separation <span class="math inline">s^* =
+h\tan(\phi_{\text{near}}/2) \approx 16.3\text{–}28.7\text{ m}</span>
+(<code>16.3 m</code> at the model's discrete <span class="math inline">t
+= 17\text{ m}, t_{\text{far}} = 2499\text{ m}</span>;
+<code>16.4 m</code> analytically at <span class="math inline">60^\circ,
+t_{\text{far}} \to \infty</span>; <code>17.6 m</code> for the VR
+spotlight window; <code>28.7 m</code> directly overhead at <span
+class="math inline">90^\circ</span>). Even on a flat pinhole plane
+pitched upward by <span class="math inline">\alpha &gt; 0^\circ</span>
+(required within Quest 2's <span class="math inline">98^\circ</span>
+VFOV to see elevations <span class="math inline">&gt;49^\circ</span>),
+beams are parallel iff <span class="math inline">s = h\tan\alpha</span>
+and diverge forward for <span class="math inline">0 \le s &lt;
+h\tan\alpha</span>. <strong>Impact:</strong> Refutes the headline
+qualitative contrast (<em>whether</em> a critical point exists), though
+the empirical conclusion favoring the Bayesian model over spherical
+retinal speed survives on <em>where</em> the critical point falls
+(<code>~67 m</code> vs <code>16–29 m</code>, which remains outside all
+three main-text 95% CIs <code>[51, 95]</code>, <code>[31, 104]</code>,
+<code>[67, 153] m</code>, though inside the unstable SI combined
+CI).</td><td class="col-ev"><code>scripts/audit_theory_validity.py</code> Sec. 1a–1b
+(<code>audit_theory_validity_2026-12-25.log</code>); VoR PDF pp.
+1594–1595, 1605–1606; verified against
+author's retinal-projection note (<code>README_retinal_projection.md</code>).</td><td class="col-fud"></td></tr>
+<tr data-severity="Substantive" data-category="Theory" data-affects="Secondary"><td class="col-num" id="finding-2"><a href="#finding-2" class="finding-anchor">#2</a></td><td class="col-sev"><span class="badge badge-substantive">Substantive</span></td><td class="col-aff"><span class="pill pill-secondary">Secondary</span></td><td class="col-conf"><span class="conf-tag">Confirmed</span></td><td class="col-cat"><span class="cat-tag cat-theory">Theory</span></td><td class="col-loc">pp. 1597, 1600; SI Sec. 2 &amp; Fig. S2e–h (SI pp. 2–4)</td><td class="col-err">Claims that <em>"Regardless of which prior, likelihood and estimator
+we choose... a Bayesian observer is susceptible to both the phantom
+lighthouse and bent beam illusions"</em>, <em>"in all cases the
+perceived beam bends towards the ground"</em>, and reports
+lognormal-likelihood (<span class="math inline">\sigma = 0.044</span>)
+critical separations of <code>120 m</code> / <code>116 m</code> (SYNS)
+and <code>241 m</code> / <code>243 m</code> (Yang &amp; Purves). All
+four published lognormal bent-beam drops (Fig. S2e–h) and phantom
+crossovers at <span class="math inline">\sigma = 0.044</span> are
+<strong>artifacts of LiDAR/grid hard upper range truncation</strong>: at
+<span class="math inline">t = 2499\text{ m}</span>, raw float64
+likelihood underflows to <code>0.0</code> and the code's max-shift pins
+<code>99.5%</code> (SYNS) / <code>99.999%</code> (YP) of posterior mass
+in the top-5 bins against the hard upper support boundary
+(<code>125.6 m</code> SYNS LiDAR limit; <code>249.8 m</code> YP
+<code>.pkl</code> grid cap despite a <code>300 m</code> scanner reported
+on SI p. 1). Removing that wall by extrapolating each empirical prior's
+own power-law tail (<span class="math inline">\alpha = 1.88</span> SYNS;
+<span class="math inline">\alpha = 2.94</span> YP) eliminates both the
+bent beam (inferred height <code>28.33 m</code> / <code>28.27 m</code>
+vs true <code>28.35 m</code> at <span class="math inline">t = 2499\text{
+m}</span>) and the phantom illusion (<span class="math inline">s^* =
+\infty</span>) at <span class="math inline">\sigma = 0.044</span>.
+<strong>Conditions under which a lognormal likelihood genuinely produces
+both illusions without relying on the LiDAR wall:</strong> (1) the prior
+must decay faster than a scale-invariant pure power law <span
+class="math inline">P(d) \propto d^{-\alpha}</span> (under which <span
+class="math inline">\hat{d}/d_{\text{true}} = e^{(3/2-\alpha)\sigma^2} =
+\text{const}</span> yields <span class="math inline">s^* = \infty</span>
+for <em>all</em> <span class="math inline">\sigma &gt; 0</span>), e.g.,
+a lognormal/exponential tail or a finite-body empirical prior; and (2)
+sensory noise must be far larger than <code>0.044</code> — on the
+as-published SYNS prior, boundary mass <span class="math inline">P(d \ge
+120\text{ m})</span> drops below <code>2.5%</code> for <span
+class="math inline">\sigma \ge 1.5</span> and <span
+class="math inline">s^*</span> descends smoothly toward the
+uniform-likelihood limit (<code>112 m</code> at <span
+class="math inline">\sigma = 2</span>, <code>89 m</code> at <span
+class="math inline">\sigma = 3</span>, <code>75 m</code> at <span
+class="math inline">\sigma = 5</span>, <code>67 m</code> as <span
+class="math inline">\sigma \to \infty</span>); on a conjugate lognormal
+prior matched to SYNS moments, <span class="math inline">s^* = 396\text{
+m}</span> at <span class="math inline">\sigma = 1</span>,
+<code>128 m</code> at <span class="math inline">\sigma = 2</span>,
+<code>90 m</code> at <span class="math inline">\sigma = 3</span>; and on
+an untruncated 20 km SYNS prior (<span class="math inline">\alpha =
+1.88</span>), the <em>median</em> estimator recovers <span
+class="math inline">s^* = 125\text{ m}</span> at <span
+class="math inline">\sigma = 3</span> and <code>75 m</code> at <span
+class="math inline">\sigma = 5</span> (whereas the <em>mean</em>
+estimator is pulled to <code>936 m</code> / <code>528 m</code> by the
+<span class="math inline">\alpha &lt; 2</span> tail). Additionally, p.
+1600's summary (<em>"overall our theory predicts... on the order of 100
+m"</em>) glosses over YP + uniform + MLM giving <code>1 m</code> in SI
+Fig. S2d. <strong>Impact:</strong> Invalidates the lognormal-likelihood
+robustness claim at the published parameter (<span
+class="math inline">\sigma = 0.044</span>); primary uniform-likelihood
+model (<code>67 m</code>) survives intact, and a lognormal likelihood
+reproduces it only in the high-noise (<span class="math inline">\sigma
+\gtrsim 2\text{–}3</span>) near-uniform regime.</td><td class="col-ev"><code>scripts/audit_theory_validity.py</code> Sec. 3 &amp; 3b
+(<code>audit_theory_validity_2026-12-25.log</code>);
+<code>scripts/audit_model.py</code> Sec. 1 &amp; 5;
+<code>model/model_predictions.ipynb</code> Cell 6
+(<code>posterior</code>); VoR PDF pp. 1597, 1600; SI PDF pp. 1–4.</td><td class="col-fud"></td></tr>
+<tr data-severity="Substantive" data-category="Theory" data-affects="Secondary"><td class="col-num" id="finding-3"><a href="#finding-3" class="finding-anchor">#3</a></td><td class="col-sev"><span class="badge badge-substantive">Substantive</span></td><td class="col-aff"><span class="pill pill-secondary">Secondary</span></td><td class="col-conf"><span class="conf-tag">Confirmed</span></td><td class="col-cat"><span class="cat-tag cat-theory">Theory</span></td><td class="col-loc">p. 1600 para 2; Theoretical Accounts p. 1606 para 3</td><td class="col-err">Claims the bent-beam height experiment <em>"provides direct evidence
+about the phenomenon of distance underestimation that is proposed to
+drive the phantom illusion"</em> (p. 1600) and that naive projection
+fails to account for the height-condition tilt (p. 1606). Because SYNS
+<span class="math inline">\hat{y}(\theta) =
+\hat{d}(\theta)\sin\theta</span> is strictly increasing across the
+actual VR elevation range (<code>[8.5°, 20.5°]</code>, inside SYNS's
+monotonic <code>[0°, 44°]</code> region), equalizing endpoint perceived
+height <span class="math inline">\hat{y}(\theta(L)) =
+\hat{y}(\theta(0))</span> is algebraically identical (<code>0.00°</code>
+difference; <code>&lt;= 0.22°</code> under least-squares slope) to
+keeping spherical retinal elevation constant (<span
+class="math inline">\hat{d}(\theta) \equiv C</span> for any constant
+<span class="math inline">C</span>, even massive absolute distance
+overestimation <span class="math inline">C = 1000\text{ m}</span>, using
+zero natural-scene prior and only relative distance constancy /
+spherical projection). Moreover, even flat-plane projection with
+leftward gaze yaw <span class="math inline">\gamma &gt; 0</span> toward
+the left-extending beam predicts upward tilt <span
+class="math inline">\tan\beta = (h/z_0)\tan\gamma</span>
+(<code>10.0°</code> at <span class="math inline">\gamma =
+27.8^\circ</span>). <strong>Impact:</strong> The height condition does
+not uniquely diagnose the Bayesian natural-scene prior or rule out
+spherical/yawed-plane projection; headline phantom conclusions
+survive.</td><td class="col-ev"><code>scripts/audit_theory_validity.py</code> Sec. 2
+(<code>audit_theory_validity_2026-12-25.log</code>);
+<code>BentBeam.unity</code>; VoR PDF pp. 1600, 1606.</td><td class="col-fud"></td></tr>
+<tr data-severity="Substantive" data-category="Validity" data-affects="Secondary"><td class="col-num" id="finding-4"><a href="#finding-4" class="finding-anchor">#4</a></td><td class="col-sev"><span class="badge badge-substantive">Substantive</span></td><td class="col-aff"><span class="pill pill-secondary">Secondary</span></td><td class="col-conf"><span class="conf-tag">Confirmed</span></td><td class="col-cat"><span class="cat-tag cat-validity">Validity</span></td><td class="col-loc">SI Sec. 4, p. 6 (Combined <code>brms</code> models)</td><td class="col-err">All three SI Sec. 4 combined Bayesian models
+(<code>data ~ (1|name) + (1|id)</code>) suffered undisclosed Stan MCMC
+convergence failures: <strong>40</strong>
+(<code>fit_phantom_both</code>), <strong>132</strong>
+(<code>fit_bbh_both</code>), and <strong>192</strong>
+(<code>fit_bbd_both</code>) post-warmup divergent transitions plus a
+<code>Tail ESS too low</code> warning on <code>fit_bbd_both</code> (from
+fitting a random intercept on a 2-level factor), explicitly noted in
+<code>.Rmd</code> comments but omitted from SI p. 6. Re-running
+<code>fit_phantom_both</code> at <code>adapt_delta = 0.995</code> widens
+its 95% CI from <code>[24.3 m, 365 m]</code> to
+<strong><code>[16.0 m, 524 m]</code></strong> (4 divergences remaining;
+lower bound now encompasses spherical retinal angular speed
+<code>16.3–28.7 m</code>). Main-text separate-method models and
+conclusions are unaffected (<code>fit_phantom_sc</code> at
+<code>adapt_delta = 0.99</code> yields 0 divergences and
+<code>[50.7, 94.6] m</code>).</td><td class="col-ev"><code>analysis/analyze_expt_vr.Rmd</code> L192, L215, L221;
+<code>analysis/analyze_expt_vr.html</code> (Stan warnings); independent
+R <code>brms</code> refit at <code>adapt_delta = 0.995</code>; SI PDF p.
+6.</td><td class="col-fud"></td></tr>
+<tr data-severity="Substantive" data-category="Code" data-affects="Replication"><td class="col-num" id="finding-5"><a href="#finding-5" class="finding-anchor">#5</a></td><td class="col-sev"><span class="badge badge-substantive">Substantive</span></td><td class="col-aff"><span class="pill pill-replication">Replication</span></td><td class="col-conf"><span class="conf-tag">Confirmed</span></td><td class="col-cat"><span class="cat-tag cat-code">Code</span></td><td class="col-loc">Materials, p. 1602 para 7</td><td class="col-err">Reports adjustment-phase step sizes as <strong>5 m</strong>
+(phantom) and <strong>2.5°</strong> (height and depth), whereas both the
+Unity C# scripts and all 15,325 adjustment steps in
+<code>expt_vr.csv</code> used <strong>10 m</strong> (phantom) and
+<strong>0.5°</strong> (height and depth). Misstates the experimental
+protocol for replication; conclusions intact.</td><td class="col-ev"><code>Lighthouse/Assets/PrimaryReactorAll.cs</code> L21–23 &amp;
+<code>SecondaryReactorAll.cs</code> L20–22
+(<code>zUpPhantom=(0,0,10)</code>, <code>zUpBentBeam=(-0.5,0,0)</code>,
+<code>zUpBentBeamDepth=(0,0,0.5)</code>);
+<code>scripts/audit_vr_data.py</code> Sec. 7.</td><td class="col-fud"></td></tr>
+<tr data-severity="Substantive" data-category="Code" data-affects="Replication"><td class="col-num" id="finding-6"><a href="#finding-6" class="finding-anchor">#6</a></td><td class="col-sev"><span class="badge badge-substantive">Substantive</span></td><td class="col-aff"><span class="pill pill-replication">Replication</span></td><td class="col-conf"><span class="conf-tag">Confirmed</span></td><td class="col-cat"><span class="cat-tag cat-code">Code</span></td><td class="col-loc">Materials, p. 1602 para 5</td><td class="col-err">States that in the height and depth conditions the beam was anchored
+at <em>"a height of 30 m and a depth of 25 m."</em> In
+<code>BentBeam.unity</code> and <code>BentBeamDepth.unity</code>, the
+active anchored beam (<code>DoubleCylinder</code>) is at
+<strong><code>y = 10 m</code>, <code>z = 25 m</code></strong>
+(<code>XR Origin</code> at <code>y = 0</code>), i.e., <strong>10
+m</strong> high rather than <strong>30 m</strong> (consistent with Fig.
+5b showing ~<code>18.5°</code> elevation rather than <code>48.6°</code>
+near Quest 2's top bezel). This 3× misreporting also alters the Bayesian
+model's quantitative height-condition tilt prediction from
+<code>~21°–26°</code> (at <code>y = 30 m</code>) to <code>~9°–12°</code>
+(at <code>y = 10 m</code>, matching observed <code>9.75°–10.0°</code>).
+Empirical conclusions intact.</td><td class="col-ev"><code>Lighthouse/Assets/BentBeam.unity</code> &amp;
+<code>BentBeamDepth.unity</code> (<code>DoubleCylinder</code>
+<code>m_LocalPosition: {x: 0, y: 10, z: 25}</code>);
+<code>scripts/audit_theory_validity.py</code> Sec. 2; VoR PDF p. 1601
+Fig. 5b &amp; p. 1602.</td><td class="col-fud"></td></tr>
+<tr data-severity="Substantive" data-category="Production" data-affects="Record"><td class="col-num" id="finding-7"><a href="#finding-7" class="finding-anchor">#7</a></td><td class="col-sev"><span class="badge badge-substantive">Substantive</span></td><td class="col-aff"><span class="pill pill-record">Record</span></td><td class="col-conf"><span class="conf-tag">Confirmed</span></td><td class="col-cat"><span class="cat-tag cat-production">Production</span></td><td class="col-loc">Fig. 2c (p. 1595) &amp; Fig. S1c (SI p. 2)</td><td class="col-err">Y-axis tick labels are shifted upward by <strong>+2.0 m</strong>:
+<code>y = 8</code> and <code>y = 13</code> are labeled <code>'10'</code>
+and <code>'15'</code>, even though plotted values
+(<code>Distance * sin(Angle)</code>) already measure height above eye
+level (as stated in the Fig. 2c caption). The SYNS mean peak
+(<code>10.69 m</code>) appears near <code>12.7 m</code>, visibly
+contradicting both its caption and Fig. 3a (where the same curve peaks
+just above <code>10 m</code>); Yang &amp; Purves is similarly shifted in
+Fig. S1c. (Even as ground-referenced height, the shift is
+<code>2.0 m</code> instead of <code>1.65 m</code>.) Conclusions
+intact.</td><td class="col-ev"><code>model/model_predictions.ipynb</code> Cell 12
+(<code>ax_prior.set_yticks([8, 13])</code>,
+<code>set_yticklabels(['10', '15'])</code>, inline comment
+<code># 09/2026: should have been 10-1.65, 15-1.65</code>);
+<code>scripts/audit_model.py</code> Sec. 2; high-res VoR PDF p. 1595
+&amp; SI PDF p. 2.</td><td class="col-fud"></td></tr>
+<tr data-severity="Minor" data-category="Code" data-affects="Replication"><td class="col-num" id="finding-8"><a href="#finding-8" class="finding-anchor">#8</a></td><td class="col-sev"><span class="badge badge-minor">Minor</span></td><td class="col-aff"><span class="pill pill-replication">Replication</span></td><td class="col-conf"><span class="conf-tag">Confirmed</span></td><td class="col-cat"><span class="cat-tag cat-code">Code</span></td><td class="col-loc">Materials, p. 1602 para 7</td><td class="col-err">States <em>"The experiment included 4 adjustment phases for each
+scene"</em>, but the demo scene had <strong>2</strong> adjustment phases
+(only the three illusion conditions had 4). No impact on
+conclusions.</td><td class="col-ev"><code>Lighthouse/Assets/MainManager.cs</code> L10
+(<code>TRIALS_PER_DEMO = 2</code>);
+<code>scripts/audit_vr_data.py</code> Sec. 5 (<code>demo_adj</code> has
+2 trials for all 31 participants).</td><td class="col-fud"></td></tr>
+<tr data-severity="Minor" data-category="Code" data-affects="Replication"><td class="col-num" id="finding-9"><a href="#finding-9" class="finding-anchor">#9</a></td><td class="col-sev"><span class="badge badge-minor">Minor</span></td><td class="col-aff"><span class="pill pill-replication">Replication</span></td><td class="col-conf"><span class="conf-tag">Confirmed</span></td><td class="col-cat"><span class="cat-tag cat-code">Code</span></td><td class="col-loc">p. 1600 para 1</td><td class="col-err">Reports <code>54 m</code> for SYNS + uniform + MLM without
+disclosing that it used the <em>smoothed</em> SYNS prior (unsmoothed
+SYNS + MLM yields <code>55 m</code>; smoothing is noted only in the SI
+Fig. S2 caption). No impact on conclusions.</td><td class="col-ev"><code>model/model_predictions.ipynb</code> Cells 19 &amp; 21;
+<code>scripts/audit_model.py</code> Sec. 5; VoR PDF p. 1600 vs SI p.
+4.</td><td class="col-fud"></td></tr>
+<tr data-severity="Minor" data-category="Validity" data-affects="Record"><td class="col-num" id="finding-10"><a href="#finding-10" class="finding-anchor">#10</a></td><td class="col-sev"><span class="badge badge-minor">Minor</span></td><td class="col-aff"><span class="pill pill-record">Record</span></td><td class="col-conf"><span class="conf-tag">Confirmed</span></td><td class="col-cat"><span class="cat-tag cat-validity">Validity</span></td><td class="col-loc">Fig. 5 caption (p. 1601), Results (p. 1604), &amp; SI Sec. 4</td><td class="col-err">Undisclosed trial-level exclusion &amp; preregistration deviation:
+<code>analyze_expt_vr.Rmd</code> drops 1 corrupted depth staircase trial
+(<code>name = 66275</code>, trial 1, <code>177.0°</code>) via
+<code>filter(illusion != "depth" | data &lt;= 90)</code>, leaving
+<code>n = 45</code> instead of <code>46</code> (<code>23 × 2</code>),
+without disclosing this exclusion in the paper, SI, or preregistration
+(<code>AsPredicted #141366</code> Q6) and contradicting Fig. 5's
+caption. Minimal impact in an already-discarded unreliable condition
+(median unchanged <code>11.5°</code>; <code>lmer</code> LRT <span
+class="math inline">p</span>: <code>0.011 -&gt; 0.007</code>; mean
+<code>22.41° -&gt; 25.75°</code>).</td><td class="col-ev"><code>analysis/analyze_expt_vr.Rmd</code> L93–94;
+<code>analysis/analyze_expt_vr.html</code>;
+<code>scripts/audit_vr_data.py</code> Sec. 2;
+<code>AsPredicted #141366.pdf</code> Q6.</td><td class="col-fud"></td></tr>
+<tr data-severity="Minor" data-category="Validity" data-affects="Record"><td class="col-num" id="finding-11"><a href="#finding-11" class="finding-anchor">#11</a></td><td class="col-sev"><span class="badge badge-minor">Minor</span></td><td class="col-aff"><span class="pill pill-record">Record</span></td><td class="col-conf"><span class="conf-tag">Confirmed</span></td><td class="col-cat"><span class="cat-tag cat-validity">Validity</span></td><td class="col-loc">Results, p. 1604 para 1</td><td class="col-err">Summarizes the phantom critical separation as <em>"around 67–95
+m"</em>, which is the anti-conservative set-intersection of the
+staircase 95% CI (<code>[51, 95] m</code>) and the post-hoc filtered
+adjustment 95% CI (<code>[67, 153] m</code>)—excluding both adjustment
+posterior medians (<code>57.4 m</code> unfiltered, <code>99.9 m</code>
+filtered)—rather than a valid combined interval (SI Sec. 4 combined CI
+is <code>[24.3, 365] m</code>, or <code>[16.0, 524] m</code> after
+fixing #4). Mitigated because all three full separate CIs are printed
+immediately prior on p. 1603.</td><td class="col-ev">VoR PDF pp. 1603–1604; <code>analysis/analyze_expt_vr.html</code>
+(<code>median_qi</code> outputs).</td><td class="col-fud"></td></tr>
+<tr data-severity="Minor" data-category="Validity" data-affects="Record"><td class="col-num" id="finding-12"><a href="#finding-12" class="finding-anchor">#12</a></td><td class="col-sev"><span class="badge badge-minor">Minor</span></td><td class="col-aff"><span class="pill pill-record">Record</span></td><td class="col-conf"><span class="conf-tag">Confirmed</span></td><td class="col-cat"><span class="cat-tag cat-validity">Validity</span></td><td class="col-loc">SI Sec. 4, pp. 5–6 (vs <code>AsPredicted #141366</code> Q5)</td><td class="col-err">Preregistration Q5 specified running combined
+(<code>(1|participant) + (1|method)</code>) models for <em>all</em>
+analyses (both Bayesian and frequentist) without excluding
+<code>&lt; 1 m</code> phantom trials, but SI Sec. 4 omits the combined
+frequentist LRTs for height/depth and the unfiltered combined phantom
+Bayesian model. Independent <code>lme4</code> execution confirms the
+omitted combined LRTs support identical conclusions
+(<code>height</code>: <code>fixef = 9.64°</code>, <span
+class="math inline">p = 0.0032</span>; <code>depth</code>:
+<code>fixef = 6.07°</code>, <span class="math inline">p =
+0.605</span>).</td><td class="col-ev"><code>AsPredicted #141366.pdf</code> Q5;
+<code>analysis/analyze_expt_vr.Rmd</code>; SI PDF pp. 5–6; Refutation
+Pass <code>lme4</code> verification.</td><td class="col-fud"></td></tr>
+<tr data-severity="Minor" data-category="Code" data-affects="Record"><td class="col-num" id="finding-13"><a href="#finding-13" class="finding-anchor">#13</a></td><td class="col-sev"><span class="badge badge-minor">Minor</span></td><td class="col-aff"><span class="pill pill-record">Record</span></td><td class="col-conf"><span class="conf-tag">Confirmed</span></td><td class="col-cat"><span class="cat-tag cat-code">Code</span></td><td class="col-loc">Results, p. 1603 &amp; <code>data/expt_vr.csv</code></td><td class="col-err">Four staircases in <code>expt_vr.csv</code> contain 7–9 logged
+inflections rather than 6 due to Unity <code>eulerAngles</code>
+gimbal-lock clamping near <code>±90°</code> or float32 underflow.
+Trajectory audit shows 3 of the 4 had zero effect on reported analyses
+(<code>96413 bbdepth</code> excluded as flipped;
+<code>66275 bbdepth</code> excluded via <code>data &lt;= 90</code>;
+<code>16331 phantom</code> still averaged genuine 5th/6th reversals
+<code>460</code>/<code>455</code>); only <code>96413 bbhoriz_sc</code>
+trial 1 (9 inflections) entered analyses with an artifactual
+<code>40.5°</code> (average of <code>89.0°</code> and
+<code>-8.0°</code>), shifting <code>bbhoriz_sc</code> median by
+<code>0.00°</code> (<code>10.0°</code>) and mean by
+<code>0.16°–0.54°</code>.</td><td class="col-ev"><code>Lighthouse/Assets/StaircaseAdjust.cs</code> L131
+(<code>undone.eulerAngles.x</code>); <code>data/expt_vr.csv</code>
+(<code>96413 bbhoriz_sc</code> tr 1, <code>16331 phantom_sc</code> tr 1,
+<code>66275 bbdepth_sc</code> tr 1, <code>96413 bbdepth_sc</code> tr 2);
+<code>scripts/audit_vr_data.py</code> Sec. 2.</td><td class="col-fud"></td></tr>
+<tr data-severity="Minor" data-category="Code" data-affects="Record"><td class="col-num" id="finding-14"><a href="#finding-14" class="finding-anchor">#14</a></td><td class="col-sev"><span class="badge badge-minor">Minor</span></td><td class="col-aff"><span class="pill pill-record">Record</span></td><td class="col-conf"><span class="conf-tag">Confirmed</span></td><td class="col-cat"><span class="cat-tag cat-code">Code</span></td><td class="col-loc">SI Sec. 4, p. 6</td><td class="col-err">Calls the reduced-model frequentist height-staircase test a
+<em>"likelihood ratio test"</em>, whereas
+<code>analyze_expt_vr.Rmd</code> L394 uses <code>anova(lm(...))</code>,
+an <strong>F-test</strong> (<span class="math inline">F(1,59) = 13.82, p
+= 0.000449</span>, treating 2 trials/participant as independent;
+subject-mean 1-sample <span class="math inline">t(29) = 3.92, p =
+0.000499</span> remains <span
+class="math inline">&lt;0.0005</span>).</td><td class="col-ev"><code>analysis/analyze_expt_vr.Rmd</code> L383–395;
+<code>scripts/audit_vr_data.py</code> Sec. 6; SI PDF p. 6.</td><td class="col-fud"></td></tr>
+<tr data-severity="Minor" data-category="Math" data-affects="Record"><td class="col-num" id="finding-15"><a href="#finding-15" class="finding-anchor">#15</a></td><td class="col-sev"><span class="badge badge-minor">Minor</span></td><td class="col-aff"><span class="pill pill-record">Record</span></td><td class="col-conf"><span class="conf-tag">Confirmed</span></td><td class="col-cat"><span class="cat-tag cat-math">Math</span></td><td class="col-loc">SI Sec. 2, p. 2, Eq. (S1)</td><td class="col-err">Calls the MLM loss function <span class="math inline">L(\hat{d}, d)
+= -\exp\left(-\frac{(\hat{d}-d)^2}{2\sigma_l^2}\right)</span> an
+<em>"inverse Gaussian"</em> rather than an <em>inverted</em> (negative)
+Gaussian (in statistics, "inverse Gaussian" denotes the Wald
+distribution). Equation (S1) itself is unambiguous.</td><td class="col-ev">SI PDF p. 2, Eq. (S1).</td><td class="col-fud"></td></tr>
+<tr data-severity="Minor" data-category="Production" data-affects="Record"><td class="col-num" id="finding-16"><a href="#finding-16" class="finding-anchor">#16</a></td><td class="col-sev"><span class="badge badge-minor">Minor</span></td><td class="col-aff"><span class="pill pill-record">Record</span></td><td class="col-conf"><span class="conf-tag">Confirmed</span></td><td class="col-cat"><span class="cat-tag cat-production">Production</span></td><td class="col-loc">Materials, p. 1602 para 4 vs. para 6</td><td class="col-err">Internal contradiction on demo staircase: para 4 correctly states
+the right sphere stayed constant and the <strong>left</strong> sphere
+varied, while para 6 says <em>"each step adjusted the right
+sphere."</em> Unity confirms <code>LeftSphere</code> was adjusted. No
+impact on conclusions (demo is unanalyzed practice).</td><td class="col-ev">VoR PDF p. 1602 para 4 &amp; para 6;
+<code>Lighthouse/Assets/AdjustDemo.unity</code> (<code>LeftSphere</code>
+has <code>StaircaseAdjust</code>).</td><td class="col-fud"></td></tr>
+<tr data-severity="Minor" data-category="Production" data-affects="Record"><td class="col-num" id="finding-17"><a href="#finding-17" class="finding-anchor">#17</a></td><td class="col-sev"><span class="badge badge-minor">Minor</span></td><td class="col-aff"><span class="pill pill-record">Record</span></td><td class="col-conf"><span class="conf-tag">Confirmed</span></td><td class="col-cat"><span class="cat-tag cat-production">Production</span></td><td class="col-loc">Phantom Lighthouse Illusion, p. 1598 para 2</td><td class="col-err">Refers to <em>"In Figure 4b, the red arrows show velocity
+estimates..."</em>, whereas the red velocity arrows (<span
+class="math inline">C \to C&#39;</span>, <span class="math inline">D \to
+D&#39;</span>) are in <strong>Figure 4a</strong>, not Figure 4b.</td><td class="col-ev">VoR PDF p. 1598 para 2 vs. p. 1599 Fig. 4a &amp; 4b.</td><td class="col-fud"></td></tr>
+<tr data-severity="Minor" data-category="Production" data-affects="Record"><td class="col-num" id="finding-18"><a href="#finding-18" class="finding-anchor">#18</a></td><td class="col-sev"><span class="badge badge-minor">Minor</span></td><td class="col-aff"><span class="pill pill-record">Record</span></td><td class="col-conf"><span class="conf-tag">Confirmed</span></td><td class="col-cat"><span class="cat-tag cat-production">Production</span></td><td class="col-loc">Results, p. 1603 para 1</td><td class="col-err">States <em>"all estimates are plotted in Figure 5c"</em>, whereas
+Figure 5c shows only the phantom condition; height and depth estimates
+are in <strong>Figure 5d</strong>.</td><td class="col-ev">VoR PDF p. 1603 para 1 vs. p. 1601 Fig. 5c &amp; 5d.</td><td class="col-fud"></td></tr>
+<tr data-severity="Minor" data-category="Production" data-affects="Record"><td class="col-num" id="finding-19"><a href="#finding-19" class="finding-anchor">#19</a></td><td class="col-sev"><span class="badge badge-minor">Minor</span></td><td class="col-aff"><span class="pill pill-record">Record</span></td><td class="col-conf"><span class="conf-tag">Confirmed</span></td><td class="col-cat"><span class="cat-tag cat-production">Production</span></td><td class="col-loc">Materials, p. 1601 para 2</td><td class="col-err">Leftover reference to <em>"the beams in Experiment 2"</em> even
+though the published paper contains only one experiment
+(<code>README.md</code> L4 also retains
+<code>"Experiment 2"</code>).</td><td class="col-ev">VoR PDF p. 1601 Materials para 2; repo <code>README.md</code> L4
+&amp; L13.</td><td class="col-fud"></td></tr>
+<tr data-severity="Minor" data-category="Production" data-affects="Record"><td class="col-num" id="finding-20"><a href="#finding-20" class="finding-anchor">#20</a></td><td class="col-sev"><span class="badge badge-minor">Minor</span></td><td class="col-aff"><span class="pill pill-record">Record</span></td><td class="col-conf"><span class="conf-tag">Confirmed</span></td><td class="col-cat"><span class="cat-tag cat-production">Production</span></td><td class="col-loc">Bayesian Perception of Visual Space, p. 1597 Eq. (2)</td><td class="col-err">Production typesetting slip: Equation (2) renders
+<code>log(d*)</code> with an inline asterisk rather than superscript
+<code>d^*</code> (in both VoR PDF and PMC JATS XML), inconsistent with
+Eq. (1) and surrounding prose. Unambiguous in context.</td><td class="col-ev">High-res VoR PDF p. 1597 Eq. (2); PMC XML
+<code>disp-formula id="E2"</code>.</td><td class="col-fud"></td></tr>
+<tr data-severity="Minor" data-category="Production" data-affects="Record"><td class="col-num" id="finding-21"><a href="#finding-21" class="finding-anchor">#21</a></td><td class="col-sev"><span class="badge badge-minor">Minor</span></td><td class="col-aff"><span class="pill pill-record">Record</span></td><td class="col-conf"><span class="conf-tag">Confirmed</span></td><td class="col-cat"><span class="cat-tag cat-production">Production</span></td><td class="col-loc">SI Sec. 4–5, pp. 5–6</td><td class="col-err">Minor SI typographical slips: <em>"The pregistration"</em> (SI p. 5,
+missing <code>r</code>) and <em>"0 m, 67 and 300 m"</em> (SI p. 6,
+missing <code>m</code> unit after <code>67</code>).</td><td class="col-ev"><code>opmi.a.390-supplementary_information.pdf</code> pp. 5–6.</td><td class="col-fud"></td></tr>
+</tbody>
+</table></div>
+<h2 id="bitrot--non-error-notes">Bitrot &amp; Non-Error Notes</h2>
+<ul>
+<li><strong>VR <code>Phantom.unity</code> spotlight &amp; camera far
+clip plane (<code>1000 m</code>) vs. Footnote 4
+(<code>2500 m</code>):</strong> Both <code>Spot Light</code>
+(<code>range = 1000</code>, <code>spotAngle = 90</code>,
+<code>pos = (0, 15, 0)</code>) and
+<code>XR Origin Preconfigured.prefab</code>
+(<code>far clip plane: 1000</code>) cap visible beam depth at
+<code>1000 m</code> rather than <code>2500 m</code>
+(<code>Directional Light</code> is disabled). At
+<code>t_far = 1000 m</code>, the Bayesian SYNS uniform-mean model
+predicts <code>s* = 71 m</code> (<code>70.77 m</code>), only
+<code>4 m</code> from <code>67 m</code> and even closer to the staircase
+median <code>75 m</code>; noted as a minor modeling-to-VR mismatch
+rather than an error.</li>
+<li><strong>Starting-point hysteresis in VR staircases &amp;
+adjustments:</strong> <code>scripts/audit_theory_validity.py</code> Sec.
+5 shows significant starting-point anchoring in <code>phantom_sc</code>
+(<code>30 -&gt; 67.5 m</code> vs <code>150 -&gt; 112.5 m</code>,
+Wilcoxon <span class="math inline">p = 0.0066</span>) and
+<code>phantom_adj</code> (<code>45.6</code> vs <code>165.0 m</code>,
+<span class="math inline">p = 0.0001</span>), alongside inward
+convergence (<code>20/30</code> moved above <code>30 m</code>;
+<code>20/30</code> moved below <code>150 m</code>) and cross-method
+subject correlation (Spearman <span class="math inline">r =
+0.40</span>). This is expected psychophysical hysteresis properly
+counterbalanced by the low/high starting design, not an error.</li>
+<li><strong>Depth-condition sign convention check (ruled out as a
+bug):</strong> Because <code>bbdepth_sc</code> (<code>+11.5°</code>,
+<span class="math inline">p = 0.01</span>) and <code>bbdepth_adj</code>
+(<code>-7.8°</code>, <span class="math inline">p = 0.001</span>) yielded
+statistically significant opposite signs, Unity C#
+(<code>StaircaseAdjust.cs</code>, <code>PrimaryReactorAll.cs</code>,
+<code>SecondaryReactorAll.cs</code>) was audited for a logging-sign bug.
+Both methods log <code>undone.eulerAngles.z</code> on the identical
+<code>DoubleCylinder</code> object with the same <code>undoBase</code>,
+ruling out a code sign mismatch.</li>
+<li><strong>Depth-grid discretization, operational choices in
+<code>67 m</code>, and <code>s = 0</code> noise:</strong>
+<code>beam_inference(..., version='dense')</code> quantizes <span
+class="math inline">\theta_{\max} = 60^\circ</span> to <span
+class="math inline">t_{\min} = 17.0\text{ m}</span> (<span
+class="math inline">\theta = 59.05^\circ</span>), giving
+<code>66.97 -&gt; 67 m</code> vs <code>65.43 -&gt; 66 m</code> on
+<code>version='default'</code> (<code>64.77 -&gt; 65 m</code> as <span
+class="math inline">t_{\max} \to \infty</span>); varying <span
+class="math inline">\theta_{\max}</span> from <code>20°</code> to
+<code>60°</code> keeps <span class="math inline">s^*</span> tightly in
+<code>56–68 m</code>, confirming robustness of the primary
+uniform-likelihood prediction. At <span class="math inline">s = 0\text{
+m}</span>, unsmoothed SYNS shows a tiny ~2% dip near
+<code>&lt; 2°</code> (<code>31.29 -&gt; 30.68</code>) due to empirical
+prior bin noise rather than a structural violation of Fig. 4b.i.</li>
+<li><strong>MLM kernel normalization &amp; VR rotation speed
+invariance:</strong> Normalizing the Gaussian kernel per candidate point
+in <code>estimator_mlm</code> yields identical critical separations
+(<code>55</code>, <code>54</code>, <code>116</code>, <code>1</code>,
+<code>243 m</code>) to unnormalized Eq. (S1).
+<code>RotateCylinder.cs</code> rotates <code>80°</code> per
+<code>5 s</code> (<code>22.5 s/rev</code>) vs <code>40 s/rev</code> in
+Fig. 4b, but angular velocity <span class="math inline">\omega</span>
+cancels identically from the crossover condition.</li>
+</ul>
+
+  </main>
+
+  <footer class="page-footer">
+    <span>Generated from <code>kemp_2026_phantom_lighthouse/post_publication_review_2026-12-25.md</code>.</span>
+    <span><a href="index.html">All Audits</a> &middot; <a href="https://github.com/cskemp/paper_audits" target="_blank" rel="noopener">GitHub Repository</a></span>
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      if (window.katex) {
+        document.querySelectorAll('.math').forEach(function (el) {
+          katex.render(el.textContent, el, {
+            displayMode: el.classList.contains('display'),
+            throwOnError: false
+          });
+        });
+      }
+      const state = { severity: 'all', category: 'all' };
+      const rows = Array.from(document.querySelectorAll('#findings-table tbody tr'));
+      const countEl = document.getElementById('filter-count');
+      const buttons = Array.from(document.querySelectorAll('.filter-btn'));
+
+      function applyFilters() {
+        let shown = 0;
+        rows.forEach((row) => {
+          const matchSev = state.severity === 'all' || row.dataset.severity === state.severity;
+          const matchCat = state.category === 'all' || row.dataset.category === state.category;
+          const visible = matchSev && matchCat;
+          row.classList.toggle('hidden-row', !visible);
+          if (visible) shown += 1;
+        });
+        if (countEl) {
+          countEl.textContent = `Showing ${shown} of ${rows.length} findings`;
+        }
+      }
+
+      buttons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const type = btn.dataset.filterType;
+          const val = btn.dataset.filterVal;
+          state[type] = val;
+          buttons
+            .filter((b) => b.dataset.filterType === type)
+            .forEach((b) => b.classList.toggle('active', b === btn));
+          applyFilters();
+        });
+      });
+    });
+  </script>
+</body>
+</html>
